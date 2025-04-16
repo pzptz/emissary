@@ -16,7 +16,7 @@ public class Tracker{
     if(!trackedAs.TryGetValue(t, out var h)){
       trackedAs.Add(t,h = new());
       for(Type c=t; c!=null && c!=typeof(object); c=c.BaseType){
-        if(Attribute.IsDefined(t, typeof(TrackedAttribute))){
+        if(Attribute.IsDefined(c, typeof(TrackedAttribute))){
           h.Add(c);
           if(!entTracker.ContainsKey(c))entTracker.Add(c,new());
         }

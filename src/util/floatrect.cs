@@ -25,6 +25,7 @@ public struct FloatRect{
   public FloatRect(float x,float y, float w, float h){
     this.x=x; this.y=y; this.w=w; this.h=h;
   }
+  public FloatRect(Vector2 tlc, Vector2 size):this(tlc.X,tlc.Y,size.X,size.Y){}
   public static FloatRect fromCorners(Vector2 tlc, Vector2 brc){
     return new FloatRect(tlc.X,tlc.Y,brc.X-tlc.X,brc.Y-tlc.Y);
   }

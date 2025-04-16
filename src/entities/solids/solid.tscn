@@ -1,7 +1,29 @@
-[gd_scene load_steps=3 format=3 uid="uid://cwaw4t601k7cf"]
+[gd_scene load_steps=6 format=3 uid="uid://cwaw4t601k7cf"]
 
 [ext_resource type="PackedScene" uid="uid://di37topwfv0kn" path="res://src/entities/entity.tscn" id="1_7cr0o"]
 [ext_resource type="Script" uid="uid://dn4yjnd85bv03" path="res://src/entities/solids/Solid.cs" id="2_sgyb2"]
 
+[sub_resource type="Gradient" id="Gradient_sgyb2"]
+colors = PackedColorArray(0, 0, 0.458824, 1, 1, 0.321569, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_t1foj"]
+gradient = SubResource("Gradient_sgyb2")
+width = 8
+height = 8
+fill_from = Vector2(1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_752he"]
+size = Vector2(8, 8)
+
 [node name="Solid" instance=ExtResource("1_7cr0o")]
 script = ExtResource("2_sgyb2")
+size = Vector2(1, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="0"]
+texture = SubResource("GradientTexture2D_t1foj")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="1"]
+position = Vector2(4, 4)
+shape = SubResource("RectangleShape2D_752he")
+disabled = true

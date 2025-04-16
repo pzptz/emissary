@@ -9,6 +9,7 @@ public class VButton{
   public int val=>held?1:0;
   bool[] keyPressed;
   List<Key> keys;
+  public bool hasBuffer=>bufferTimer>0;
   public VButton(List<Key> keys, int bufferTimer = 5){
     this.keys = keys;
     maxBuffer = bufferTimer;
