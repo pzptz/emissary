@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://dyunuqr00uvsu"]
+
+[ext_resource type="PackedScene" uid="uid://cwjp3uxuq5t43" path="res://src/entities/actors/actor.tscn" id="1_2fn0v"]
+[ext_resource type="Script" uid="uid://cntgo581chho0" path="res://src/entities/actors/player/Player.cs" id="2_il23n"]
+
+[sub_resource type="Gradient" id="Gradient_4m8ck"]
+offsets = PackedFloat32Array(0.328904, 0.990033, 1)
+colors = PackedColorArray(0.513726, 0.0117647, 0.0117647, 1, 0.0365449, 0.0365449, 0.0365449, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4h2ds"]
+gradient = SubResource("Gradient_4m8ck")
+width = 10
+height = 20
+fill_from = Vector2(0.632479, 0.752137)
+fill_to = Vector2(0.632479, 0.987179)
+
+[node name="Player" instance=ExtResource("1_2fn0v")]
+script = ExtResource("2_il23n")
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="0"]
+texture = SubResource("GradientTexture2D_4h2ds")
+offset = Vector2(0, -10)

@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://cwjp3uxuq5t43"]
+
+[ext_resource type="PackedScene" uid="uid://di37topwfv0kn" path="res://src/entities/entity.tscn" id="1_engij"]
+[ext_resource type="Script" uid="uid://cggga8syi01r" path="res://src/entities/actors/Actor.cs" id="2_t4rsy"]
+
+[node name="Actor" instance=ExtResource("1_engij")]
+script = ExtResource("2_t4rsy")
