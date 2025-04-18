@@ -6,13 +6,17 @@
 
 [node name="Testlevel" instance=ExtResource("1_uu6m2")]
 
-[node name="Solid" parent="." index="0" instance=ExtResource("3_hb8io")]
-position = Vector2(15, 138)
-scale = Vector2(10, 1)
-
-[node name="Solid2" parent="." index="1" instance=ExtResource("3_hb8io")]
+[node name="Solid2" parent="." index="0" instance=ExtResource("3_hb8io")]
 position = Vector2(83, 111)
 scale = Vector2(10, 1)
 
-[node name="Player" parent="." index="2" instance=ExtResource("2_hb8io")]
+[node name="Player" parent="." index="1" instance=ExtResource("2_hb8io")]
 position = Vector2(54, 37)
+
+[node name="Solid" parent="." index="2" instance=ExtResource("3_hb8io")]
+position = Vector2(15, 138)
+scale = Vector2(10, 1)
+
+[node name="Solid3" parent="." index="3" instance=ExtResource("3_hb8io")]
+position = Vector2(10, 20)
+scale = Vector2(1, 15)
