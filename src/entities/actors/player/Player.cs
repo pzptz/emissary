@@ -5,11 +5,27 @@ using System;
 public partial class Player : Actor{
   static FloatRect normalHitbox = new FloatRect(-4,-11,8,11);
   static FloatRect normalHurtbox = new FloatRect(-4,-11,8,9);
-  float jumpControlTime = 0;
+
+  // Jump parameters
+  float TERMINAL_VEL = 160f;
+  float JUMP_SPEED_Y = -105f;
+  float JUMP_SPEED_X = 40f;
+  float WALLJUMP_SPEED_X = 120f;
+  float WALLJUMP_FORCE_X = 0.15f;
+  float COYOTE_TIME = 0.1f;
+  float JUMP_DURATION = 0.2f;
+
+  // Run parameters
+  float RETAIN_SPEED_TIME = 0.06f;	// Don't slow down after impact for this duration
+  
+  
+
+  float jumpControlTimer = 0;
   float jumpControlSpeed = 0;
-  float terminalVelocity = 160f;
   bool grounded;
-  float retainSpeedTime=0.06f;
+  float coyoteTimer = 0f;
+  bool coyoteJumpAvailable = true;
+  float retainSpeedTimer = 0;	
   float forceX = 0;
   int inputX=>forceX==0?Inputs.hfacing:Math.Sign(forceX);
   public override void _EnterTree(){
@@ -18,26 +34,39 @@ public partial class Player : Actor{
   }
   void normaljump(){
 	GD.Print("jump");
-	jumpControlTime = 0.2f;
-	speed.Y = -105f;
-	speed.X += inputX*40;
+	coyoteJumpAvailable = false;
+	jumpControlTimer = JUMP_DURATION;
+	speed.Y = JUMP_SPEED_Y;
+	speed.X += inputX*JUMP_SPEED_X;
 	jumpControlSpeed = speed.Y;
   }
   void wallJump(int side){
 	Inputs.jump.ConsumeBuffer();
-	jumpControlTime = 0.2f;
-	speed.Y = -105f;
-	speed.X = side*120f;
+	jumpControlTimer = JUMP_DURATION;
+	speed.Y = JUMP_SPEED_Y;
+	speed.X = side*WALLJUMP_SPEED_X;
 	jumpControlSpeed = speed.Y;
-	if(Inputs.hfacing!=0) forceX = side*0.15f;
+	if(Inputs.hfacing!=0) forceX = side*WALLJUMP_FORCE_X;
   }
   
 
   public override void Update(float dt){
 	base.Update(dt);
 	grounded = Level.col.CollideFirst<Solid>(this,wpos+Vector2.Down)!=null && speed.Y>=0;
+
+	// Update coyote timer
 	if(grounded){
-	  jumpControlTime = 0;
+	  coyoteJumpAvailable = true;
+	  coyoteTimer = COYOTE_TIME;
+	} else {
+	  coyoteTimer = Util.approach(coyoteTimer, 0, dt);
+	  if (coyoteTimer == 0) {
+		coyoteJumpAvailable = false;
+	  }
+	}
+
+	if(grounded || coyoteJumpAvailable){
+	  jumpControlTimer = 0;
 	  if(Inputs.jump.ConsumeBuffer())normaljump();
 	} else {
 	  if(Inputs.jump.hasBuffer){
@@ -45,15 +74,15 @@ public partial class Player : Actor{
 		if(Level.col.CollideFirst<Solid>(this,wpos+new Vector2(-1,0))!=null)wallJump(1);
 	  }
 	}
-	terminalVelocity = Util.approach(terminalVelocity,Inputs.vfacing == 1?240f:160f,300*dt);
+	TERMINAL_VEL = Util.approach(TERMINAL_VEL,Inputs.vfacing == 1?240f:160f,300*dt);
 
-	if(!grounded) speed.Y = Util.approach(speed.Y,terminalVelocity,900*dt*(Inputs.vfacing==-1?0.5f:1));
-	if(jumpControlTime>0){
-	  jumpControlTime-=dt;
+	if(!grounded) speed.Y = Util.approach(speed.Y,TERMINAL_VEL,900*dt*(Inputs.vfacing==-1?0.5f:1));
+	if(jumpControlTimer>0){
+	  jumpControlTimer-=dt;
 	  if(Inputs.jump.held){
 		speed.Y = Mathf.Min(speed.Y,jumpControlSpeed);
 	  } else {
-		jumpControlTime=0;
+		jumpControlTimer=0;
 	  }
 	}
 	if(forceX!=0) forceX = Util.approach(forceX, 0, dt);
@@ -64,19 +93,20 @@ public partial class Player : Actor{
 	speed.X = Util.approach(speed.X,inputX*normalSpeed,fac*dt);
 	if(speed.X!=0)GD.Print($"{speed.X} {speed.Y}");
 
+	// Stop player on impact with impact
 	bool vsuc = MoveV(speed.Y*dt);
 	bool hsuc = MoveH(speed.X*dt);
 	if(vsuc||hsuc){
-	  if(retainSpeedTime>0)retainSpeedTime-=dt;
+	  if(retainSpeedTimer>0)retainSpeedTimer-=dt;
 	  else{
 		if(vsuc){
 		  speed.Y=0;
-		  jumpControlTime=0;
+		  jumpControlTimer=0;
 		} 
 		if(hsuc) speed.X=0;
 	  }
 	} else {
-	  retainSpeedTime = 0.06f;
+	  retainSpeedTimer = 0.06f;
 	}
   }
 
