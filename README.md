@@ -4,3 +4,4 @@ You can find more information about this project on our [wiki](https://github.co
 
 Tae Kyu Kim
 Peter Li
+Lucien Lasseau
