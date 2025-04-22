@@ -21,7 +21,7 @@ public partial class Actor : Entity{
     int dir = Math.Sign(amount);
     Vector2 pos = wpos.Round();
     for(int i=0; i!=amount; i+=dir){
-      if(Level.col.CollideFirst<Solid>(this,pos+new Vector2(i+dir,0))!=null) return true;
+      if(Level.col.CheckCollideFirst<Solid>(this,pos+new Vector2(i+dir,0))!=null) return true;
       movementFrac.X-=dir;
       wpos+=new Vector2(dir,0);
     }
@@ -38,7 +38,7 @@ public partial class Actor : Entity{
     int dir = Math.Sign(amount);
     Vector2 pos = wpos.Round();
     for(int i=0; i!=amount; i+=dir){
-      if(Level.col.CollideFirst<Solid>(this,pos+new Vector2(0,i+dir))!=null) return true;
+      if(Level.col.CheckCollideFirst<Solid>(this,pos+new Vector2(0,i+dir))!=null) return true;
       movementFrac.Y-=dir;
       wpos+=new Vector2(0,dir);
     }

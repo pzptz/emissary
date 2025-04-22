@@ -10,7 +10,7 @@ public partial class Level : Node2D{
     col = new CollisionOracle(this);
     base._Ready();
     foreach(Node n in GetChildren()){
-      GD.Print($"{n.GetType()}");
+      // GD.Print($"{n.GetType()}");
       if(n is Entity e){
         Add(e);
       }
@@ -18,11 +18,11 @@ public partial class Level : Node2D{
     foreach(Entity e in entities) e.Awake();
   }
   public void Add(Entity e){
-    GD.Print($"Adding {e.GetType()}");
+    // GD.Print($"Adding {e.GetType()}");
     entities.Add(e);
-    GD.Print($"here2 {e.GetType()}");
+    // GD.Print($"here2 {e.GetType()}");
     Tracker.Add(e);
-    GD.Print($"here3 {e.GetType()}");
+    // GD.Print($"here3 {e.GetType()}");
     e.Added(this);
   }
   public void Remove(Entity e){
@@ -41,4 +41,8 @@ public partial class Level : Node2D{
     //GD.Print($"{delta} {Inputs.hfacing}");
   }
 
+  public override void _ExitTree(){
+    foreach(Entity e in entities) Remove(e);
+	  base._ExitTree();
+  }
 }

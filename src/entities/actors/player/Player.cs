@@ -33,7 +33,7 @@ public partial class Player : Actor{
 	collider = normalHitbox;
   }
   void normaljump(){
-	GD.Print("jump");
+	//GD.Print("jump");
 	coyoteJumpAvailable = false;
 	jumpControlTimer = JUMP_DURATION;
 	speed.Y = JUMP_SPEED_Y;
@@ -52,7 +52,8 @@ public partial class Player : Actor{
 
   public override void Update(float dt){
 	base.Update(dt);
-	grounded = Level.col.CollideFirst<Solid>(this,wpos+Vector2.Down)!=null && speed.Y>=0;
+	Level.col.Collide<Solid>(this);
+	grounded = Level.col.CheckCollideFirst<Solid>(this,wpos+Vector2.Down)!=null && speed.Y>=0;
 
 	// Update coyote timer
 	if(grounded){
@@ -70,8 +71,8 @@ public partial class Player : Actor{
 	  if(Inputs.jump.ConsumeBuffer())normaljump();
 	} else {
 	  if(Inputs.jump.hasBuffer){
-		if(Level.col.CollideFirst<Solid>(this,wpos+new Vector2(1,0))!=null)wallJump(-1);
-		if(Level.col.CollideFirst<Solid>(this,wpos+new Vector2(-1,0))!=null)wallJump(1);
+		if(Level.col.CheckCollideFirst<Solid>(this,wpos+new Vector2(1,0))!=null)wallJump(-1);
+		if(Level.col.CheckCollideFirst<Solid>(this,wpos+new Vector2(-1,0))!=null)wallJump(1);
 	  }
 	}
 	TERMINAL_VEL = Util.approach(TERMINAL_VEL,Inputs.vfacing == 1?240f:160f,300*dt);
@@ -91,7 +92,7 @@ public partial class Player : Actor{
 	float fac = Math.Sign(speed.X)==inputX && Math.Abs(speed.X)<normalSpeed?500f:1000f;
 	if(!grounded) fac=2*fac/3;
 	speed.X = Util.approach(speed.X,inputX*normalSpeed,fac*dt);
-	if(speed.X!=0)GD.Print($"{speed.X} {speed.Y}");
+	//if(speed.X!=0)GD.Print($"{speed.X} {speed.Y}");
 
 	// Stop player on impact with impact
 	bool vsuc = MoveV(speed.Y*dt);
