@@ -6,3 +6,4 @@ Tae Kyu Kim
 Peter Li
 Lucien Lasseau
 Paul Duggan
+Richard yin
