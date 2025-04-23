@@ -28,6 +28,11 @@ public partial class Player : Actor{
   float retainSpeedTimer = 0;	
   float forceX = 0;
   int inputX=>forceX==0?Inputs.hfacing:Math.Sign(forceX);
+  private Node _dialogic;
+  public override void _Ready() {
+    base._Ready();
+    _dialogic = GetNode("/root/Dialogic");
+  }
   public override void _EnterTree(){
 	base._EnterTree();
 	collider = normalHitbox;
@@ -109,5 +114,20 @@ public partial class Player : Actor{
 	  retainSpeedTimer = 0.06f;
 	}
   }
+
+	public override void _Input(InputEvent @event)
+	{
+		if (@event.IsActionPressed("interact"))
+		{
+			// Handle dialog stuff
+			// if (_dialogic.Get("current_timeline") != null) {
+			// 	return;
+			// }
+			_dialogic.Call("start", "timeline");
+			GetViewport().SetInputAsHandled();
+
+			GD.Print("interact");
+		}
+	}
 
 }
