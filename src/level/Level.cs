@@ -6,6 +6,7 @@ public partial class Level : Node2D{
   List<Entity> entities = new();
   public Tracker Tracker = new();
   public CollisionOracle col;
+
   public override void _Ready(){
     col = new CollisionOracle(this);
     base._Ready();
@@ -32,17 +33,20 @@ public partial class Level : Node2D{
   }
 
   public override void _Process(double delta){
-    base._Process(delta);
-    Inputs.Update();
-    
-    foreach(Entity e in entities){
-      e.Update((float) delta);
-    }
-    //GD.Print($"{delta} {Inputs.hfacing}");
+  	base._Process(delta);
+  	Inputs.Update();
+  	
+  	foreach(Entity e in entities){
+  	  e.Update((float) delta);
+  	}
+  
+  	if (LevelTransition.nextLevel != null) {
+  	  GetTree().ChangeSceneToPacked(LevelTransition.nextLevel);
+	  }
   }
 
   public override void _ExitTree(){
-    foreach(Entity e in entities) Remove(e);
+	  foreach(Entity e in entities) Remove(e);
 	  base._ExitTree();
   }
 }

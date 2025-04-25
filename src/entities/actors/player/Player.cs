@@ -28,9 +28,18 @@ public partial class Player : Actor{
   float retainSpeedTimer = 0;	
   float forceX = 0;
   int inputX=>forceX==0?Inputs.hfacing:Math.Sign(forceX);
+
   public override void _EnterTree(){
 	base._EnterTree();
 	collider = normalHitbox;
+	spawn();
+  }
+
+  void spawn(){
+    if (LevelTransition.nextSpawnpoint != null) {
+		Position = (Vector2)LevelTransition.nextSpawnpoint;
+	}
+	GD.Print("Spawn at " + Transform);
   }
   void normaljump(){
 	//GD.Print("jump");
@@ -52,7 +61,11 @@ public partial class Player : Actor{
 
   public override void Update(float dt){
 	base.Update(dt);
-	Level.col.Collide<Solid>(this);
+
+	// Interact with LevelTransition objects, possibly unloading current level
+	Level.col.Collide<LevelTransition>(this);
+	if (Level == null || Level.col == null) return;
+
 	grounded = Level.col.CheckCollideFirst<Solid>(this,wpos+Vector2.Down)!=null && speed.Y>=0;
 
 	// Update coyote timer
