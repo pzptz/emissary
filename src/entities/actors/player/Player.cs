@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using Godot.Collections;
 
 [Tracked]
 public partial class Player : Actor{
@@ -96,7 +97,7 @@ public partial class Player : Actor{
 	float fac = Math.Sign(speed.X)==inputX && Math.Abs(speed.X)<normalSpeed?500f:1000f;
 	if(!grounded) fac=2*fac/3;
 	speed.X = Util.approach(speed.X,inputX*normalSpeed,fac*dt);
-	if(speed.X!=0)GD.Print($"{speed.X} {speed.Y}");
+	// if(speed.X!=0)GD.Print($"{speed.X} {speed.Y}");
 
 	// Stop player on impact with impact
 	bool vsuc = MoveV(speed.Y*dt);
@@ -119,11 +120,32 @@ public partial class Player : Actor{
 	{
 		if (@event.IsActionPressed("interact"))
 		{
+			// Find closest interactable
+			Area2D interactionRange = GetNode<Area2D>("InteractionRadius");
+			Array<Area2D> interactables = interactionRange.GetOverlappingAreas();
+			// Unlike gdscript, Godot's C# library doesn't support lambdas, so we do this the old fashioned way
+			Area2D closest = null;
+			float closestDistance = float.MaxValue;
+			foreach (Area2D interactable in interactables)
+			{
+				float distance = Position.DistanceTo(interactable.Position);
+				if (distance < closestDistance)
+				{
+					closestDistance = distance;
+					closest = interactable;
+				}
+			}
+			if (closest == null)
+			{
+				return;
+			}
+			GD.Print($"Closest interactable: {closest}");
+			Conversationalist conversationalist = closest.GetParent<Conversationalist>();
 			// Handle dialog stuff
 			// if (_dialogic.Get("current_timeline") != null) {
 			// 	return;
 			// }
-			_dialogic.Call("start", "timeline");
+			_dialogic.Call("start", conversationalist.timeline);
 			GetViewport().SetInputAsHandled();
 
 			GD.Print("interact");
