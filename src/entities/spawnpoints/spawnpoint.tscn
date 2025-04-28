@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://3whayu07f0y"]
+
+[ext_resource type="Script" uid="uid://0b4wijbgdeib" path="res://src/entities/spawnpoints/Spawnpoint.cs" id="1_2lm6p"]
+
+[node name="Spawnpoint" type="Node2D"]
+script = ExtResource("1_2lm6p")
