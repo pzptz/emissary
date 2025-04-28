@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://ctm6khqgkoepc"]
+
+[ext_resource type="PackedScene" uid="uid://dpopfem372tgu" path="res://src/level/level.tscn" id="1_ah7d0"]
+[ext_resource type="PackedScene" uid="uid://cwaw4t601k7cf" path="res://src/entities/solids/solid.tscn" id="2_qpwvv"]
+[ext_resource type="PackedScene" uid="uid://dyunuqr00uvsu" path="res://src/entities/actors/player/player.tscn" id="3_u2sl5"]
+[ext_resource type="PackedScene" uid="uid://b54lk25siqksa" path="res://src/entities/leveltransitions/level_transition.tscn" id="4_c8lje"]
+[ext_resource type="PackedScene" uid="uid://3whayu07f0y" path="res://src/entities/spawnpoints/spawnpoint.tscn" id="5_qpwvv"]
+
+[node name="Testlevel" instance=ExtResource("1_ah7d0")]
+
+[node name="Player" parent="." index="0" instance=ExtResource("3_u2sl5")]
+position = Vector2(144, 57)
+
+[node name="Solid" parent="." index="1" instance=ExtResource("2_qpwvv")]
+position = Vector2(12, 146)
+scale = Vector2(14, 1)
+
+[node name="Solid2" parent="." index="2" instance=ExtResource("2_qpwvv")]
+position = Vector2(117, 66)
+scale = Vector2(10, 1)
+
+[node name="Solid3" parent="." index="3" instance=ExtResource("2_qpwvv")]
+position = Vector2(69, 3)
+scale = Vector2(1, 14)
+
+[node name="Solid4" parent="." index="4" instance=ExtResource("2_qpwvv")]
+position = Vector2(116, 66)
+scale = Vector2(1, 10)
+
+[node name="TransitionLeft" parent="." index="5" instance=ExtResource("4_c8lje")]
+position = Vector2(12, 133)
+nextLevelPath = "res://levels/testlevel.tscn"
+spawnpointName = "SpawnRight"
+
+[node name="TransitionRight" parent="." index="6" instance=ExtResource("4_c8lje")]
+position = Vector2(195, 56)
+nextLevelPath = "res://levels/testlevel.tscn"
+spawnpointName = "SpawnTop"
+
+[node name="SpawnLeft" parent="." index="7" instance=ExtResource("5_qpwvv")]
+position = Vector2(35, 132)
+
+[node name="SpawnRight" parent="." index="8" instance=ExtResource("5_qpwvv")]
+position = Vector2(181, 56)
