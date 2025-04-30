@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://jde3vp8l6wwe"]
+[gd_scene load_steps=7 format=3 uid="uid://jde3vp8l6wwe"]
 
 [ext_resource type="PackedScene" uid="uid://dpopfem372tgu" path="res://src/level/level.tscn" id="1_uu6m2"]
 [ext_resource type="PackedScene" uid="uid://dyunuqr00uvsu" path="res://src/entities/actors/player/player.tscn" id="2_hb8io"]
 [ext_resource type="PackedScene" uid="uid://cwaw4t601k7cf" path="res://src/entities/solids/solid.tscn" id="3_hb8io"]
 [ext_resource type="PackedScene" uid="uid://b54lk25siqksa" path="res://src/entities/leveltransitions/level_transition.tscn" id="4_t3dhk"]
 [ext_resource type="PackedScene" uid="uid://3whayu07f0y" path="res://src/entities/spawnpoints/spawnpoint.tscn" id="5_8j3fl"]
+[ext_resource type="PackedScene" uid="uid://dqdqsjpm67qc3" path="res://src/entities/solids/Toggler/toggler.tscn" id="7_82lur"]
 
 [node name="Testlevel" instance=ExtResource("1_uu6m2")]
 
@@ -24,7 +25,7 @@ position = Vector2(10, 20)
 scale = Vector2(1, 15)
 
 [node name="TransitionRight" parent="." index="4" instance=ExtResource("4_t3dhk")]
-position = Vector2(161, 104)
+position = Vector2(220, 108)
 nextLevelPath = "res://levels/testlevel2.tscn"
 spawnpointName = "SpawnLeft"
 
@@ -38,3 +39,9 @@ position = Vector2(150, 105)
 
 [node name="SpawnTop" parent="." index="7" instance=ExtResource("5_8j3fl")]
 position = Vector2(53, 32)
+
+[node name="Toggler" parent="." index="8" instance=ExtResource("7_82lur")]
+position = Vector2(-25, 102)
+scale = Vector2(10, 1)
+dirvec = Vector2(50, 0)
+time = 0.5
