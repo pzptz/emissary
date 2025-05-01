@@ -25,7 +25,7 @@ public partial class Player : Actor{
   float jumpControlSpeed = 0;
   bool grounded;
   float coyoteTimer = 0f;
-  bool coyoteJumpAvailable = true;
+  bool coyoteJumpAvailable = false;
   float retainSpeedTimer = 0;	
   float forceX = 0;
   int inputX=>forceX==0?Inputs.hfacing:Math.Sign(forceX);
@@ -64,6 +64,14 @@ public partial class Player : Actor{
 
   void spawn(){
 		Position = spawnpoint;
+    speed = Vector2.Zero;
+    jumpControlSpeed = 0;
+    jumpControlTimer = 0f;
+    grounded = false;
+    coyoteTimer = 0f;
+    retainSpeedTimer = 0f;
+    forceX = 0;
+    coyoteJumpAvailable = false;
   	GD.Print("Spawn at " + Position);
   }
   void normaljump(){
@@ -89,6 +97,12 @@ public partial class Player : Actor{
 
     // Interact with LevelTransition objects 
     Level.col.Collide<LevelTransition>(this);
+
+    // Interact with hazards
+    if(Level.col.CheckCollideFirst<Hazard>(this) != null) {
+      spawn();
+      return;
+    } 
 
     grounded = Level.col.CheckCollideFirst<Solid>(this,wpos+Vector2.Down)!=null && speed.Y>=0;
 
