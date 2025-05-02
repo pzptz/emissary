@@ -10,8 +10,8 @@ public partial class Solid : Entity{
   public Vector2 liftspeed;
   public override void _EnterTree(){
 	  base._EnterTree();
-	  collider = new FloatRect(Vector2.Zero,(GlobalTransform.Scale*baseSize).Round());
-	  GD.Print($"Solid collider: {collider} Position:{GlobalPosition}");
+	  collider = new FloatRect(Vector2.Zero,(GlobalTransform.Scale*baseSize/Main.GLOBSCALE).Round());
+	  //GD.Print($"Solid collider: {collider} Position:{GlobalPosition}");
   }
   public int liftspeedgrace = 0;
   public override void Update(float dt)

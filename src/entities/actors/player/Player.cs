@@ -2,6 +2,7 @@ using Godot;
 using System;
 using Godot.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks.Dataflow;
 
 [Tracked]
 public partial class Player : Actor{
@@ -31,6 +32,7 @@ public partial class Player : Actor{
   float forceX = 0;
   int facing=1;
   int inputX=>forceX==0?Inputs.hfacing:Math.Sign(forceX);
+  bool canFlatjump => coyoteJumpAvailable || grounded || gjump;
   
   Vector2 spawnpoint;
   
@@ -40,6 +42,7 @@ public partial class Player : Actor{
     rolling,
   }
   State state;
+  GrappleHook grapple = null;
   public override void _Ready() {
     base._Ready();
     _dialogic = GetNode("/root/Dialogic");
@@ -74,19 +77,22 @@ public partial class Player : Actor{
   	GD.Print("Spawn at " + Position);
   }
   void normaljump(){
-    //GD.Print("jump");
+    GD.Print("jump");
     state = State.normal;
     coyoteJumpAvailable = false;
     jumpControlTimer = JUMP_DURATION;
-    speed.Y = JUMP_SPEED_Y;
-    speed.X += inputX*JUMP_SPEED_X;
+    if(!grappleJump()){
+      speed.Y = JUMP_SPEED_Y;
+      speed.X = rolling?rollbasespeed*(Inputs.hfacing==0?facing:Inputs.hfacing):speed.X+inputX*JUMP_SPEED_X;
+    }
     speed += liftspeed;
     jumpControlSpeed = speed.Y;
   }
   void wallJump(int side){
+    GD.Print("wj");
     Inputs.jump.ConsumeBuffer();
     jumpControlTimer = JUMP_DURATION;
-    Solid s = Level.col.CheckCollideFirst<Solid>(this,wpos+new Vector2(side, 0));
+    Solid s = Level.col.CheckCollideFirst<Solid>(this,wpos+new Vector2(-side, 0));
     giveLiftspeed(s.liftspeed);
     speed.Y = JUMP_SPEED_Y;
     speed.X = side*WALLJUMP_SPEED_X;
@@ -96,7 +102,7 @@ public partial class Player : Actor{
   }
 
   public void normalUpdate(float dt){
-    if(grounded || coyoteJumpAvailable){
+    if(canFlatjump){
       if(Inputs.jump.ConsumeBuffer())normaljump();
     } else {
       if(Inputs.jump.hasBuffer){
@@ -114,36 +120,49 @@ public partial class Player : Actor{
     float fac = Math.Sign(speed.X)==inputX && Math.Abs(speed.X)>normalSpeed?500f:1000f;
     if(!grounded) fac=2*fac/3;
     speed.X = Util.approach(speed.X,inputX*normalSpeed,fac*dt);
+
+    if(gjump){
+      speed-=grapple.getImpul()*dt;
+      speed = grapple.getAbsl();
+      if(grounded && !Inputs.grapple.held) grappleFails();
+    }
+
+    tryShootGrapple();
     //if(speed.X!=0)GD.Print($"{speed.X} {speed.Y}");
   }
 
   Vector2 rolldir;
   Vector2 rollspeed;
   bool hasRoll = false;
+  bool rolling = false;
   const float rollbasespeed = 240f;
   const float rolldivespeed = 100;
   const float rollboostspeed = -240;
-  const int rollframes = 10;
+  const int rollframes = 5;
   const int rollrecoveryframes = 5;
   const int rollrecoveryspeed = 160;
   IEnumerator<float?> rollRoutine(){
+    rolling = true;
     for(int i=0; i<4; i++) yield return null;
     if(Inputs.hfacing!=0) rolldir = new Vector2(Inputs.hfacing,0);
     else if(Inputs.vfacing!=0) rolldir = new Vector2(0,Inputs.vfacing);
     else rolldir = new Vector2(facing, 0);
     if(rolldir.X !=0){
       rollspeed = new Vector2(rolldir.X*Mathf.Max(rollbasespeed,rolldir.X*speed.X),0);
+      if(rollspeed.X*liftspeed.X>0) rollspeed.X+=liftspeed.X;
     } else {
       rollspeed = new Vector2(rolldir.Y == 1?speed.X:0,rolldir.Y==1?Mathf.Max(speed.Y,rolldivespeed):rollboostspeed);
     }
     if(rolldir.Y == -1) goto rollRecover;
+    GD.Print(rollspeed);
 
     //rollPhase:
     for(int i=0; i<rollframes; i++){
       speed = rollspeed;
-      if(grounded && Inputs.jump.ConsumeBuffer()){
-        normaljump(); yield break;
+      if(canFlatjump && Inputs.jump.ConsumeBuffer()){
+        normaljump(); goto end;
       }
+      if(grounded && i>5) hasRoll = true;
       yield return null;
     }
     
@@ -151,12 +170,14 @@ public partial class Player : Actor{
     state = State.normal;
     for(int i=0; i<rollrecoveryframes; i++){
       if(state != State.normal) yield break;
-      if(grounded && Inputs.jump.ConsumeBuffer()){
-        normaljump(); yield break;
+      if(canFlatjump && Inputs.jump.ConsumeBuffer()){
+        normaljump(); goto end;
       }
       if(rolldir.X != 0) speed.X = rolldir.X*rollrecoveryspeed;
       yield return null;
     }
+    end:
+    rolling = false;
     yield break;
   }
   bool tryStartRoll(){
@@ -172,7 +193,9 @@ public partial class Player : Actor{
 
   public override void Update(float dt){
     // Interact with LevelTransition objects 
-    Level.col.CollideCB<LevelTransition>(this);
+    foreach(IPlayerCollider pc in Level.col.CheckCollideAll<IPlayerCollider>(this)){
+      pc.onPlayer(this);
+    }
 
     grounded = Level.col.CheckCollideFirst<Solid>(this,wpos+Vector2.Down)!=null && speed.Y>=0;
 
@@ -182,6 +205,7 @@ public partial class Player : Actor{
       coyoteTimer = COYOTE_TIME;
       if(state != State.rolling)hasRoll = true;
       jumpControlTimer = 0;
+      hasGrapple = true;
     } else {
       coyoteTimer = Util.approach(coyoteTimer, 0, dt);
       if (coyoteTimer == 0) {
@@ -206,9 +230,7 @@ public partial class Player : Actor{
 
 
     // Stop player on impact with impact
-    if(jumpControlTimer>0) GD.Print($"ack1 {movementFrac.Y} {speed.Y}");
     bool vsuc = MoveV(speed.Y*dt, onCollideV);
-    if(jumpControlTimer>0) GD.Print($"ack2 {movementFrac.Y} {speed.Y}");
     bool hsuc = MoveH(speed.X*dt);
     if(vsuc||hsuc){
       if(retainSpeedTimer>0)retainSpeedTimer-=dt;
@@ -225,9 +247,9 @@ public partial class Player : Actor{
     } else {
       retainSpeedTimer = 0.06f;
     }
+    QueueRedraw();
   }
   void onCollideV(CollisionInfo d){
-    if(jumpControlTimer>0) GD.Print($"ack {movementFrac.Y} {speed.Y}");
     if(d.target<0) jumpControlTimer = 0;
     speed.Y=0;
   }
@@ -235,6 +257,59 @@ public partial class Player : Actor{
   public override void giveLiftspeed(Vector2 v){
     if(v.Y < 0 )v.Y = 0;
     base.giveLiftspeed(v);
+  }
+  public override void _Draw(){
+    base._Draw();
+    if(grapple != null){
+      DrawLine(grappleOrigin, ToLocal(grapple.wpos*Main.GLOBSCALE), Colors.Red, 2.0f);
+
+    }
+  }
+  bool hasGrapple = true;
+  const float grappleSpeed = 300;
+  const float grappleBoost = 80;
+  public static Vector2 grappleOrigin = new(0,-5);
+  public void tryShootGrapple(){
+    if(grapple == null && hasGrapple && Inputs.grapple.ConsumeBuffer()){
+      Vector2 gs;
+      hasRoll = true;
+      hasGrapple = false;
+      if(Inputs.hfacing == 0 && Inputs.vfacing !=0){
+        gs = new Vector2(0,Inputs.vfacing);
+      } else {
+        gs = new Vector2(Inputs.hfacing == 0?facing:Inputs.hfacing,0);
+        speed -= gs*grappleBoost;
+      }
+      GD.Print($"{gs} {speed+gs*grappleSpeed}");
+      Level.Add(grapple = new GrappleHook(this, speed+gs*grappleSpeed));
+    }
+  }
+  bool gjump = false;
+  public void removeGrapple(){
+    Level.Remove(grapple);
+    grapple = null;
+    gjump = false;
+  }
+  public void grappleFails(){
+    removeGrapple();
+  }
+  public void grappleLands(){
+    gjump = true;
+  }
+  const float gjumpSpeed = 100;
+  public bool grappleJump(){
+    if(gjump && !grounded && !coyoteJumpAvailable){
+      gjump  =false;
+      Vector2 nspeed = speed + (grapple.wpos - wpos).Normalized()*gjumpSpeed;
+      if(Inputs.vfacing != -1){
+        nspeed.Y = Mathf.Min(nspeed.Y,speed.Y);
+        coyoteJumpAvailable = false;
+      } 
+      speed = nspeed;
+      removeGrapple();
+      return true;
+    }
+    return false;
   }
 
 	public override void _Input(InputEvent @event)

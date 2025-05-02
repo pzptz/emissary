@@ -11,54 +11,53 @@ public class CollisionOracle{
   public CollisionOracle(Level l){
     Level = l;
   }
-  public T CheckCollideFirst<T>(Entity e) where T:Entity{
-    float x=e.wpos.X+e.collider.x;
-    float y=e.wpos.Y+e.collider.y;
-    float w=e.collider.w;
-    float h=e.collider.h;
+  public T CheckCollideFirst<T>(ICollidable e) where T:ICollidable{
+    FloatRect c = e.gcolliderbounds;
     foreach(T s in Level.Tracker.GetEntities<T>()){
-      if(s.collidable && s.gcolliderbounds.CollideExRect(x,y,w,h)) return s;
+      if(s.collidable && s.gcolliderbounds.CollideFr(c)) return s;
     }
-    return null;
+    return default(T);
   }
-  public T CheckCollideFirst<T>(Entity e, Vector2 at) where T:Entity{
+  public T CheckCollideFirst<T>(Entity e, Vector2 at) where T:ICollidable{
     Vector2 old = e.wpos;;
     e.wpos=at;
     T res = CheckCollideFirst<T>(e);
     e.wpos = old;
     return res;
   }
-  public IEnumerable<T> CheckCollideAll<T>(Entity e) where T:Entity{
-    float x=e.wpos.X+e.collider.x;
-    float y=e.wpos.Y+e.collider.y;
-    float w=e.collider.w;
-    float h=e.collider.h;
+  public IEnumerable<T> CheckCollideAll<T>(ICollidable e) where T:ICollidable{
+    FloatRect c = e.gcolliderbounds;
     foreach(T s in Level.Tracker.GetEntities<T>()){
-      if(s.collidable && s.gcolliderbounds.CollideExRect(x,y,w,h)) yield return s;
+      if(s.collidable && s.gcolliderbounds.CollideFr(c)) yield return s;
     }
     yield break;
   }
-  public List<T> CheckCollideAll<T>(Entity e, Vector2 at) where T:Entity{
+  public List<T> CheckCollideAll<T>(Entity e, Vector2 at) where T:ICollidable{
     Vector2 old = e.wpos;
     e.wpos=at;
     List<T> res = CheckCollideAll<T>(e).ToList();
     e.wpos = old;
     return res;
   }
-  public bool CheckCollideOutside<T>(Entity e, Vector2 offset) where T:Entity{
+  public bool CheckCollideOutside<T>(Entity e, Vector2 offset) where T:ICollidable{
     return CheckCollideFirst<T>(e) == null && CheckCollideFirst<T>(e,e.wpos+offset) != null;
   }
 
   // Calls CollisionCallback on all collided entities
-  public void CollideCB<T>(Entity e) where T:Entity{
-    float x=e.wpos.X+e.collider.x;
-    float y=e.wpos.Y+e.collider.y;
-    float w=e.collider.w;
-    float h=e.collider.h;
-    foreach(T s in Level.Tracker.GetEntities<T>()){
-      if(s.collidable && s.gcolliderbounds.CollideExRect(x,y,w,h)) {
-        s.CollisionCallback(e);
-      }
-    }
-  }
+  // public void CollideCB<T>(Entity e) where T:Entity{
+  //   float x=e.wpos.X+e.collider.x;
+  //   float y=e.wpos.Y+e.collider.y;
+  //   float w=e.collider.w;
+  //   float h=e.collider.h;
+  //   foreach(T s in Level.Tracker.GetEntities<T>()){
+  //     if(s.collidable && s.gcolliderbounds.CollideExRect(x,y,w,h)) {
+  //       s.CollisionCallback(e);
+  //     }
+  //   }
+  // }
+}
+
+public interface ICollidable{
+  public FloatRect gcolliderbounds {get;}
+  public bool collidable {get;}
 }

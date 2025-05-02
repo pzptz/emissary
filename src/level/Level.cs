@@ -59,7 +59,7 @@ public partial class Level : Node2D{
 
     // Transition to another level, if there is one indicated by LevelTransition
   	if (LevelTransition.nextLevel != null) {
-  	  GetTree().ChangeSceneToPacked(LevelTransition.nextLevel);
+  	  Main.instance.SetLevel(LevelTransition.nextLevel);
 	    LevelTransition.nextLevel = null;
 	  }
   }
@@ -67,5 +67,8 @@ public partial class Level : Node2D{
   public override void _ExitTree(){
 	  foreach(Entity e in entities) Remove(e);
 	  base._ExitTree();
+  }
+  public void Unload(){
+
   }
 }

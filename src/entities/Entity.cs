@@ -2,17 +2,17 @@ using Godot;
 using System;
 using System.Collections.Generic;
 
-public partial class Entity : Node2D{
+public partial class Entity : Node2D, ICollidable{
   public Level Level;
-  public bool collidable=true;
+  public bool collidable {get;set;}=true;
   public FloatRect collider;
   public List<Component> _components = new();
   public List<Component> _toAdd = new();
   public List<Component> _toRemove = new();
-  public virtual FloatRect gcolliderbounds=>new FloatRect(collider.x+GlobalPosition.X,collider.y+GlobalPosition.Y,collider.w,collider.h);
+  public virtual FloatRect gcolliderbounds=>new FloatRect(collider.x+wpos.X,collider.y+wpos.Y,collider.w,collider.h);
   public virtual Vector2 wpos{
-    get=>GlobalPosition;
-    set=>GlobalPosition = value;
+    get=>GlobalPosition/Main.GLOBSCALE;
+    set=>GlobalPosition = value*Main.GLOBSCALE;
   }
   public virtual void Update(float dt){
     foreach(Component c in _toAdd){
@@ -41,8 +41,6 @@ public partial class Entity : Node2D{
   }
   public virtual void RemoveSelf(){
 	  if(Level!=null) Level.Remove(this);
-  }
-  public virtual void CollisionCallback(Entity e){
   }
   public void Add(Component c){
     _toAdd.Add(c);

@@ -18,4 +18,8 @@ public static class Util{
   public static Vector2 MaxMagn(Vector2 a, Vector2 b){
     return new Vector2(MaxMagn(a.X,b.X),MaxMagn(a.Y,b.Y));
   }
+  public static T Write<T>(T o){
+    GD.Print(o);
+    return o;
+  }
 }

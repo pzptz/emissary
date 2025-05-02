@@ -78,6 +78,9 @@ public partial class Actor : Entity{
   }
   public override void Update(float dt)
   {
+    foreach(IActorCollider ac in Level.Tracker.GetEntities<IActorCollider>()){
+      ac.onActor(this);
+    }
     base.Update(dt);
     if(liftspeedTime>0){
       liftspeedTime-=dt;

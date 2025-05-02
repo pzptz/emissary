@@ -2,12 +2,18 @@
 
 
 
+using System.Diagnostics;
 using Godot;
 
 public partial class GrappleHook:Actor{
   Player p;
   Solid s=null;
   Vector2 _wpos;
+  const float k = 100f;
+  float len;
+  float clen => (p.wpos-wpos).Length();
+  const float maxflytime = 0.5f;
+  float time;
   public override Vector2 wpos {
     get=>_wpos;
     set=>_wpos = value;
@@ -15,26 +21,55 @@ public partial class GrappleHook:Actor{
   public GrappleHook(Player p, Vector2 dir){
     this.p = p;
     this.speed = dir;
-    _wpos = p.wpos;
+    _wpos = p.wpos+Player.grappleOrigin;
     collider = new FloatRect(-1,-1,2,2);
+    time = maxflytime;
   }
   public override void Update(float dt){
     base.Update(dt);
-    if(s == null) Move(speed*dt, hit,hit);
+    if(s == null) {
+      Move(speed*dt, hit,hit);
+      if((time = time-dt)<=0 && s == null){
+        p.grappleFails();
+      }
+    }
   }
   void hit(CollisionInfo c){
     s = c.collides;
     collidable = false;
+    p.grappleLands();
+    len = clen;
+  }
+  public Vector2 getImpul(){
+    if(clen<len*0.7){
+      GD.Print($"{clen} {len}");
+      p.grappleFails();
+    } 
+    if(clen<len){
+      return Vector2.Zero;
+    } 
+    float o = clen-len;
+    return (p.wpos-wpos).Normalized()*k*o;
+  }
+  public Vector2 getAbsl(){
+    Vector2 d = wpos-p.wpos;
+    if(clen<=len*1.03 || d.Dot(p.speed)>=0) return p.speed;
+    return p.speed-d*(d.Dot(p.speed)/d.LengthSquared());  
   }
   public override bool MoveH(int amount, CollideCallback cb = null, Solid pusher = null){
     if(s!=null){
-      //todo - drag player when grappled to moving block
+      _wpos+=new Vector2(amount,0);
+      return false;
     }
-    return base.MoveV(amount, cb, pusher);
+    return base.MoveH(amount, cb, pusher);
+  }
+  public override bool IsRiding(Solid s){
+    return s==this.s;
   }
   public override bool MoveV(int amount, CollideCallback cb = null, Solid pusher = null){
     if(s!=null){
-      //todo - drag player when grappled to moving block
+      _wpos+=new Vector2(amount,0);
+      return false;
     }
     return base.MoveV(amount, cb, pusher);
   } 
