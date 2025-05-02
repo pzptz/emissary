@@ -8,6 +8,7 @@ public partial class Level : Node2D{
   HashSet<Entity> toremove = new();
   public Tracker Tracker = new();
   public CollisionOracle col;
+  public AudioManager audioManager;
   public float deltatime=0;
   public override void _Ready(){
     GD.Print("Level starting");
@@ -20,7 +21,12 @@ public partial class Level : Node2D{
       }
     }
     foreach(Entity e in entities) e.Awake();
+    // Audio playback
+    audioManager = new AudioManager();
+    AddChild(audioManager);
+    audioManager.PlayMusic("test.wav", true);
   }
+
   public void Add(Entity e){
     toadd.Add(e);
   }
@@ -65,8 +71,8 @@ public partial class Level : Node2D{
   }
 
   public override void _ExitTree(){
-	  foreach(Entity e in entities) Remove(e);
-	  base._ExitTree();
+    foreach(Entity e in entities) Remove(e);
+    base._ExitTree();
   }
   public void Unload(){
 

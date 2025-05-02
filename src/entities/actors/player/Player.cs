@@ -21,7 +21,8 @@ public partial class Player : Actor{
   // Run parameters
   float RETAIN_SPEED_TIME = 0.06f;	// Don't slow down after impact for this duration
   
-  
+  // Audio reference
+  private AudioManager _audioManager;
 
   float jumpControlTimer = 0;
   float jumpControlSpeed = 0;
@@ -46,16 +47,17 @@ public partial class Player : Actor{
   public override void _Ready() {
     base._Ready();
     _dialogic = GetNode("/root/Dialogic");
+    _audioManager = GetNode<AudioManager>("/root/AudioManager");
   }
 
   public override void _EnterTree(){
-	  base._EnterTree();
-	  collider = normalHitbox;
+    base._EnterTree();
+    collider = normalHitbox;
   }
 
   public override void Awake(){
     spawnpoint = getSpawnpointFromName(LevelTransition.nextSpawnpointName);
-	  spawn();
+    spawn();
   }
 
   Vector2 getSpawnpointFromName(string name){
@@ -73,6 +75,15 @@ public partial class Player : Actor{
   }
   public bool alive = true;
 
+  void playSound(string filename) {
+    if (_audioManager != null) {
+      GD.Print($"Playing {filename} sound");
+      _audioManager.PlaySfx($"{filename}.wav");
+    } else {
+      GD.PrintErr("Cannot play sound: AudioManager is null");
+    }
+  }
+
   public void spawn(){
 		wpos = getSpawnpointFromName(LevelTransition.nextSpawnpointName);;
     speed = Vector2.Zero;
@@ -85,7 +96,9 @@ public partial class Player : Actor{
     coyoteJumpAvailable = false;
     alive = true;
   	GD.Print("Spawn at " + wpos);
+    playSound("spawn");
   }
+  
   void normaljump(){
     GD.Print("jump");
     state = State.normal;
@@ -97,7 +110,9 @@ public partial class Player : Actor{
     }
     speed += liftspeed;
     jumpControlSpeed = speed.Y;
+    playSound("jump");
   }
+  
   void wallJump(int side){
     GD.Print("wj");
     Inputs.jump.ConsumeBuffer();
@@ -109,6 +124,7 @@ public partial class Player : Actor{
     speed+=liftspeed;
     jumpControlSpeed = speed.Y;
     if(Inputs.hfacing!=0) forceX = side*WALLJUMP_FORCE_X;
+    playSound("walljump");
   }
 
   public void normalUpdate(float dt){
@@ -327,40 +343,40 @@ public partial class Player : Actor{
     return false;
   }
 
-	public override void _Input(InputEvent @event)
-	{
-		if (@event.IsActionPressed("interact"))
-		{
-			// Find closest interactable
-			Area2D interactionRange = GetNode<Area2D>("InteractionRadius");
-			Array<Area2D> interactables = interactionRange.GetOverlappingAreas();
-			// Unlike gdscript, Godot's C# library doesn't support lambdas, so we do this the old fashioned way
-			Area2D closest = null;
-			float closestDistance = float.MaxValue;
-			foreach (Area2D interactable in interactables)
-			{
-				float distance = Position.DistanceTo(interactable.Position);
-				if (distance < closestDistance)
-				{
-					closestDistance = distance;
-					closest = interactable;
-				}
-			}
-			if (closest == null)
-			{
-				return;
-			}
-			GD.Print($"Closest interactable: {closest}");
-			Conversationalist conversationalist = closest.GetParent<Conversationalist>();
-			// Handle dialog stuff
-			// if (_dialogic.Get("current_timeline") != null) {
-			// 	return;
-			// }
-			_dialogic.Call("start", conversationalist.timeline);
-			GetViewport().SetInputAsHandled();
+  public override void _Input(InputEvent @event)
+  {
+    if (@event.IsActionPressed("interact"))
+    {
+      // Find closest interactable
+      Area2D interactionRange = GetNode<Area2D>("InteractionRadius");
+      Array<Area2D> interactables = interactionRange.GetOverlappingAreas();
+      // Unlike gdscript, Godot's C# library doesn't support lambdas, so we do this the old fashioned way
+      Area2D closest = null;
+      float closestDistance = float.MaxValue;
+      foreach (Area2D interactable in interactables)
+      {
+        float distance = Position.DistanceTo(interactable.Position);
+        if (distance < closestDistance)
+        {
+          closestDistance = distance;
+          closest = interactable;
+        }
+      }
+      if (closest == null)
+      {
+        return;
+      }
+      GD.Print($"Closest interactable: {closest}");
+      Conversationalist conversationalist = closest.GetParent<Conversationalist>();
+      // Handle dialog stuff
+      // if (_dialogic.Get("current_timeline") != null) {
+      // 	return;
+      // }
+      _dialogic.Call("start", conversationalist.timeline);
+      GetViewport().SetInputAsHandled();
 
-			GD.Print("interact");
-		}
-	}
+      GD.Print("interact");
+    }
+  }
 
 }
