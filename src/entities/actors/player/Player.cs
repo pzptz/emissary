@@ -170,6 +170,11 @@ public partial class Player : Actor{
 	} else {
 	  retainSpeedTimer = 0.06f;
 	}
+		if (!grounded)
+{
+	animation.Play("jump");
+}
+else{
 	if (inputX != 0)
 	{
 		if (animation.CurrentAnimation != "running")
@@ -183,6 +188,7 @@ public partial class Player : Actor{
 
 	  animation.Play("standing");
 	}
+}
 	
   }
 
