@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dqdqsjpm67qc3"]
+
+[ext_resource type="PackedScene" uid="uid://cwaw4t601k7cf" path="res://src/entities/solids/solid.tscn" id="1_n02yj"]
+[ext_resource type="Script" uid="uid://lrt2ri1dnwnk" path="res://src/entities/solids/Toggler/Toggler.cs" id="2_5p08o"]
+
+[node name="Toggler" instance=ExtResource("1_n02yj")]
+script = ExtResource("2_5p08o")
+dirvec = Vector2(0, 0)
+time = 0.0
+size = Vector2(0, 0)
