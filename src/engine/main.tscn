@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://c6tyc2nk8pqm8"]
+
+[ext_resource type="Script" uid="uid://dmf0y0sltge7d" path="res://src/engine/Main.cs" id="1_jxksc"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_jxksc")
+firstlevelpath = "res://levels/testlevel2.tscn"
+firstspawnpoint = "SpawnLeft"

@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="wax"
-run/main_scene="uid://jde3vp8l6wwe"
+run/main_scene="uid://c6tyc2nk8pqm8"
 config/features=PackedStringArray("4.4", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 Dialogic="*res://addons/dialogic/Core/DialogicGameHandler.gd"
+AudioManager="*res://src/util/AudioManager.cs"
 
 [dialogic]
 
