@@ -2,7 +2,7 @@ using Godot;
 using System;
 
 [Tracked]
-public partial class LevelTransition : Entity {
+public partial class LevelTransition : Entity, IPlayerCollider {
 
   // Corresponding LevelTransition pair
   [Export] string nextLevelPath;
@@ -20,8 +20,8 @@ public partial class LevelTransition : Entity {
 
   public override void _EnterTree(){
   	base._EnterTree();
-  	collider = new FloatRect(Vector2.Zero,(GlobalTransform.Scale*baseSize).Round());
-  	GD.Print($"LevelTransition collider: {collider} Position:{GlobalPosition}");
+  	collider = new FloatRect(Vector2.Zero,(GlobalTransform.Scale*baseSize/Main.GLOBSCALE).Round());
+  	//GD.Print($"LevelTransition collider: {collider} Position:{GlobalPosition}");
   }
 
   public override void _Ready() {
@@ -31,12 +31,9 @@ public partial class LevelTransition : Entity {
 	  preloadNextLevel = ResourceLoader.Load<PackedScene>(nextLevelPath);
   }
 
-  public override void CollisionCallback(Entity e){
-	  base.CollisionCallback(e);
-
-	  if (e is Player) {
-		  nextLevel = preloadNextLevel;
-  	  nextSpawnpointName = spawnpointName;
-	  }
+  public void onPlayer(Player e){
+    //GD.Print($"hit level trans to {nextLevelPath} with collider {}");
+    nextSpawnpointName = spawnpointName;
+    nextLevel = preloadNextLevel;
   }
 }

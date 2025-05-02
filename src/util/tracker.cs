@@ -31,18 +31,22 @@ public class Tracker{
     foreach(Type ty in h) entTracker[ty].Add(e);
   }
   public void Remove(Entity e){
+    if(e == null){
+      GD.Print("null entity removed?");
+      return;
+    }
     if(trackedAs.TryGetValue(e.GetType(),out var h))foreach(var t in h){
       entTracker[t].Remove(e);
     }
   }
-  public Entity GetEntity<T>() where T:Entity{
+  public Entity GetEntity<T>(){
     if(entTracker.TryGetValue(typeof(T), out var h)){
       if(h.Count==0) return null;
       return h.First();
     }
     return null;
   }
-  public IEnumerable<T> GetEntities<T>() where T:Entity{
+  public IEnumerable<T> GetEntities<T>(){
     if(entTracker.TryGetValue(typeof(T), out var h)){
       return new List<T>(h.Cast<T>());
     }
