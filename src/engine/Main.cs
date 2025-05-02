@@ -4,6 +4,8 @@ using System;
 public partial class Main : Node2D{
   [Export] 
   string firstlevelpath = "";
+  [Export]
+  string firstspawnpoint = "";
   Node2D Gameplay;
   public static float GLOBSCALE {get; private set;} = 4;
 
@@ -17,6 +19,7 @@ public partial class Main : Node2D{
     Gameplay.Name = "Gameplay";
     Gameplay.Scale = new Vector2(GLOBSCALE, GLOBSCALE); // Apply 4x scale here
     AddChild(Gameplay);
+    LevelTransition.nextSpawnpointName = firstspawnpoint;
     SetLevel(ResourceLoader.Load<PackedScene>(firstlevelpath));
     if(instance == null) instance = this;
     else GD.PushError("bad bad bad bad engine is not unique");

@@ -59,21 +59,22 @@ public partial class Player : Actor{
   }
 
   Vector2 getSpawnpointFromName(string name){
-    // GD.Print("Looking for spawnpoint " + name);
-    if (name == "") return Position;
+    //GD.Print("Looking for spawnpoint " + name);
+    if (name == "") return wpos;
 
     foreach(Spawnpoint s in Level.Tracker.GetEntities<Spawnpoint>()) {
       // GD.Print("Checking Spawnpoint " + s.Name);
       if (s.Name == LevelTransition.nextSpawnpointName) {
-        // GD.Print("Spawnpoint " + s.Name + " found");
-        return s.Position;
+        //GD.Print("Spawnpoint " + s.Name + " found "+s.wpos.ToString());
+        return s.wpos;
       }
     }
-    return Position;
+    return wpos;
   }
+  public bool alive = true;
 
-  void spawn(){
-		Position = spawnpoint;
+  public void spawn(){
+		wpos = getSpawnpointFromName(LevelTransition.nextSpawnpointName);;
     speed = Vector2.Zero;
     jumpControlSpeed = 0;
     jumpControlTimer = 0f;
@@ -82,7 +83,8 @@ public partial class Player : Actor{
     retainSpeedTimer = 0f;
     forceX = 0;
     coyoteJumpAvailable = false;
-  	GD.Print("Spawn at " + Position);
+    alive = true;
+  	GD.Print("Spawn at " + wpos);
   }
   void normaljump(){
     GD.Print("jump");
@@ -198,18 +200,17 @@ public partial class Player : Actor{
     }
     return false;
   }
+  public void Die(){
+    alive = false;
+  }
 
   public override void Update(float dt){
     // Interact with LevelTransition objects 
+    if(!alive) spawn();
     foreach(IPlayerCollider pc in Level.col.CheckCollideAll<IPlayerCollider>(this)){
       pc.onPlayer(this);
+      if(!alive) break;
     }
-
-    // Interact with hazards
-    if(Level.col.CheckCollideFirst<Hazard>(this) != null) {
-      spawn();
-      return;
-    } 
 
     grounded = Level.col.CheckCollideFirst<Solid>(this,wpos+Vector2.Down)!=null && speed.Y>=0;
 
