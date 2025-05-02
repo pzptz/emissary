@@ -11,8 +11,6 @@ public partial class Level : Node2D{
   public override void _Ready(){
 	col = new CollisionOracle(this);
 	base._Ready();
-	audioManager = new AudioManager();
-	AddChild(audioManager);
 	foreach(Node n in GetChildren()){
 	  // GD.Print($"{n.GetType()}");
 	  if(n is Entity e){
@@ -20,6 +18,9 @@ public partial class Level : Node2D{
 	  }
 	}
 	foreach(Entity e in entities) e.Awake();
+	// Audio playback
+	audioManager = new AudioManager();
+	AddChild(audioManager);
 	audioManager.PlayMusic("test.wav", true);
   }
   public void Add(Entity e){

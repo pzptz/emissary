@@ -19,7 +19,8 @@ public partial class Player : Actor{
   // Run parameters
   float RETAIN_SPEED_TIME = 0.06f;	// Don't slow down after impact for this duration
   
-  
+  // Audio reference
+  private AudioManager _audioManager;
 
   float jumpControlTimer = 0;
   float jumpControlSpeed = 0;
@@ -36,6 +37,7 @@ public partial class Player : Actor{
   public override void _Ready() {
     base._Ready();
     _dialogic = GetNode("/root/Dialogic");
+    _audioManager = GetNode<AudioManager>("/root/AudioManager");
   }
 
   public override void _EnterTree(){
@@ -62,6 +64,15 @@ public partial class Player : Actor{
     return Position;
   }
 
+  void playSound(string filename) {
+    if (_audioManager != null) {
+      GD.Print($"Playing {filename} sound");
+      _audioManager.PlaySfx($"{filename}.wav");
+    } else {
+      GD.PrintErr("Cannot play sound: AudioManager is null");
+    }
+  }
+
   void spawn(){
 		Position = spawnpoint;
     speed = Vector2.Zero;
@@ -73,7 +84,9 @@ public partial class Player : Actor{
     forceX = 0;
     coyoteJumpAvailable = false;
   	GD.Print("Spawn at " + Position);
+    playSound("spawn");
   }
+  
   void normaljump(){
     //GD.Print("jump");
     coyoteJumpAvailable = false;
@@ -81,7 +94,9 @@ public partial class Player : Actor{
     speed.Y = JUMP_SPEED_Y;
     speed.X += inputX*JUMP_SPEED_X;
     jumpControlSpeed = speed.Y;
+    playSound("jump");
   }
+  
   void wallJump(int side){
     Inputs.jump.ConsumeBuffer();
     jumpControlTimer = JUMP_DURATION;
@@ -89,6 +104,7 @@ public partial class Player : Actor{
     speed.X = side*WALLJUMP_SPEED_X;
     jumpControlSpeed = speed.Y;
     if(Inputs.hfacing!=0) forceX = side*WALLJUMP_FORCE_X;
+    playSound("walljump");
   }
   
 
