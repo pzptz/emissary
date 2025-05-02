@@ -3,152 +3,152 @@ using System;
 
 public partial class AudioManager : Node
 {
-	// Audio stream player nodes
-	private AudioStreamPlayer _musicPlayer;
-	private AudioStreamPlayer _sfxPlayer;
-	private AudioStreamPlayer _generatedAudioPlayer;
-	
-	// Paths to audio files
-	private const string MUSIC_PATH = "res://assets/music/";
-	private const string SFX_PATH = "res://assets/sfx/";
-	
-	// Called when the node enters the scene tree for the first time
-	public override void _Ready()
-	{
-		// Initialize audio players
-		_musicPlayer = new AudioStreamPlayer();
-		_sfxPlayer = new AudioStreamPlayer();
-		_generatedAudioPlayer = new AudioStreamPlayer();
-		
-		// Add them as children to this node
-		AddChild(_musicPlayer);
-		AddChild(_sfxPlayer);
-		AddChild(_generatedAudioPlayer);
-		
-		// Set up initial properties
-		_musicPlayer.VolumeDb = -5.0f; // Slightly quieter than default
-		_sfxPlayer.VolumeDb = 0.0f;    // Default volume
-		
-		GD.Print("AudioManager initialized");
-	}
-	
-	// Play a music track
-	public void PlayMusic(string filename, bool loop = true)
-	{
-		string fullPath = MUSIC_PATH + filename;
-		var audioStream = GD.Load<AudioStream>(fullPath);
-		
-		if (audioStream != null)
-		{
-			_musicPlayer.Stream = audioStream;
-			//_musicPlayer.Stream.Loop = loop;
-			_musicPlayer.Play();
-			GD.Print($"Playing music: {filename}");
-		}
-		else
-		{
-			GD.PrintErr($"Failed to load music file: {fullPath}");
-		}
-	}
-	
-	// Play a sound effect
-	public void PlaySfx(string filename)
-	{
-		string fullPath = SFX_PATH + filename;
-		var audioStream = GD.Load<AudioStream>(fullPath);
-		
-		if (audioStream != null)
-		{
-			_sfxPlayer.Stream = audioStream;
-			_sfxPlayer.Play();
-			GD.Print($"Playing SFX: {filename}");
-		}
-		else
-		{
-			GD.PrintErr($"Failed to load SFX file: {fullPath}");
-		}
-	}
-	
-	// Stop the music
-	public void StopMusic()
-	{
-		_musicPlayer.Stop();
-	}
-	
-	// Change music volume (in decibels)
-	public void SetMusicVolume(float volumeDb)
-	{
-		_musicPlayer.VolumeDb = volumeDb;
-	}
-	
-	// Change SFX volume (in decibels)
-	public void SetSfxVolume(float volumeDb)
-	{
-		_sfxPlayer.VolumeDb = volumeDb;
-	}
-	
-	// Generate and play a simple tone
-	public void PlayGeneratedTone(float frequency = 440.0f, float duration = 1.0f, float amplitude = 0.5f)
-	{
-		// Create a new AudioStreamGenerator
-		var generator = new AudioStreamGenerator();
-		generator.MixRate = 44100; // CD quality
-		generator.BufferLength = 0.5f; // Buffer length in seconds
-		
-		_generatedAudioPlayer.Stream = generator;
-		_generatedAudioPlayer.Play();
-		
-		// Get the AudioStreamGeneratorPlayback from the player
-		var playback = _generatedAudioPlayer.GetStreamPlayback() as AudioStreamGeneratorPlayback;
-		
-		if (playback != null)
-		{
-			// Number of samples to generate
-			int sampleCount = (int)(duration * generator.MixRate);
-			
-			// Fill the buffer with a sine wave
-			for (int i = 0; i < sampleCount; i++)
-			{
-				float phase = (float)i / generator.MixRate * frequency * Mathf.Tau;
-				float sample = amplitude * Mathf.Sin(phase);
-				
-				// Push sample to buffer (left and right channels)
-				playback.PushFrame(new Vector2(sample, sample));
-			}
-			
-			GD.Print($"Generated tone at {frequency}Hz for {duration} seconds");
-		}
-	}
-	
-	// Generate white noise
-	public void PlayWhiteNoise(float duration = 1.0f, float amplitude = 0.2f)
-	{
-		var generator = new AudioStreamGenerator();
-		generator.MixRate = 44100;
-		generator.BufferLength = 0.5f;
-		
-		_generatedAudioPlayer.Stream = generator;
-		_generatedAudioPlayer.Play();
-		
-		var playback = _generatedAudioPlayer.GetStreamPlayback() as AudioStreamGeneratorPlayback;
-		
-		if (playback != null)
-		{
-			// Create a random number generator
-			var random = new Random();
-			int sampleCount = (int)(duration * generator.MixRate);
-			
-			// Fill the buffer with white noise
-			for (int i = 0; i < sampleCount; i++)
-			{
-				// Generate random value between -1 and 1
-				float sample = (float)((random.NextDouble() * 2.0) - 1.0) * amplitude;
-				
-				// Push sample to buffer
-				playback.PushFrame(new Vector2(sample, sample));
-			}
-			
-			GD.Print($"Generated white noise for {duration} seconds");
-		}
-	}
+    // Audio stream player nodes
+    private AudioStreamPlayer _musicPlayer;
+    private AudioStreamPlayer _sfxPlayer;
+    private AudioStreamPlayer _generatedAudioPlayer;
+
+    // Paths to audio files
+    private const string MUSIC_PATH = "res://assets/music/";
+    private const string SFX_PATH = "res://assets/sfx/";
+
+    // Called when the node enters the scene tree for the first time
+    public override void _Ready()
+    {
+        // Initialize audio players
+        _musicPlayer = new AudioStreamPlayer();
+        _sfxPlayer = new AudioStreamPlayer();
+        _generatedAudioPlayer = new AudioStreamPlayer();
+        
+        // Add them as children to this node
+        AddChild(_musicPlayer);
+        AddChild(_sfxPlayer);
+        AddChild(_generatedAudioPlayer);
+        
+        // Set up initial properties
+        _musicPlayer.VolumeDb = -5.0f; // Slightly quieter than default
+        _sfxPlayer.VolumeDb = 0.0f;    // Default volume
+        
+        GD.Print("AudioManager initialized");
+    }
+
+    // Play a music track
+    public void PlayMusic(string filename, bool loop = true)
+    {
+        string fullPath = MUSIC_PATH + filename;
+        var audioStream = GD.Load<AudioStream>(fullPath);
+        
+        if (audioStream != null)
+        {
+            _musicPlayer.Stream = audioStream;
+            //_musicPlayer.Stream.Loop = loop;
+            _musicPlayer.Play();
+            GD.Print($"Playing music: {filename}");
+        }
+        else
+        {
+            GD.PrintErr($"Failed to load music file: {fullPath}");
+        }
+    }
+
+    // Play a sound effect
+    public void PlaySfx(string filename)
+    {
+        string fullPath = SFX_PATH + filename;
+        var audioStream = GD.Load<AudioStream>(fullPath);
+        
+        if (audioStream != null)
+        {
+            _sfxPlayer.Stream = audioStream;
+            _sfxPlayer.Play();
+            GD.Print($"Playing SFX: {filename}");
+        }
+        else
+        {
+            GD.PrintErr($"Failed to load SFX file: {fullPath}");
+        }
+    }
+
+    // Stop the music
+    public void StopMusic()
+    {
+        _musicPlayer.Stop();
+    }
+
+    // Change music volume (in decibels)
+    public void SetMusicVolume(float volumeDb)
+    {
+        _musicPlayer.VolumeDb = volumeDb;
+    }
+
+    // Change SFX volume (in decibels)
+    public void SetSfxVolume(float volumeDb)
+    {
+        _sfxPlayer.VolumeDb = volumeDb;
+    }
+
+    // Generate and play a simple tone
+    public void PlayGeneratedTone(float frequency = 440.0f, float duration = 1.0f, float amplitude = 0.5f)
+    {
+        // Create a new AudioStreamGenerator
+        var generator = new AudioStreamGenerator();
+        generator.MixRate = 44100; // CD quality
+        generator.BufferLength = 0.5f; // Buffer length in seconds
+        
+        _generatedAudioPlayer.Stream = generator;
+        _generatedAudioPlayer.Play();
+        
+        // Get the AudioStreamGeneratorPlayback from the player
+        var playback = _generatedAudioPlayer.GetStreamPlayback() as AudioStreamGeneratorPlayback;
+        
+        if (playback != null)
+        {
+            // Number of samples to generate
+            int sampleCount = (int)(duration * generator.MixRate);
+            
+            // Fill the buffer with a sine wave
+            for (int i = 0; i < sampleCount; i++)
+            {
+                float phase = (float)i / generator.MixRate * frequency * Mathf.Tau;
+                float sample = amplitude * Mathf.Sin(phase);
+                
+                // Push sample to buffer (left and right channels)
+                playback.PushFrame(new Vector2(sample, sample));
+            }
+            
+            GD.Print($"Generated tone at {frequency}Hz for {duration} seconds");
+        }
+    }
+
+    // Generate white noise
+    public void PlayWhiteNoise(float duration = 1.0f, float amplitude = 0.2f)
+    {
+        var generator = new AudioStreamGenerator();
+        generator.MixRate = 44100;
+        generator.BufferLength = 0.5f;
+        
+        _generatedAudioPlayer.Stream = generator;
+        _generatedAudioPlayer.Play();
+        
+        var playback = _generatedAudioPlayer.GetStreamPlayback() as AudioStreamGeneratorPlayback;
+        
+        if (playback != null)
+        {
+            // Create a random number generator
+            var random = new Random();
+            int sampleCount = (int)(duration * generator.MixRate);
+            
+            // Fill the buffer with white noise
+            for (int i = 0; i < sampleCount; i++)
+            {
+                // Generate random value between -1 and 1
+                float sample = (float)((random.NextDouble() * 2.0) - 1.0) * amplitude;
+                
+                // Push sample to buffer
+                playback.PushFrame(new Vector2(sample, sample));
+            }
+            
+            GD.Print($"Generated white noise for {duration} seconds");
+        }
+    }
 }

@@ -41,13 +41,13 @@ public partial class Player : Actor{
   }
 
   public override void _EnterTree(){
-	  base._EnterTree();
-	  collider = normalHitbox;
+    base._EnterTree();
+    collider = normalHitbox;
   }
 
   public override void Awake(){
     spawnpoint = getSpawnpointFromName(LevelTransition.nextSpawnpointName);
-	  spawn();
+    spawn();
   }
 
   Vector2 getSpawnpointFromName(string name){
@@ -74,7 +74,7 @@ public partial class Player : Actor{
   }
 
   void spawn(){
-		Position = spawnpoint;
+    Position = spawnpoint;
     speed = Vector2.Zero;
     jumpControlSpeed = 0;
     jumpControlTimer = 0f;
@@ -178,40 +178,40 @@ public partial class Player : Actor{
     }
   }
 
-	public override void _Input(InputEvent @event)
-	{
-		if (@event.IsActionPressed("interact"))
-		{
-			// Find closest interactable
-			Area2D interactionRange = GetNode<Area2D>("InteractionRadius");
-			Array<Area2D> interactables = interactionRange.GetOverlappingAreas();
-			// Unlike gdscript, Godot's C# library doesn't support lambdas, so we do this the old fashioned way
-			Area2D closest = null;
-			float closestDistance = float.MaxValue;
-			foreach (Area2D interactable in interactables)
-			{
-				float distance = Position.DistanceTo(interactable.Position);
-				if (distance < closestDistance)
-				{
-					closestDistance = distance;
-					closest = interactable;
-				}
-			}
-			if (closest == null)
-			{
-				return;
-			}
-			GD.Print($"Closest interactable: {closest}");
-			Conversationalist conversationalist = closest.GetParent<Conversationalist>();
-			// Handle dialog stuff
-			// if (_dialogic.Get("current_timeline") != null) {
-			// 	return;
-			// }
-			_dialogic.Call("start", conversationalist.timeline);
-			GetViewport().SetInputAsHandled();
+  public override void _Input(InputEvent @event)
+  {
+    if (@event.IsActionPressed("interact"))
+    {
+      // Find closest interactable
+      Area2D interactionRange = GetNode<Area2D>("InteractionRadius");
+      Array<Area2D> interactables = interactionRange.GetOverlappingAreas();
+      // Unlike gdscript, Godot's C# library doesn't support lambdas, so we do this the old fashioned way
+      Area2D closest = null;
+      float closestDistance = float.MaxValue;
+      foreach (Area2D interactable in interactables)
+      {
+        float distance = Position.DistanceTo(interactable.Position);
+        if (distance < closestDistance)
+        {
+          closestDistance = distance;
+          closest = interactable;
+        }
+      }
+      if (closest == null)
+      {
+        return;
+      }
+      GD.Print($"Closest interactable: {closest}");
+      Conversationalist conversationalist = closest.GetParent<Conversationalist>();
+      // Handle dialog stuff
+      // if (_dialogic.Get("current_timeline") != null) {
+      // 	return;
+      // }
+      _dialogic.Call("start", conversationalist.timeline);
+      GetViewport().SetInputAsHandled();
 
-			GD.Print("interact");
-		}
-	}
+      GD.Print("interact");
+    }
+  }
 
 }
