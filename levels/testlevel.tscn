@@ -6,11 +6,12 @@
 [ext_resource type="PackedScene" uid="uid://b54lk25siqksa" path="res://src/entities/playercolliders/leveltransitions/level_transition.tscn" id="4_t3dhk"]
 [ext_resource type="PackedScene" uid="uid://3whayu07f0y" path="res://src/entities/spawnpoints/spawnpoint.tscn" id="5_8j3fl"]
 [ext_resource type="PackedScene" uid="uid://dqdqsjpm67qc3" path="res://src/entities/solids/Toggler/toggler.tscn" id="7_82lur"]
+[ext_resource type="PackedScene" uid="uid://cxv2nwy26d66o" path="res://src/entities/hazards/hazard.tscn" id="6_l0kak"]
 
 [node name="Testlevel" instance=ExtResource("1_uu6m2")]
 
 [node name="Player" parent="." index="0" instance=ExtResource("2_hb8io")]
-position = Vector2(54, 37)
+position = Vector2(29, 137)
 
 [node name="Solid" parent="." index="1" instance=ExtResource("3_hb8io")]
 position = Vector2(15, 138)
@@ -25,7 +26,7 @@ position = Vector2(10, 20)
 scale = Vector2(1, 15)
 
 [node name="TransitionRight" parent="." index="4" instance=ExtResource("4_t3dhk")]
-position = Vector2(166, 107)
+position = Vector2(164, 104)
 nextLevelPath = "res://levels/testlevel2.tscn"
 spawnpointName = "SpawnLeft"
 
@@ -35,13 +36,16 @@ nextLevelPath = "res://levels/testlevel2.tscn"
 spawnpointName = "SpawnRight"
 
 [node name="SpawnRight" parent="." index="6" instance=ExtResource("5_8j3fl")]
-position = Vector2(150, 105)
+position = Vector2(142, 112)
 
 [node name="SpawnTop" parent="." index="7" instance=ExtResource("5_8j3fl")]
-position = Vector2(53, 32)
 
-[node name="Toggler" parent="." index="8" instance=ExtResource("7_82lur")]
-position = Vector2(-25, 102)
-scale = Vector2(10, 1)
-dirvec = Vector2(50, 0)
-time = 0.5
+position = Vector2(29, 136)
+
+[node name="Hazard" parent="." index="8" instance=ExtResource("6_l0kak")]
+position = Vector2(113, 106)
+
+[node name="Hazard2" parent="." index="9" instance=ExtResource("6_l0kak")]
+position = Vector2(47, 182)
+scale = Vector2(15, 1)
+
