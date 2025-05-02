@@ -6,30 +6,34 @@ public partial class Level : Node2D{
   List<Entity> entities = new();
   public Tracker Tracker = new();
   public CollisionOracle col;
+  public AudioManager audioManager;
 
   public override void _Ready(){
-    col = new CollisionOracle(this);
-    base._Ready();
-    foreach(Node n in GetChildren()){
-      // GD.Print($"{n.GetType()}");
-      if(n is Entity e){
-        Add(e);
-      }
-    }
-    foreach(Entity e in entities) e.Awake();
+	col = new CollisionOracle(this);
+	base._Ready();
+	audioManager = new AudioManager();
+	AddChild(audioManager);
+	foreach(Node n in GetChildren()){
+	  // GD.Print($"{n.GetType()}");
+	  if(n is Entity e){
+		Add(e);
+	  }
+	}
+	foreach(Entity e in entities) e.Awake();
+	audioManager.PlayMusic("test.wav", true);
   }
   public void Add(Entity e){
-    // GD.Print($"Adding {e.GetType()}");
-    entities.Add(e);
-    // GD.Print($"here2 {e.GetType()}");
-    Tracker.Add(e);
-    // GD.Print($"here3 {e.GetType()}");
-    e.Added(this);
+	// GD.Print($"Adding {e.GetType()}");
+	entities.Add(e);
+	// GD.Print($"here2 {e.GetType()}");
+	Tracker.Add(e);
+	// GD.Print($"here3 {e.GetType()}");
+	e.Added(this);
   }
   public void Remove(Entity e){
-    entities.Remove(e);
-    Tracker.Remove(e);
-    e.Removed(this);
+	entities.Remove(e);
+	Tracker.Remove(e);
+	e.Removed(this);
   }
 
   public override void _Process(double delta){
@@ -40,10 +44,10 @@ public partial class Level : Node2D{
   	  e.Update((float) delta);
   	}
 
-    // Transition to another level, if there is one indicated by LevelTransition
+	// Transition to another level, if there is one indicated by LevelTransition
   	if (LevelTransition.nextLevel != null) {
   	  GetTree().ChangeSceneToPacked(LevelTransition.nextLevel);
-	    LevelTransition.nextLevel = null;
+		LevelTransition.nextLevel = null;
 	  }
   }
 
