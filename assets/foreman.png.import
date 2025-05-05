@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5763avvt3ju3"
-path="res://.godot/imported/L3-Layer.png-b20e55fc36870aa7eb55f9d49f9c0360.ctex"
+uid="uid://cydsbktrw376l"
+path="res://.godot/imported/foreman.png-1079c9420c4769639b62ed338435ab3f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Character 2/L3-Layer.png"
-dest_files=["res://.godot/imported/L3-Layer.png-b20e55fc36870aa7eb55f9d49f9c0360.ctex"]
+source_file="res://assets/foreman.png"
+dest_files=["res://.godot/imported/foreman.png-1079c9420c4769639b62ed338435ab3f.ctex"]
 
 [params]
 

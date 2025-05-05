@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d25t1mj5urmhl"
-path="res://.godot/imported/L0-Layer 3.png-81a4c259ca03ff308ddd7cc89f267793.ctex"
+uid="uid://c2vxfseovo1uf"
+path="res://.godot/imported/Anna.png-d5b0b4f859af0cdd7dfc79064edb4614.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Character 2/L0-Layer 3.png"
-dest_files=["res://.godot/imported/L0-Layer 3.png-81a4c259ca03ff308ddd7cc89f267793.ctex"]
+source_file="res://assets/Anna.png"
+dest_files=["res://.godot/imported/Anna.png-d5b0b4f859af0cdd7dfc79064edb4614.ctex"]
 
 [params]
 

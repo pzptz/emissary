@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdb67ghv13ivo"
-path="res://.godot/imported/L1-Layer 2+.png-688f1bdb6d9782677cba8548bb8798c4.ctex"
+uid="uid://caogeujmfgg4v"
+path="res://.godot/imported/blonde.png-44653bd8f3b87e6171f6c11c1cbe17a8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Character 2/L1-Layer 2+.png"
-dest_files=["res://.godot/imported/L1-Layer 2+.png-688f1bdb6d9782677cba8548bb8798c4.ctex"]
+source_file="res://assets/blonde.png"
+dest_files=["res://.godot/imported/blonde.png-44653bd8f3b87e6171f6c11c1cbe17a8.ctex"]
 
 [params]
 
