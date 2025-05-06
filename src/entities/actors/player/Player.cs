@@ -19,8 +19,8 @@ public partial class Player : Actor{
     _audioManager = GetNode<AudioManager>("/root/AudioManager");
   }
 
-  static FloatRect normalHitbox = new FloatRect(-4,-11,8,11);
-  static FloatRect normalHurtbox = new FloatRect(-4,-11,8,9);
+  static FloatRect normalHitbox = new FloatRect(-4,-25,8,25);
+  static FloatRect normalHurtbox = new FloatRect(-4,-25,8,20);
 
   // Jump parameters
   float TERMINAL_VEL = 160f;

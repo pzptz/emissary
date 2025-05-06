@@ -91,7 +91,7 @@ script = ExtResource("2_il23n")
 shape = SubResource("CircleShape2D_2fn0v")
 
 [node name="Sprite2D" type="Sprite2D" parent="." index="1"]
-position = Vector2(1, -10)
+position = Vector2(0, -15)
 texture = ExtResource("3_il23n")
 hframes = 5
 
