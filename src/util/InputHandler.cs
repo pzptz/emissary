@@ -39,13 +39,31 @@ public class VButton{
 }
 
 public static class Inputs{
-  public static VButton jump = new(Key.D);
-  public static VButton roll = new(Key.S);
-  public static VButton grapple = new(Key.A);
-  public static VButton up = new(Key.O);
-  public static VButton down = new(Key.L);
-  public static VButton left = new(Key.K);
-  public static VButton right = new(Key.Semicolon);
+  public static Key JUMP_KEY = Key.D;
+  public static Key ROLL_KEY = Key.S;
+  public static Key GRAPPLE_KEY = Key.A;
+  public static Key UP_KEY = Key.Up;
+  public static Key DOWN_KEY = Key.Down;
+  public static Key LEFT_KEY = Key.Left;
+  public static Key RIGHT_KEY = Key.Right;
+
+  public static VButton jump = new(JUMP_KEY);
+  public static VButton roll = new(ROLL_KEY);
+  public static VButton grapple = new(GRAPPLE_KEY);
+  public static VButton up = new(UP_KEY);
+  public static VButton down = new(DOWN_KEY);
+  public static VButton left = new(LEFT_KEY);
+  public static VButton right = new(RIGHT_KEY);
+
+  public static void SetButtons(){
+    jump = new(JUMP_KEY);
+    roll = new(ROLL_KEY);
+    grapple = new(GRAPPLE_KEY);
+    up = new(UP_KEY);
+    down = new(DOWN_KEY);
+    left = new(LEFT_KEY);
+    right = new(RIGHT_KEY); 
+  }
 
   public static  void Update(){
     jump.Update(); roll.Update(); grapple.Update();
