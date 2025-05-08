@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://jde3vp8l6wwe"]
+[gd_scene load_steps=13 format=4 uid="uid://jde3vp8l6wwe"]
 
 [ext_resource type="PackedScene" uid="uid://dpopfem372tgu" path="res://src/level/level.tscn" id="1_uu6m2"]
 [ext_resource type="PackedScene" uid="uid://dyunuqr00uvsu" path="res://src/entities/actors/player/player.tscn" id="2_hb8io"]
@@ -7,8 +7,25 @@
 [ext_resource type="PackedScene" uid="uid://b54lk25siqksa" path="res://src/entities/playercolliders/leveltransitions/level_transition.tscn" id="4_t3dhk"]
 [ext_resource type="PackedScene" uid="uid://3whayu07f0y" path="res://src/entities/spawnpoints/spawnpoint.tscn" id="5_8j3fl"]
 [ext_resource type="PackedScene" uid="uid://cxv2nwy26d66o" path="res://src/entities/hazards/hazard.tscn" id="6_l0kak"]
+[ext_resource type="Texture2D" uid="uid://olyjsckikuc0" path="res://assets/basic_tilemap.png" id="8_82lur"]
+[ext_resource type="PackedScene" uid="uid://0drstoi57yqn" path="res://src/entities/solids/TileSolid/tile_solid.tscn" id="9_dyqbh"]
+[ext_resource type="PackedScene" uid="uid://dqdqsjpm67qc3" path="res://src/entities/solids/Toggler/toggler.tscn" id="10_01x3j"]
 
-[node name="Testlevel2" instance=ExtResource("1_uu6m2")]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dyqbh"]
+texture = ExtResource("8_82lur")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_01x3j"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_dyqbh")
+
+[node name="Testlevel3" instance=ExtResource("1_uu6m2")]
 
 [node name="Player" parent="." index="0" instance=ExtResource("2_hb8io")]
 position = Vector2(29, 137)
@@ -49,3 +66,15 @@ position = Vector2(113, 106)
 [node name="Hazard2" parent="." index="9" instance=ExtResource("6_l0kak")]
 position = Vector2(47, 182)
 scale = Vector2(15, 1)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." index="10"]
+tile_map_data = PackedByteArray("AAAAAP//AAAAAAAAAAABAP//AAAAAAAAAAACAP//AAAAAAAAAAADAP//AAAAAAAAAAAEAP//AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAABAAAAAAACAAAAAAABAAAAAAADAAAAAAABAAAAAAAEAAAAAAABAAAAAAD/////AAAAAAAAAAD+/wAAAAAFAAAAAAD//wAAAAABAAAAAAD+////AAAFAAAAAAD+//7/AAAFAAAAAAD+//3/AAAFAAAAAAD+//z/AAAFAAAAAAD+//v/AAAFAAAAAAD+//r/AAAFAAAAAAD+//n/AAAFAAAAAAD+//j/AAAFAAAAAAD+//f/AAAFAAAAAAD+//b/AAAFAAAAAAD///b/AAAFAAAAAAAAAPb/AAAFAAAAAAAAAPX/AAAFAAAAAAABAPX/AAAFAAAAAAACAPX/AAAFAAAAAAADAPX/AAAFAAAAAAAEAPX/AAAFAAAAAAAEAPT/AAAFAAAAAAAFAPT/AAAFAAAAAAAGAPT/AAAFAAAAAAAHAPT/AAAFAAAAAAAIAPT/AAAFAAAAAAAJAPT/AAAFAAAAAAAKAPT/AAAFAAAAAAAIAP//AAABAAAAAAAJAP//AAAAAAAAAAAKAP//AAABAAAAAAALAP//AAABAAAAAAAMAP//AAABAAAAAAAIAAAAAAABAAAAAAAJAAAAAAABAAAAAAAKAAAAAAABAAAAAAALAAAAAAABAAAAAAAMAAAAAAABAAAAAAAKAAEAAAABAAAAAAAMAAEAAAABAAAAAAAHAAAAAAABAAAAAAAGAAAAAAABAAAAAAAGAP//AAAAAAAAAAAHAP//AAABAAAAAAAFAP7/AAAAAAAAAAAFAP//AAABAAAAAAAFAAAAAAABAAAAAAAHAP3/AAAAAAAAAAAIAP3/AAAAAAAAAAAHAP7/AAABAAAAAAAIAP7/AAABAAAAAAAKAPz/AAAAAAAAAAAKAP3/AAABAAAAAAAKAP7/AAABAAAAAAALAP7/AAABAAAAAAALAP3/AAABAAAAAAALAPz/AAAAAAAAAAAMAPz/AAAAAAAAAAAMAP3/AAABAAAAAAAMAP7/AAABAAAAAAANAPz/AAAFAAAAAAAOAPz/AAAFAAAAAAANAP3/AAABAAAAAAAOAP3/AAAFAAAAAAAOAP7/AAAFAAAAAAANAP7/AAABAAAAAAANAP//AAABAAAAAAANAAAAAAABAAAAAAAOAAAAAAABAAAAAAAOAP//AAABAAAAAAAPAAEAAAABAAAAAAAOAAEAAAABAAAAAAAPAAIAAAABAAAAAAAPAAAAAAAFAAAAAAAPAP//AAAFAAAAAAAPAP7/AAAFAAAAAAAPAP3/AAAFAAAAAAAPAPz/AAAFAAAAAAAQAPz/AAAFAAAAAAAQAPv/AAAFAAAAAAAQAPr/AAAFAAAAAAAQAPn/AAAFAAAAAAAQAPj/AAAFAAAAAAAQAPf/AAAFAAAAAAAQAPb/AAAFAAAAAAAQAPX/AAAFAAAAAAAQAPT/AAAFAAAAAAAQAP3/AAAFAAAAAAAQAP7/AAAFAAAAAAAQAP//AAAFAAAAAAAQAAAAAAAFAAAAAAAQAAIAAAAFAAAAAAAQAAEAAAAFAAAAAAALAPT/AAAFAAAAAAAMAPT/AAAFAAAAAAAMAPP/AAAFAAAAAAAMAPL/AAAFAAAAAAAQAPP/AAAFAAAAAAAQAPL/AAAFAAAAAAANAPX/AAAFAAAAAAAMAPX/AAAFAAAAAAANAPn/AAAFAAAAAAANAPj/AAAFAAAAAAANAPf/AAAFAAAAAAANAPb/AAAFAAAAAAAMAPb/AAAFAAAAAAALAPX/AAAFAAAAAAAPAPv/AAAFAAAAAAAMAPH/AAAFAAAAAAANAPH/AAAFAAAAAAAQAPH/AAAFAAAAAAAQAPD/AAAFAAAAAAAQAO//AAAFAAAAAAAQAO7/AAAFAAAAAAANAO7/AAAFAAAAAAANAO//AAAFAAAAAAANAPD/AAAFAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_01x3j")
+
+[node name="TileSolid" parent="TileMapLayer" index="0" instance=ExtResource("9_dyqbh")]
+
+[node name="Toggler" parent="." index="11" instance=ExtResource("10_01x3j")]
+position = Vector2(100, 100)
+scale = Vector2(10, 1)
+dirvec = Vector2(50, 0)
+time = 1.0

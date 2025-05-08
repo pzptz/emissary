@@ -1,4 +1,6 @@
 
+using Wax.Col;
+
 [Tracked]
 public interface IPlayerCollider:ICollidable{
   public void onPlayer(Player p){}

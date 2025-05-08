@@ -3,6 +3,7 @@ using System;
 using Godot.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks.Dataflow;
+using Wax.Col;
 
 [Tracked]
 public partial class Player : Actor{
@@ -60,6 +61,7 @@ public partial class Player : Actor{
   }
 
   public override void Awake(){
+    collider = normalHitbox;
     spawnpoint = getSpawnpointFromName(LevelTransition.nextSpawnpointName);
     spawn();
   }
@@ -81,7 +83,6 @@ public partial class Player : Actor{
 
   void playSound(string filename) {
     if (_audioManager != null) {
-      GD.Print($"Playing {filename} sound");
       _audioManager.PlaySfx($"{filename}.wav");
     } else {
       GD.PrintErr("Cannot play sound: AudioManager is null");
@@ -104,7 +105,6 @@ public partial class Player : Actor{
   }
   
   void normaljump(){
-    GD.Print("jump");
     state = State.normal;
     coyoteJumpAvailable = false;
     jumpControlTimer = JUMP_DURATION;
@@ -118,7 +118,6 @@ public partial class Player : Actor{
   }
   
   void wallJump(int side){
-    GD.Print("wj");
     Inputs.jump.ConsumeBuffer();
     jumpControlTimer = JUMP_DURATION;
     Solid s = Level.col.CheckCollideFirst<Solid>(this,wpos+new Vector2(-side, 0));
@@ -331,7 +330,7 @@ public partial class Player : Actor{
         gs = new Vector2(Inputs.hfacing == 0?facing:Inputs.hfacing,0);
         speed -= gs*grappleBoost;
       }
-      GD.Print($"{gs} {speed+gs*grappleSpeed}");
+      //GD.Print($"{gs} {speed+gs*grappleSpeed}");
       Level.Add(grapple = new GrappleHook(this, speed+gs*grappleSpeed));
     }
   }
