@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3 uid="uid://cgshkgi5sfd58"]
 
-[ext_resource type="Script" uid="uid://bmox2hu6enj7r" path="res://src/ui/MainMenu.cs" id="1_7vrkn"]
-[ext_resource type="PackedScene" uid="uid://jde3vp8l6wwe" path="res://levels/testlevel.tscn" id="2_fu7sn"]
-[ext_resource type="Theme" path="res://themes/menu_theme.tres" id="3_bqqt6"]
+[ext_resource type="Script" uid="uid://bmox2hu6enj7r" path="res://src/ui/MainMenu.cs" id="1_f0s2b"]
+[ext_resource type="PackedScene" uid="uid://c6tyc2nk8pqm8" path="res://src/engine/main.tscn" id="2_5mgu5"]
+[ext_resource type="Theme" uid="uid://mtjn7ey765jq" path="res://themes/menu_theme.tres" id="3_h03rr"]
 
 [sub_resource type="SystemFont" id="SystemFont_bqqt6"]
 font_names = PackedStringArray("Rubik Glitch")
@@ -14,8 +14,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_7vrkn")
-PlayScene = ExtResource("2_fu7sn")
+script = ExtResource("1_f0s2b")
+PlayScene = ExtResource("2_5mgu5")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 1
@@ -37,7 +37,7 @@ grow_vertical = 2
 [node name="Label" type="Label" parent="MainScreen"]
 layout_mode = 2
 size_flags_vertical = 3
-theme = ExtResource("3_bqqt6")
+theme = ExtResource("3_h03rr")
 theme_override_fonts/font = SubResource("SystemFont_bqqt6")
 theme_override_font_sizes/font_size = 120
 text = "Title"
@@ -54,19 +54,19 @@ size_flags_vertical = 4
 [node name="Free Play" type="Button" parent="MainScreen/Buttons"]
 layout_mode = 2
 size_flags_vertical = 3
-theme = ExtResource("3_bqqt6")
+theme = ExtResource("3_h03rr")
 text = "Play"
 
 [node name="Options" type="Button" parent="MainScreen/Buttons"]
 layout_mode = 2
 size_flags_vertical = 3
-theme = ExtResource("3_bqqt6")
+theme = ExtResource("3_h03rr")
 text = "Options"
 
 [node name="Quit" type="Button" parent="MainScreen/Buttons"]
 layout_mode = 2
 size_flags_vertical = 3
-theme = ExtResource("3_bqqt6")
+theme = ExtResource("3_h03rr")
 text = "Quit"
 
 [node name="Control" type="Control" parent="MainScreen"]
@@ -89,7 +89,7 @@ grow_vertical = 2
 
 [node name="Back" type="Button" parent="OptionsScreen"]
 layout_mode = 2
-theme = ExtResource("3_bqqt6")
+theme = ExtResource("3_h03rr")
 text = "Back
 "
 
