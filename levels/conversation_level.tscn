@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cwaw4t601k7cf" path="res://src/entities/solids/solid.tscn" id="2_0ef7r"]
 [ext_resource type="PackedScene" uid="uid://3wqcl8m7s31" path="res://src/camera/camera.tscn" id="3_7g0ys"]
 [ext_resource type="Script" uid="uid://cgxasmgfx5w5x" path="res://src/Conversationalist.cs" id="4_ktfq3"]
-[ext_resource type="Resource" uid="uid://dgied5dwk6ow2" path="res://dialog/timeline.dtl" id="5_m5c6m"]
+[ext_resource type="Resource" uid="uid://dgied5dwk6ow2" path="res://dialogue/timeline.dtl" id="5_m5c6m"]
 
 [sub_resource type="Gradient" id="Gradient_4m8ck"]
 offsets = PackedFloat32Array(0.328904, 0.990033, 1)

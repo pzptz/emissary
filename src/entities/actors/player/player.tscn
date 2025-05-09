@@ -1,10 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://dyunuqr00uvsu"]
+[gd_scene load_steps=9 format=3 uid="uid://dyunuqr00uvsu"]
 
 [ext_resource type="PackedScene" uid="uid://cwjp3uxuq5t43" path="res://src/entities/actors/actor.tscn" id="1_2fn0v"]
 [ext_resource type="Script" uid="uid://cntgo581chho0" path="res://src/entities/actors/player/Player.cs" id="2_il23n"]
 [ext_resource type="Texture2D" uid="uid://dkgys20beqkvi" path="res://assets/Character 4.png" id="3_il23n"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_2fn0v"]
 
 [sub_resource type="Animation" id="Animation_3cmna"]
 length = 0.001
@@ -85,17 +83,12 @@ _data = {
 [node name="Player" instance=ExtResource("1_2fn0v")]
 script = ExtResource("2_il23n")
 
-[node name="InteractionRadius" type="Area2D" parent="." index="0"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionRadius" index="0"]
-shape = SubResource("CircleShape2D_2fn0v")
-
-[node name="Sprite2D" type="Sprite2D" parent="." index="1"]
+[node name="Sprite2D" type="Sprite2D" parent="." index="0"]
 position = Vector2(0, -15)
 texture = ExtResource("3_il23n")
 hframes = 5
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1"]
 libraries = {
 &"": SubResource("AnimationLibrary_hw85n")
 }
