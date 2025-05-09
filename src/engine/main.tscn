@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://c6tyc2nk8pqm8"]
 
 [ext_resource type="Script" uid="uid://dmf0y0sltge7d" path="res://src/engine/Main.cs" id="1_jxksc"]
-[ext_resource type="PackedScene" uid="uid://dc56xupdlr6fr" path="res://levels/testlevel_tilemap.tscn" id="2_xduwg"]
+[ext_resource type="PackedScene" uid="uid://dc56xupdlr6fr" path="res://levels/level0.tscn" id="2_xduwg"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_jxksc")
