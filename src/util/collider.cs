@@ -6,15 +6,22 @@ using System.Collections.Generic;
 using System.Linq;
 using Godot;
 
+namespace Wax.Col;
 public class CollisionOracle{
   Level Level;
   public CollisionOracle(Level l){
     Level = l;
   }
+  public static bool CheckFine(ICollidable a, ICollidable b){
+    return a.collideFr(a.gcolliderbounds) && b.collideFr(a.gcolliderbounds);
+  }
+  public static bool Check(ICollidable a, ICollidable b){
+    return b.collidable && a.gcolliderbounds.CollideFr(b.gcolliderbounds) && CheckFine(a,b);
+  }
   public T CheckCollideFirst<T>(ICollidable e) where T:ICollidable{
     FloatRect c = e.gcolliderbounds;
     foreach(T s in Level.Tracker.GetEntities<T>()){
-      if(s.collidable && s.gcolliderbounds.CollideFr(c)) return s;
+      if(s.collidable && s.gcolliderbounds.CollideFr(c) && CheckFine(e,s)) return s;
     }
     return default(T);
   }
@@ -28,7 +35,7 @@ public class CollisionOracle{
   public IEnumerable<T> CheckCollideAll<T>(ICollidable e) where T:ICollidable{
     FloatRect c = e.gcolliderbounds;
     foreach(T s in Level.Tracker.GetEntities<T>()){
-      if(s.collidable && s.gcolliderbounds.CollideFr(c)) yield return s;
+      if(s.collidable && s.gcolliderbounds.CollideFr(c) && CheckFine(e,s)) yield return s;
     }
     yield break;
   }
@@ -59,5 +66,7 @@ public class CollisionOracle{
 
 public interface ICollidable{
   public FloatRect gcolliderbounds {get;}
+  //Fine-grained collision
+  public bool collideFr(FloatRect f);
   public bool collidable {get;}
 }

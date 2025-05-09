@@ -4,7 +4,7 @@
 
 using System.Diagnostics;
 using Godot;
-
+using Wax.Col;
 public partial class GrappleHook:Actor{
   Player p;
   Solid s=null;

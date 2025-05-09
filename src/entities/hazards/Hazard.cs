@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using Wax.Col;
 
 [Tracked]
 public partial class Hazard : Entity, IPlayerCollider

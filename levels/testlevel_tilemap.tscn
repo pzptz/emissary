@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://3wqcl8m7s31" path="res://src/camera/camera.tscn" id="3_fvh4d"]
 [ext_resource type="Texture2D" uid="uid://olyjsckikuc0" path="res://assets/basic_tilemap.png" id="4_ps5mw"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8yb18"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ps5mw"]
 texture = ExtResource("4_ps5mw")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -17,7 +17,7 @@ texture_region_size = Vector2i(32, 32)
 
 [sub_resource type="TileSet" id="TileSet_hg0a1"]
 tile_size = Vector2i(32, 32)
-sources/0 = SubResource("TileSetAtlasSource_8yb18")
+sources/0 = SubResource("TileSetAtlasSource_ps5mw")
 
 [node name="Testlevel2" instance=ExtResource("1_gd0yl")]
 

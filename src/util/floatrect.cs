@@ -4,8 +4,8 @@
 using System;
 using System.Collections.Generic;
 using Godot;
-
-public struct FloatRect{
+namespace Wax.Col;
+public struct FloatRect: ICheck{
   public float x;
   public float y;
   public float w;
@@ -93,4 +93,40 @@ public struct FloatRect{
     var c2 = brc.Max(o.brc);
     return fromCorners(c1,c2);
   }
+  public static FloatRect bound(List<ICheck> c){
+    var tlc = c[0].bounds.tlc;
+    var brc = c[0].bounds.brc;
+    for(int i=1; i<c.Count; i++){
+      tlc = tlc.Min(c[i].bounds.tlc);
+      brc = brc.Max(c[i].bounds.brc);
+    }
+    return fromCorners(tlc,brc);
+  }
+  public FloatRect _translate(Vector2 amount){
+    return new FloatRect(x+amount.X,y+amount.Y,w,h);
+  }
+  public bool Check(Circle c)=>CollideCircle(c.pos,c.r);
+  public bool Check(FloatRect o)=>CollideFr(o);
+  public FloatRect bounds=>new FloatRect(x,y,w,h);
+}
+
+public struct Circle:ICheck{
+  public Vector2 pos;
+  public float r;
+  public Circle(Vector2 pos, float r){
+    this.pos=pos; this.r=r;
+  }
+  public bool Check(Circle c){
+    var d2 = (c.pos-pos).LengthSquared();
+    var lim = c.r+r;
+    return d2<lim*lim;
+  }
+  public bool Check(FloatRect c)=>c.Check(this);
+  public FloatRect bounds=>new FloatRect(pos.X-r,pos.Y-r,pos.X+r,pos.Y+r);
+}
+
+public interface ICheck{
+  public bool Check(Circle c);
+  public bool Check(FloatRect o);
+  FloatRect bounds {get;}
 }
