@@ -10,9 +10,9 @@
 },
 &"default_portrait": "",
 &"description": "",
-&"display_name": "Test Character",
+&"display_name": "Foreman",
 &"mirror": false,
-&"nicknames": ["Little T"],
+&"nicknames": [""],
 &"offset": Vector2(0, 0),
 &"portraits": {},
 &"scale": 1.0

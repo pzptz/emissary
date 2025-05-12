@@ -371,6 +371,9 @@ public partial class Player : Actor{
   public override void _Input(InputEvent @event) {
     if (@event.IsActionPressed("interact")) {
       Conversationalist conversationalist = Level.col.CheckCollideFirst<Conversationalist>(this);
+      if (conversationalist == null) {
+        return;
+      }
       // Handle dialog stuff
       // if (_dialogic.Get("current_timeline") != null) {
       // 	return;

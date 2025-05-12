@@ -23,10 +23,11 @@ AudioManager="*res://src/util/AudioManager.cs"
 [dialogic]
 
 directories/dch_directory={
-"test-character": "res://dialogue/test-character.dch"
+"Foreman": "res://dialogue/Foreman.dch"
 }
 directories/dtl_directory={
-"timeline": "res://dialogue/timeline.dtl"
+"level0-foreman-1": "res://dialogue/level0-foreman-1.dtl",
+"level0-foreman-2": "res://dialogue/level0-foreman-2.dtl"
 }
 extensions_folder="res://addons/dialogic_additions"
 text/letter_speed=0.01
