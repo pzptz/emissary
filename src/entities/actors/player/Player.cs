@@ -4,6 +4,7 @@ using Godot.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks.Dataflow;
 using Wax.Col;
+using System.Collections;
 
 [Tracked]
 public partial class Player : Actor{
@@ -68,7 +69,7 @@ public partial class Player : Actor{
 
   Vector2 getSpawnpointFromName(string name){
     //GD.Print("Looking for spawnpoint " + name);
-    if (name == "") return wpos;
+    if (name == "") return Level.Tracker.GetEntity<Spawnpoint>().wpos;
 
     foreach(Spawnpoint s in Level.Tracker.GetEntities<Spawnpoint>()) {
       // GD.Print("Checking Spawnpoint " + s.Name);
@@ -79,6 +80,7 @@ public partial class Player : Actor{
     }
     return wpos;
   }
+
   public bool alive = true;
 
   void playSound(string filename) {
@@ -146,8 +148,9 @@ public partial class Player : Actor{
     if(jumpControlTimer>0)speed.Y = Mathf.Min(speed.Y,jumpControlSpeed);
 
     float normalSpeed = grounded?90f:110f;
-    float fac = Math.Sign(speed.X)==inputX && Math.Abs(speed.X)>normalSpeed?500f:1000f;
+    float fac = Math.Sign(speed.X)==inputX && Math.Abs(speed.X)>normalSpeed?400f:1000f;
     if(!grounded) fac=2*fac/3;
+    if(!grounded && Math.Sign(speed.X) == inputX) fac=fac/2;
     speed.X = Util.approach(speed.X,inputX*normalSpeed,fac*dt);
 
     if(gjump){
@@ -164,29 +167,30 @@ public partial class Player : Actor{
   Vector2 rollspeed;
   bool hasRoll = false;
   bool rolling = false;
+  bool downflag = false;
   const float rollbasespeed = 240f;
   const float rolldivespeed = 100;
   const float rollboostspeed = -240;
   const int rollframes = 5;
   const int rollrecoveryframes = 5;
   const int rollrecoveryspeed = 160;
-  IEnumerator<float?> rollRoutine(){
+  IEnumerator<float?> rollRoutine(Vector2 ispeed){
     rolling = true;
     for(int i=0; i<4; i++) yield return null;
     if(Inputs.hfacing!=0) rolldir = new Vector2(Inputs.hfacing,0);
     else if(Inputs.vfacing!=0) rolldir = new Vector2(0,Inputs.vfacing);
     else rolldir = new Vector2(facing, 0);
     if(rolldir.X !=0){
-      rollspeed = new Vector2(rolldir.X*Mathf.Max(rollbasespeed,rolldir.X*speed.X),0);
+      rollspeed = new Vector2(rolldir.X*Mathf.Max(rollbasespeed,rolldir.X*ispeed.X),0);
       if(rollspeed.X*liftspeed.X>0) rollspeed.X+=liftspeed.X;
     } else {
-      rollspeed = new Vector2(rolldir.Y == 1?speed.X:0,rolldir.Y==1?Mathf.Max(speed.Y,rolldivespeed):rollboostspeed);
+      rollspeed = new Vector2(rolldir.Y == 1?ispeed.X:0,rolldir.Y==1?Mathf.Max(ispeed.Y,rolldivespeed):rollboostspeed);
+      downflag = true;
     }
     if(rolldir.Y == -1) goto rollRecover;
-    GD.Print(rollspeed);
-
     //rollPhase:
     for(int i=0; i<rollframes; i++){
+      GD.Print($"init {speed}");
       speed = rollspeed;
       if(canFlatjump && Inputs.jump.ConsumeBuffer()){
         normaljump(); goto end;
@@ -198,6 +202,7 @@ public partial class Player : Actor{
     rollRecover:
     state = State.normal;
     for(int i=0; i<rollrecoveryframes; i++){
+      GD.Print($"recover {speed}");
       if(state != State.normal) yield break;
       if(canFlatjump && Inputs.jump.ConsumeBuffer()){
         normaljump(); goto end;
@@ -206,32 +211,77 @@ public partial class Player : Actor{
       yield return null;
     }
     end:
+    GD.Print($"end {speed}");
     rolling = false;
     yield break;
   }
   bool tryStartRoll(){
     if(hasRoll && Inputs.roll.ConsumeBuffer()){
       state = State.rolling;
+      Vector2 ispeed = speed;
       speed = Vector2.Zero;
       hasRoll = false;
-      Add(new Coroutine(rollRoutine()));
+      Add(new Coroutine(rollRoutine(ispeed)));
       return true;
     }
     return false;
   }
+
+  class Deathparticle{
+    public static List<Deathparticle> isnt = new();
+    public Vector2 pos;
+    public Vector2 vel;
+    public float time;
+    public const float duration = 0.5f;
+    public Deathparticle(float theta){
+      vel = new Vector2(Mathf.Cos(theta), Mathf.Sin(theta))*150;
+      pos = vel.Normalized()*10;
+    }
+    public static void advance(float time){
+      float tfac = time;
+      for(int i=0; i<isnt.Count; i++){
+        Deathparticle p = isnt[i];
+        p.time+=time;
+        p.vel = p.vel.Rotated(MathF.PI*Mathf.Pi/1.5f/duration*Mathf.Sin(Mathf.Pi*p.time/duration)*time);
+        p.pos+=p.vel*time;
+      }
+    }
+    public static void draw(Player p){
+      foreach(var d in isnt)
+        p.DrawRect(new Rect2(d.pos.X-2, d.pos.Y-16, 4, 4), Colors.White, filled: true);
+    }
+  }
+  IEnumerator<float?> DieSequence(){
+    for(int i=0; i<10; i++){
+      Deathparticle.isnt.Add(new Deathparticle(i*Mathf.Pi/5));
+    }
+    yield return Deathparticle.duration;
+    Deathparticle.isnt.Clear();
+    spawn();
+  }
   public void Die(){
 	  alive = false;
+    Add(new Coroutine(DieSequence()));
   }
 
   public override void Update(float dt){
     // Interact with LevelTransition objects 
-    if(!alive) spawn();
+    if(!alive){
+      base.Update(dt);
+      Deathparticle.advance(dt);
+      QueueRedraw();
+      return;
+    };
     foreach(IPlayerCollider pc in Level.col.CheckCollideAll<IPlayerCollider>(this)){
       pc.onPlayer(this);
       if(!alive) break;
     }
 
+    bool oldg = grounded;
     grounded = Level.col.CheckCollideFirst<Solid>(this,wpos+Vector2.Down)!=null && speed.Y>=0;
+    if(!oldg && grounded && downflag){
+      speed.X *= 1.2f;
+    }
 
     // Update coyote timer
     if(grounded){
@@ -282,13 +332,12 @@ public partial class Player : Actor{
     }
     QueueRedraw();
 
+    sprite.FlipH = facing==-1;
     if (!grounded) {
       animation.Play("jump");
     } else {
       if (inputX != 0) {
         if (animation.CurrentAnimation != "running") 
-        animation.Play("running");
-        sprite.FlipH = inputX < 0;
         animation.Play("running");
       } else {
         animation.Play("standing");
@@ -313,11 +362,12 @@ public partial class Player : Actor{
     if(grapple != null){
       DrawLine(grappleOrigin, ToLocal(grapple.wpos*Main.GLOBSCALE), Colors.Red, 2.0f);
     }
+    if(!alive) Deathparticle.draw(this);
   }
 
   bool hasGrapple = true;
   const float grappleSpeed = 300;
-  const float grappleBoost = 80;
+  const float grappleBoost = 120;
   public static Vector2 grappleOrigin = new(0,-5);
   public void tryShootGrapple(){
     if(grapple == null && hasGrapple && Inputs.grapple.ConsumeBuffer()){
