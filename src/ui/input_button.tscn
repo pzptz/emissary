@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://ctoxocigcqyu7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fu7sn"]
-bg_color = Color(1, 1, 1, 1)
+bg_color = Color(0.476206, 0.476206, 0.476206, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jix8l"]
 bg_color = Color(0, 0, 0, 1)
@@ -21,9 +21,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 4
+theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 3
-theme_override_constants/margin_right = 2
+theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 3
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
