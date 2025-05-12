@@ -39,30 +39,27 @@ public class VButton{
 }
 
 public static class Inputs{
-  public static Key JUMP_KEY = Key.D;
-  public static Key ROLL_KEY = Key.S;
-  public static Key GRAPPLE_KEY = Key.A;
-  public static Key UP_KEY = Key.Up;
-  public static Key DOWN_KEY = Key.Down;
-  public static Key LEFT_KEY = Key.Left;
-  public static Key RIGHT_KEY = Key.Right;
 
-  public static VButton jump = new(JUMP_KEY);
-  public static VButton roll = new(ROLL_KEY);
-  public static VButton grapple = new(GRAPPLE_KEY);
-  public static VButton up = new(UP_KEY);
-  public static VButton down = new(DOWN_KEY);
-  public static VButton left = new(LEFT_KEY);
-  public static VButton right = new(RIGHT_KEY);
+  public static VButton jump;
+  public static VButton roll;
+  public static VButton grapple;
+  public static VButton up;
+  public static VButton down;
+  public static VButton left;
+  public static VButton right;
+
+  static Inputs() {
+    SetButtons();
+  }
 
   public static void SetButtons(){
-    jump = new(JUMP_KEY);
-    roll = new(ROLL_KEY);
-    grapple = new(GRAPPLE_KEY);
-    up = new(UP_KEY);
-    down = new(DOWN_KEY);
-    left = new(LEFT_KEY);
-    right = new(RIGHT_KEY); 
+    left = new((InputMap.ActionGetEvents("move_left")[0] as InputEventKey).PhysicalKeycode);
+    right = new((InputMap.ActionGetEvents("move_right")[0] as InputEventKey).PhysicalKeycode);
+    up = new((InputMap.ActionGetEvents("move_up")[0] as InputEventKey).PhysicalKeycode);
+    down = new((InputMap.ActionGetEvents("move_down")[0] as InputEventKey).PhysicalKeycode);
+    jump = new((InputMap.ActionGetEvents("jump")[0] as InputEventKey).PhysicalKeycode);
+    roll = new((InputMap.ActionGetEvents("roll")[0] as InputEventKey).PhysicalKeycode);
+    grapple = new((InputMap.ActionGetEvents("grapple")[0] as InputEventKey).PhysicalKeycode);
   }
 
   public static  void Update(){

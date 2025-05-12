@@ -101,7 +101,7 @@ theme = ExtResource("3_h03rr")
 text = "Back
 "
 
-[node name="MappingScreen" type="Control" parent="."]
+[node name="MappingScreen" type="Control" parent="." node_paths=PackedStringArray("actionList")]
 layout_mode = 1
 anchor_left = 2.0
 anchor_right = 3.0
@@ -110,6 +110,8 @@ offset_right = -0.000244141
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("4_glbon")
+inputButtonScene = ExtResource("4_jix8l")
+actionList = NodePath("PanelContainer/MarginContainer/BoxContainer/ScrollContainer/ActionList")
 
 [node name="PanelContainer" type="PanelContainer" parent="MappingScreen"]
 layout_mode = 1
@@ -146,6 +148,12 @@ size_flags_horizontal = 3
 [node name="InputButton" parent="MappingScreen/PanelContainer/MarginContainer/BoxContainer/ScrollContainer/ActionList" instance=ExtResource("4_jix8l")]
 layout_mode = 2
 
+[node name="ResetButton" type="Button" parent="MappingScreen/PanelContainer/MarginContainer/BoxContainer"]
+layout_mode = 2
+theme = ExtResource("3_h03rr")
+text = "Reset to Default
+"
+
 [node name="MappingBack" type="Button" parent="MappingScreen/PanelContainer/MarginContainer/BoxContainer"]
 layout_mode = 2
 theme = ExtResource("3_h03rr")
@@ -157,4 +165,5 @@ text = "Back
 [connection signal="pressed" from="MainScreen/Buttons/Quit" to="." method="OnQuitPressed"]
 [connection signal="pressed" from="OptionsScreen/Change Mapping" to="." method="OnChangeMappingPressed"]
 [connection signal="pressed" from="OptionsScreen/OptionsBack" to="." method="OnOptionsBackPressed"]
+[connection signal="pressed" from="MappingScreen/PanelContainer/MarginContainer/BoxContainer/ResetButton" to="." method="_onResetButtonPressed"]
 [connection signal="pressed" from="MappingScreen/PanelContainer/MarginContainer/BoxContainer/MappingBack" to="." method="OnMappingBackPressed"]
