@@ -26,7 +26,6 @@ fill_to = Vector2(0.632479, 0.987179)
 position = Vector2(54, 37)
 
 [node name="Camera2D" parent="Player" index="2" instance=ExtResource("3_7g0ys")]
-position_smoothing_enabled = true
 drag_left_margin = 0.1
 drag_top_margin = 0.1
 drag_right_margin = 0.1

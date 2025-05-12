@@ -43,7 +43,7 @@ public partial class AudioManager : Node
             _musicPlayer.Stream = audioStream;
             //_musicPlayer.Stream.Loop = loop;
             _musicPlayer.Play();
-            GD.Print($"Playing music: {filename}");
+            //GD.Print($"Playing music: {filename}");
         }
         else
         {
@@ -61,7 +61,7 @@ public partial class AudioManager : Node
         {
             _sfxPlayer.Stream = audioStream;
             _sfxPlayer.Play();
-            GD.Print($"Playing SFX: {filename}");
+            //GD.Print($"Playing SFX: {filename}");
         }
         else
         {

@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using Wax.Col;
 
 [Tracked]
 public partial class Solid : Entity{
@@ -58,7 +59,7 @@ public partial class Solid : Entity{
       wpos+=new Vector2(dir,0);
       movementFrac.X-=dir;
       foreach(Actor a in Level.col.CheckCollideAll<Actor>(this)){
-        GD.Print("Moving actor "+a.ToString());
+        //GD.Print("Moving actor "+a.ToString());
         a.MoveH(dir, a.hsquish, this);
         a.giveLiftspeed(liftspeed);
       };

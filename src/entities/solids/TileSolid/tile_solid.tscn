@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://0drstoi57yqn"]
+
+[ext_resource type="PackedScene" uid="uid://cwaw4t601k7cf" path="res://src/entities/solids/solid.tscn" id="1_ogp23"]
+[ext_resource type="Script" uid="uid://5hx6626di4po" path="res://src/entities/solids/TileSolid/TileSolid.cs" id="2_q0q37"]
+
+[node name="TileSolid" instance=ExtResource("1_ogp23")]
+script = ExtResource("2_q0q37")
+size = Vector2(0, 0)
