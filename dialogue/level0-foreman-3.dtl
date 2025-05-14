@@ -1,0 +1,7 @@
+Foreman: Not bad, kid.
+Foreman: You'll encounter bigger gaps than that out in the city, though.
+Foreman: You can jump further by jumping out of a roll.
+Foreman: Roll with [D].
+leave Foreman
+[end_timeline]
+join Foreman center

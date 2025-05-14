@@ -364,24 +364,16 @@ public partial class Player : Actor{
     return false;
   }
 
+  private void AreaEntered(Area2D area) {
+    GD.Print("Area entered: " + area.Name);
+  }
+
   public override void _Input(InputEvent @event) {
     if (@event.IsActionPressed("interact")) {
-      // Find closest interactable
-      Area2D interactionRange = GetNode<Area2D>("InteractionRadius");
-      Array<Area2D> interactables = interactionRange.GetOverlappingAreas();
-      // Unlike gdscript, Godot's C# library doesn't support lambdas, so we do this the old fashioned way
-      Area2D closest = null;
-      float closestDistance = float.MaxValue;
-      foreach (Area2D interactable in interactables) {
-        float distance = Position.DistanceTo(interactable.Position);
-        if (distance < closestDistance) {
-          closestDistance = distance;
-          closest = interactable;
-        }
+      Conversationalist conversationalist = Level.col.CheckCollideFirst<Conversationalist>(this);
+      if (conversationalist == null) {
+        return;
       }
-      if (closest == null) return;
-      GD.Print($"Closest interactable: {closest}");
-      Conversationalist conversationalist = closest.GetParent<Conversationalist>();
       // Handle dialog stuff
       // if (_dialogic.Get("current_timeline") != null) {
       // 	return;
