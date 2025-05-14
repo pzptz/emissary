@@ -11,7 +11,6 @@ public partial class Main : Node2D{
 
   Level currentLevel = null;
   public static Main instance;
-  //public AudioManager audioManager;
   public override void _Ready()
   {
     base._Ready();
@@ -23,8 +22,6 @@ public partial class Main : Node2D{
     SetLevel(firstlevel);
     if(instance == null) instance = this;
     else GD.PushError("bad bad bad bad engine is not unique");
-    //audioManager = new AudioManager();
-    //AddChild(audioManager);
     AudioManager.PlayMusic("test.wav", true);
   }
 
