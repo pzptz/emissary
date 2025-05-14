@@ -9,7 +9,6 @@ public partial class Level : Node2D{
   HashSet<Entity> toremove = new();
   public Tracker Tracker = new();
   public CollisionOracle col;
-  public AudioManager audioManager;
   public float deltatime=0;
   public void RecursiveAdd(Node p){
     foreach(Node n in p.GetChildren()){
@@ -26,10 +25,6 @@ public partial class Level : Node2D{
     base._Ready();
     RecursiveAdd(this);
     updateLists();
-
-    audioManager = new AudioManager();
-    AddChild(audioManager);
-    audioManager.PlayMusic("test.wav", true);
   }
 
   public void Add(Entity e){
