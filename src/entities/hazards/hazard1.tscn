@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://k0lkafpp7l47"]
+
+[ext_resource type="PackedScene" uid="uid://cxv2nwy26d66o" path="res://src/entities/hazards/hazard.tscn" id="1_lthll"]
+[ext_resource type="Texture2D" uid="uid://dm06nhdsvdm4t" path="res://assets/hazard_plants_spritesheet.png" id="2_51klp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tla3"]
+atlas = ExtResource("2_51klp")
+region = Rect2(3.02825, 4.94713, 9.47745, 11.2064)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vd4yf"]
+radius = 4.5
+
+[node name="Hazard" instance=ExtResource("1_lthll")]
+
+[node name="Sprite2D" parent="." index="0"]
+texture = SubResource("AtlasTexture_6tla3")
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(4, 6)
+shape = SubResource("CircleShape2D_vd4yf")
