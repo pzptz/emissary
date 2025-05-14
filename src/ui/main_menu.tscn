@@ -1,8 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://cgshkgi5sfd58"]
+[gd_scene load_steps=7 format=3 uid="uid://cgshkgi5sfd58"]
 
 [ext_resource type="Script" uid="uid://bmox2hu6enj7r" path="res://src/ui/MainMenu.cs" id="1_f0s2b"]
 [ext_resource type="PackedScene" uid="uid://c6tyc2nk8pqm8" path="res://src/engine/main.tscn" id="2_5mgu5"]
 [ext_resource type="Theme" uid="uid://mtjn7ey765jq" path="res://themes/menu_theme.tres" id="3_h03rr"]
+[ext_resource type="Script" uid="uid://jpfwsjy0pubj" path="res://src/ui/MappingScreen.cs" id="4_glbon"]
+[ext_resource type="PackedScene" uid="uid://ctoxocigcqyu7" path="res://src/ui/input_button.tscn" id="4_jix8l"]
 
 [sub_resource type="SystemFont" id="SystemFont_bqqt6"]
 font_names = PackedStringArray("Rubik Glitch")
@@ -87,7 +89,72 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Back" type="Button" parent="OptionsScreen"]
+[node name="Change Mapping" type="Button" parent="OptionsScreen"]
+layout_mode = 2
+theme = ExtResource("3_h03rr")
+text = "Change Mapping
+"
+
+[node name="OptionsBack" type="Button" parent="OptionsScreen"]
+layout_mode = 2
+theme = ExtResource("3_h03rr")
+text = "Back
+"
+
+[node name="MappingScreen" type="Control" parent="." node_paths=PackedStringArray("actionList")]
+layout_mode = 1
+anchor_left = 2.0
+anchor_right = 3.0
+anchor_bottom = 1.0
+offset_right = -0.000244141
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_glbon")
+inputButtonScene = ExtResource("4_jix8l")
+actionList = NodePath("PanelContainer/MarginContainer/BoxContainer/ScrollContainer/ActionList")
+
+[node name="PanelContainer" type="PanelContainer" parent="MappingScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -410.0
+offset_top = -274.0
+offset_right = 410.0
+offset_bottom = 274.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MappingScreen/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="BoxContainer" type="VBoxContainer" parent="MappingScreen/PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MappingScreen/PanelContainer/MarginContainer/BoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ActionList" type="VBoxContainer" parent="MappingScreen/PanelContainer/MarginContainer/BoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InputButton" parent="MappingScreen/PanelContainer/MarginContainer/BoxContainer/ScrollContainer/ActionList" instance=ExtResource("4_jix8l")]
+layout_mode = 2
+
+[node name="ResetButton" type="Button" parent="MappingScreen/PanelContainer/MarginContainer/BoxContainer"]
+layout_mode = 2
+theme = ExtResource("3_h03rr")
+text = "Reset to Default
+"
+
+[node name="MappingBack" type="Button" parent="MappingScreen/PanelContainer/MarginContainer/BoxContainer"]
 layout_mode = 2
 theme = ExtResource("3_h03rr")
 text = "Back
@@ -96,4 +163,7 @@ text = "Back
 [connection signal="pressed" from="MainScreen/Buttons/Free Play" to="." method="OnPlayPressed"]
 [connection signal="pressed" from="MainScreen/Buttons/Options" to="." method="OnOptionsPressed"]
 [connection signal="pressed" from="MainScreen/Buttons/Quit" to="." method="OnQuitPressed"]
-[connection signal="pressed" from="OptionsScreen/Back" to="." method="OnBackPressed"]
+[connection signal="pressed" from="OptionsScreen/Change Mapping" to="." method="OnChangeMappingPressed"]
+[connection signal="pressed" from="OptionsScreen/OptionsBack" to="." method="OnOptionsBackPressed"]
+[connection signal="pressed" from="MappingScreen/PanelContainer/MarginContainer/BoxContainer/ResetButton" to="." method="_onResetButtonPressed"]
+[connection signal="pressed" from="MappingScreen/PanelContainer/MarginContainer/BoxContainer/MappingBack" to="." method="OnMappingBackPressed"]

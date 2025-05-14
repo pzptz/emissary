@@ -39,13 +39,28 @@ public class VButton{
 }
 
 public static class Inputs{
-  public static VButton jump = new(Key.D);
-  public static VButton roll = new(Key.S);
-  public static VButton grapple = new(Key.A);
-  public static VButton up = new(Key.O);
-  public static VButton down = new(Key.L);
-  public static VButton left = new(Key.K);
-  public static VButton right = new(Key.Semicolon);
+
+  public static VButton jump;
+  public static VButton roll;
+  public static VButton grapple;
+  public static VButton up;
+  public static VButton down;
+  public static VButton left;
+  public static VButton right;
+
+  static Inputs() {
+    SetButtons();
+  }
+
+  public static void SetButtons(){
+    left = new((InputMap.ActionGetEvents("move_left")[0] as InputEventKey).PhysicalKeycode);
+    right = new((InputMap.ActionGetEvents("move_right")[0] as InputEventKey).PhysicalKeycode);
+    up = new((InputMap.ActionGetEvents("move_up")[0] as InputEventKey).PhysicalKeycode);
+    down = new((InputMap.ActionGetEvents("move_down")[0] as InputEventKey).PhysicalKeycode);
+    jump = new((InputMap.ActionGetEvents("jump")[0] as InputEventKey).PhysicalKeycode);
+    roll = new((InputMap.ActionGetEvents("roll")[0] as InputEventKey).PhysicalKeycode);
+    grapple = new((InputMap.ActionGetEvents("grapple")[0] as InputEventKey).PhysicalKeycode);
+  }
 
   public static  void Update(){
     jump.Update(); roll.Update(); grapple.Update();
