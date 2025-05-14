@@ -10,14 +10,12 @@ public partial class Player : Actor{
 	Sprite2D sprite;
   AnimationPlayer animation;
   private Node _dialogic;
-  private AudioManager _audioManager;
 
   public override void _Ready() {
     base._Ready();
     sprite = GetNode<Sprite2D>("Sprite2D");
     animation = GetNode<AnimationPlayer>("AnimationPlayer");
     _dialogic = GetNode("/root/Dialogic");
-    _audioManager = GetNode<AudioManager>("/root/AudioManager");
   }
 
   static FloatRect normalHitbox = new FloatRect(-4,-25,8,25);
@@ -82,11 +80,7 @@ public partial class Player : Actor{
   public bool alive = true;
 
   void playSound(string filename) {
-    if (_audioManager != null) {
-      _audioManager.PlaySfx($"{filename}.wav");
-    } else {
-      GD.PrintErr("Cannot play sound: AudioManager is null");
-    }
+    AudioManager.PlaySfx($"{filename}.wav");
   }
 
   public void spawn(){
