@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=4 uid="uid://dc56xupdlr6fr"]
+[gd_scene load_steps=19 format=4 uid="uid://dc56xupdlr6fr"]
 
 [ext_resource type="PackedScene" uid="uid://dpopfem372tgu" path="res://src/level/level.tscn" id="1_gd0yl"]
 [ext_resource type="PackedScene" uid="uid://3whayu07f0y" path="res://src/entities/spawnpoints/spawnpoint.tscn" id="2_8yb18"]
@@ -7,11 +7,13 @@
 [ext_resource type="Texture2D" uid="uid://kap6g6frw2ns" path="res://assets/16x_tilemap.png" id="6_gd0yl"]
 [ext_resource type="PackedScene" uid="uid://0drstoi57yqn" path="res://src/entities/solids/TileSolid/tile_solid.tscn" id="6_hg0a1"]
 [ext_resource type="PackedScene" uid="uid://b4k6h7oc2vwca" path="res://src/conversationalist.tscn" id="7_3vj3r"]
-[ext_resource type="Texture2D" uid="uid://cydsbktrw376l" path="res://assets/foreman.png" id="8_p8yh6"]
+[ext_resource type="SpriteFrames" uid="uid://q5gdnmxbmt4e" path="res://animations/Foreman-idle.tres" id="8_qlvc7"]
 [ext_resource type="Resource" uid="uid://j4qngb826kci" path="res://dialogue/level0-foreman-2.dtl" id="9_w2q2b"]
 [ext_resource type="Resource" uid="uid://bino84m7hghwf" path="res://dialogue/level0-foreman-3.dtl" id="10_f811g"]
 [ext_resource type="Resource" uid="uid://bjtsfwx3jcd65" path="res://dialogue/level0-foreman-4.dtl" id="11_f3act"]
+[ext_resource type="Resource" uid="uid://bgsth47dy0kr6" path="res://dialogue/level0-blond.dtl" id="11_gbmev"]
 [ext_resource type="PackedScene" uid="uid://b54lk25siqksa" path="res://src/entities/playercolliders/leveltransitions/level_transition.tscn" id="12_cxy21"]
+[ext_resource type="SpriteFrames" uid="uid://dje3v3f4soj44" path="res://animations/Blond-idle.tres" id="12_gbmev"]
 [ext_resource type="PackedScene" uid="uid://b346oa7n61pw1" path="res://src/dialogue_trigger.tscn" id="13_1jtsu"]
 [ext_resource type="Resource" uid="uid://bdl553i1f5raf" path="res://dialogue/level0-decision.dtl" id="14_1jtsu"]
 
@@ -22,28 +24,6 @@ texture = ExtResource("6_gd0yl")
 
 [sub_resource type="TileSet" id="TileSet_cxy21"]
 sources/2 = SubResource("TileSetAtlasSource_4kw1h")
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p8yh6"]
-atlas = ExtResource("8_p8yh6")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f3act"]
-atlas = ExtResource("8_p8yh6")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_cxy21"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_p8yh6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f3act")
-}],
-"loop": true,
-"name": &"default",
-"speed": 5.0
-}]
 
 [node name="Level" instance=ExtResource("1_gd0yl")]
 
@@ -66,7 +46,7 @@ position = Vector2(132, -32)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Foreman1" index="1"]
 position = Vector2(0, -15)
-sprite_frames = SubResource("SpriteFrames_cxy21")
+sprite_frames = ExtResource("8_qlvc7")
 
 [node name="Foreman2" parent="." index="4" instance=ExtResource("7_3vj3r")]
 position = Vector2(478, -80)
@@ -74,7 +54,7 @@ timeline = ExtResource("9_w2q2b")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Foreman2" index="1"]
 position = Vector2(0, -15)
-sprite_frames = SubResource("SpriteFrames_cxy21")
+sprite_frames = ExtResource("8_qlvc7")
 
 [node name="Foreman3" parent="." index="5" instance=ExtResource("7_3vj3r")]
 position = Vector2(817, -96)
@@ -82,21 +62,29 @@ timeline = ExtResource("10_f811g")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Foreman3" index="1"]
 position = Vector2(0, -15)
-sprite_frames = SubResource("SpriteFrames_cxy21")
+sprite_frames = ExtResource("8_qlvc7")
 
-[node name="Foreman4" parent="." index="6" instance=ExtResource("7_3vj3r")]
+[node name="Blond" parent="." index="6" instance=ExtResource("7_3vj3r")]
+position = Vector2(767, -208)
+timeline = ExtResource("11_gbmev")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Blond" index="1"]
+position = Vector2(0, -15)
+sprite_frames = ExtResource("12_gbmev")
+
+[node name="Foreman4" parent="." index="7" instance=ExtResource("7_3vj3r")]
 position = Vector2(532, -336)
 timeline = ExtResource("11_f3act")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Foreman4" index="1"]
 position = Vector2(0, -15)
-sprite_frames = SubResource("SpriteFrames_cxy21")
+sprite_frames = ExtResource("8_qlvc7")
 
-[node name="LevelTransition" parent="." index="7" instance=ExtResource("12_cxy21")]
+[node name="LevelTransition" parent="." index="8" instance=ExtResource("12_cxy21")]
 position = Vector2(1232, -462)
 nextLevelPath = "res://levels/level1.tscn"
 spawnpointName = "Spawnpoint"
 
-[node name="Decision" parent="." index="8" instance=ExtResource("13_1jtsu")]
+[node name="Decision" parent="." index="9" instance=ExtResource("13_1jtsu")]
 position = Vector2(1077, -472)
 timeline = ExtResource("14_1jtsu")

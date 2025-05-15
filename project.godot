@@ -27,6 +27,7 @@ directories/dch_directory={
 "Foreman": "res://dialogue/Foreman.dch"
 }
 directories/dtl_directory={
+"level0-blond": "res://dialogue/level0-blond.dtl",
 "level0-decision": "res://dialogue/level0-decision.dtl",
 "level0-foreman-1": "res://dialogue/level0-foreman-1.dtl",
 "level0-foreman-2": "res://dialogue/level0-foreman-2.dtl",
