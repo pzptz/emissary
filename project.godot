@@ -23,12 +23,14 @@ AudioManager="*res://src/util/AudioManager.cs"
 [dialogic]
 
 directories/dch_directory={
+"Blond": "res://dialogue/Blond.dch",
 "Foreman": "res://dialogue/Foreman.dch"
 }
 directories/dtl_directory={
 "level0-foreman-1": "res://dialogue/level0-foreman-1.dtl",
 "level0-foreman-2": "res://dialogue/level0-foreman-2.dtl",
-"level0-foreman-3": "res://dialogue/level0-foreman-3.dtl"
+"level0-foreman-3": "res://dialogue/level0-foreman-3.dtl",
+"level0-foreman-4": "res://dialogue/level0-foreman-4.dtl"
 }
 extensions_folder="res://addons/dialogic_additions"
 text/letter_speed=0.01
