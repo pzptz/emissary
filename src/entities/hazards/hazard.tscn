@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dtyrbwfc3m6xp" path="res://src/entities/hazards/Hazard.cs" id="1_g0yhn"]
 
 [node name="Hazard" type="Node2D"]
+z_index = -1
 script = ExtResource("1_g0yhn")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]

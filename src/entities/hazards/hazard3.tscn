@@ -13,8 +13,8 @@ radius = 7.0
 [node name="Hazard" instance=ExtResource("1_kxga7")]
 
 [node name="Sprite2D" parent="." index="0"]
+position = Vector2(-8, -8)
 texture = SubResource("AtlasTexture_tpose")
 
 [node name="CollisionShape2D" parent="." index="1"]
-position = Vector2(8, 8)
 shape = SubResource("CircleShape2D_jtnjg")
