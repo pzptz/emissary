@@ -63,15 +63,17 @@ public partial class Player : Actor{
     spawnpoint = getSpawnpointFromName(LevelTransition.nextSpawnpointName);
     spawn();
   }
+  
+  public void SetRespawnPoint(Vector2 newPos) {
+    spawnpoint = newPos;
+  }
 
   Vector2 getSpawnpointFromName(string name){
     //GD.Print("Looking for spawnpoint " + name);
     if (name == "") return wpos;
 
     foreach(Spawnpoint s in Level.Tracker.GetEntities<Spawnpoint>()) {
-      // GD.Print("Checking Spawnpoint " + s.Name);
       if (s.Name == LevelTransition.nextSpawnpointName) {
-        //GD.Print("Spawnpoint " + s.Name + " found "+s.wpos.ToString());
         return s.wpos;
       }
     }
@@ -84,7 +86,7 @@ public partial class Player : Actor{
   }
 
   public void spawn(){
-		wpos = getSpawnpointFromName(LevelTransition.nextSpawnpointName);
+		wpos = spawnpoint;
     speed = Vector2.Zero;
     jumpControlSpeed = 0;
     jumpControlTimer = 0f;
