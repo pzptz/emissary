@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=4 uid="uid://dc56xupdlr6fr"]
+[gd_scene load_steps=20 format=4 uid="uid://dc56xupdlr6fr"]
 
 [ext_resource type="PackedScene" uid="uid://dpopfem372tgu" path="res://src/level/level.tscn" id="1_gd0yl"]
 [ext_resource type="PackedScene" uid="uid://3whayu07f0y" path="res://src/entities/spawnpoints/spawnpoint.tscn" id="2_8yb18"]
@@ -6,12 +6,14 @@
 [ext_resource type="PackedScene" uid="uid://3wqcl8m7s31" path="res://src/camera/camera.tscn" id="3_fvh4d"]
 [ext_resource type="Texture2D" uid="uid://kap6g6frw2ns" path="res://assets/16x_tilemap.png" id="6_gd0yl"]
 [ext_resource type="PackedScene" uid="uid://0drstoi57yqn" path="res://src/entities/solids/TileSolid/tile_solid.tscn" id="6_hg0a1"]
-[ext_resource type="PackedScene" path="res://src/conversationalist.tscn" id="7_3vj3r"]
+[ext_resource type="PackedScene" uid="uid://b4k6h7oc2vwca" path="res://src/conversationalist.tscn" id="7_3vj3r"]
 [ext_resource type="Texture2D" uid="uid://cydsbktrw376l" path="res://assets/foreman.png" id="8_p8yh6"]
 [ext_resource type="Resource" uid="uid://j4qngb826kci" path="res://dialogue/level0-foreman-2.dtl" id="9_w2q2b"]
 [ext_resource type="Resource" uid="uid://bino84m7hghwf" path="res://dialogue/level0-foreman-3.dtl" id="10_f811g"]
 [ext_resource type="Resource" uid="uid://bjtsfwx3jcd65" path="res://dialogue/level0-foreman-4.dtl" id="11_f3act"]
 [ext_resource type="PackedScene" uid="uid://b54lk25siqksa" path="res://src/entities/playercolliders/leveltransitions/level_transition.tscn" id="12_cxy21"]
+[ext_resource type="PackedScene" uid="uid://b346oa7n61pw1" path="res://src/dialogue_trigger.tscn" id="13_1jtsu"]
+[ext_resource type="Resource" uid="uid://bdl553i1f5raf" path="res://dialogue/level0-decision.dtl" id="14_1jtsu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4kw1h"]
 texture = ExtResource("6_gd0yl")
@@ -94,3 +96,7 @@ sprite_frames = SubResource("SpriteFrames_cxy21")
 position = Vector2(1232, -462)
 nextLevelPath = "res://levels/level1.tscn"
 spawnpointName = "Spawnpoint"
+
+[node name="Decision" parent="." index="8" instance=ExtResource("13_1jtsu")]
+position = Vector2(1077, -472)
+timeline = ExtResource("14_1jtsu")
