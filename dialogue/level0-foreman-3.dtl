@@ -1,7 +1,6 @@
-Foreman: Not bad, kid.
-Foreman: You'll encounter bigger gaps than that out in the city, though.
-Foreman: You can jump further by jumping out of a roll.
-Foreman: Roll with [D].
-leave Foreman
+Foreman: Not bad.
+Foreman: The city has stuff too big to jump over, though.
+Foreman: You can climb large obstacles by wall jumping.
+Foreman: Jump against a wall, then jump again when you touch it to wall jump.
+Foreman: Use wall jumping to get up this cliff.
 [end_timeline]
-join Foreman center

@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://c1rdkj47ilpd4"]
+[gd_scene load_steps=4 format=3 uid="uid://b4k6h7oc2vwca"]
 
 [ext_resource type="Script" uid="uid://cgxasmgfx5w5x" path="res://src/Conversationalist.cs" id="1_33bg7"]
 [ext_resource type="Resource" uid="uid://dgied5dwk6ow2" path="res://dialogue/level0-foreman-1.dtl" id="2_2hgnb"]
