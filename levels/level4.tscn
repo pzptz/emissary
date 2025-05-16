@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://2bco4l1j5qyl"]
+[gd_scene load_steps=16 format=4 uid="uid://brtjfggmcnjca"]
 
 [ext_resource type="PackedScene" uid="uid://dpopfem372tgu" path="res://src/level/level.tscn" id="1_rxes3"]
 [ext_resource type="PackedScene" uid="uid://3whayu07f0y" path="res://src/entities/spawnpoints/spawnpoint.tscn" id="2_1jw75"]
@@ -35,7 +35,7 @@ sources/2 = SubResource("TileSetAtlasSource_cc5tm")
 [node name="Level4" instance=ExtResource("1_rxes3")]
 
 [node name="SpawnLeft" parent="." index="0" instance=ExtResource("2_1jw75")]
-position = Vector2(772, -152)
+position = Vector2(71, -33)
 
 [node name="Player" parent="." index="1" instance=ExtResource("4_lpgdq")]
 position = Vector2(71, -33)
