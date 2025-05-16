@@ -507,7 +507,6 @@ public partial class Player : Actor{
   
   private void _onTimelineEnded() {
     // TODO: Move out of player because it needs to not be paused to run I think?
-    GD.Print("Timeline ended");
     GetTree().Paused = false;
   }
 }
