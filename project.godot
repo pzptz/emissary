@@ -34,6 +34,7 @@ directories/dtl_directory={
 "level0-foreman-2": "res://dialogue/level0-foreman-2.dtl",
 "level0-foreman-3": "res://dialogue/level0-foreman-3.dtl",
 "level0-foreman-4": "res://dialogue/level0-foreman-4.dtl",
+"level0-phase2-blond": "res://dialogue/level0-phase2-blond.dtl",
 "level2-anna": "res://dialogue/level2-anna.dtl"
 }
 extensions_folder="res://addons/dialogic_additions"

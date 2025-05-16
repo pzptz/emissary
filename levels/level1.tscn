@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://cq330edf4mpse" path="res://src/entities/hazards/hazard4.tscn" id="9_bekh1"]
 [ext_resource type="PackedScene" uid="uid://cyy3gtmds6d7m" path="res://src/entities/hazards/hazard2.tscn" id="9_lf3p4"]
 [ext_resource type="PackedScene" uid="uid://b54lk25siqksa" path="res://src/entities/playercolliders/leveltransitions/level_transition.tscn" id="13_8bcou"]
-[ext_resource type="PackedScene" uid="uid://b4k6h7oc2vwca" path="res://src/conversationalist.tscn" id="14_jq2cn"]
+[ext_resource type="PackedScene" uid="uid://b4k6h7oc2vwca" path="res://src/narrative/conversationalist.tscn" id="14_jq2cn"]
 [ext_resource type="SpriteFrames" uid="uid://dkf7dme32e33n" path="res://animations/Anna-idle.tres" id="15_a5s8o"]
 [ext_resource type="Resource" uid="uid://ocwywuss4wb5" path="res://dialogue/level2-anna.dtl" id="15_ls4ot"]
 
