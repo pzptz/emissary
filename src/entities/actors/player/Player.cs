@@ -64,15 +64,17 @@ public partial class Player : Actor{
     spawnpoint = getSpawnpointFromName(LevelTransition.nextSpawnpointName);
     spawn();
   }
+  
+  public void SetRespawnPoint(Vector2 newPos) {
+    spawnpoint = newPos;
+  }
 
   Vector2 getSpawnpointFromName(string name){
     //GD.Print("Looking for spawnpoint " + name);
     if (name == "") return Level.Tracker.GetEntity<Spawnpoint>().wpos;
 
     foreach(Spawnpoint s in Level.Tracker.GetEntities<Spawnpoint>()) {
-      // GD.Print("Checking Spawnpoint " + s.Name);
       if (s.Name == LevelTransition.nextSpawnpointName) {
-        //GD.Print("Spawnpoint " + s.Name + " found "+s.wpos.ToString());
         return s.wpos;
       }
     }
@@ -86,7 +88,7 @@ public partial class Player : Actor{
   }
 
   public void spawn(){
-		wpos = getSpawnpointFromName(LevelTransition.nextSpawnpointName);
+		wpos = spawnpoint;
     speed = Vector2.Zero;
     jumpControlSpeed = 0;
     jumpControlTimer = 0f;
@@ -97,7 +99,6 @@ public partial class Player : Actor{
     coyoteJumpAvailable = false;
     alive = true;
   	GD.Print("Spawn at " + wpos);
-	  playSound("spawn");
   }
   
   void normaljump(){
@@ -112,7 +113,9 @@ public partial class Player : Actor{
     } else {
       jumpControlSpeed = Mathf.Clamp(speed.Y,-240,0);
     }
-    playSound("jump");
+    Random rnd = new Random();
+    int njump = rnd.Next(1, 12);
+    playSound($"jump{njump}");
   }
   
   void wallJump(int side){
@@ -125,7 +128,9 @@ public partial class Player : Actor{
     speed+=liftspeed;
     jumpControlSpeed = speed.Y;
     if(Inputs.hfacing!=0) forceX = side*WALLJUMP_FORCE_X;
-    playSound("walljump");
+    Random rnd = new Random();
+    int njump = rnd.Next(1, 12);
+    playSound($"jump{njump}");
   }
 
   public void normalUpdate(float dt){
@@ -227,6 +232,9 @@ public partial class Player : Actor{
   }
   bool tryStartRoll(){
     if(hasRoll && Inputs.roll.ConsumeBuffer()){
+      Random rnd = new Random();
+      int njump = rnd.Next(1, 12);
+      playSound($"jump{njump}");
       state = State.rolling;
       Vector2 ispeed = speed;
       speed = Vector2.Zero;
@@ -274,6 +282,10 @@ public partial class Player : Actor{
   public void Die(){
     if(alive==false) return;
 	  alive = false;
+    AudioManager.Replay();
+    Random rnd = new Random();
+    int ndeath = rnd.Next(1, 4);
+    playSound($"death{ndeath}");
     Add(new Coroutine(DieSequence()));
   }
 
