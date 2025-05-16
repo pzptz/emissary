@@ -95,7 +95,6 @@ public partial class Player : Actor{
     coyoteJumpAvailable = false;
     alive = true;
   	GD.Print("Spawn at " + wpos);
-	  playSound("spawn");
   }
   
   void normaljump(){
@@ -219,7 +218,11 @@ public partial class Player : Actor{
 
   public override void Update(float dt){
     // Interact with LevelTransition objects 
-    if(!alive) spawn();
+    if(!alive) {
+      AudioManager.Replay();
+      playSound("spawn");
+      spawn();
+    }
     foreach(IPlayerCollider pc in Level.col.CheckCollideAll<IPlayerCollider>(this)){
       pc.onPlayer(this);
       if(!alive) break;
