@@ -109,7 +109,9 @@ public partial class Player : Actor{
     }
     speed += liftspeed;
     jumpControlSpeed = speed.Y;
-    playSound("jump");
+    Random rnd = new Random();
+    int njump = rnd.Next(1, 12);
+    playSound($"jump{njump}");
   }
   
   void wallJump(int side){
@@ -122,7 +124,9 @@ public partial class Player : Actor{
     speed+=liftspeed;
     jumpControlSpeed = speed.Y;
     if(Inputs.hfacing!=0) forceX = side*WALLJUMP_FORCE_X;
-    playSound("walljump");
+    Random rnd = new Random();
+    int njump = rnd.Next(1, 12);
+    playSound($"jump{njump}");
   }
 
   public void normalUpdate(float dt){
@@ -206,6 +210,9 @@ public partial class Player : Actor{
   }
   bool tryStartRoll(){
     if(hasRoll && Inputs.roll.ConsumeBuffer()){
+      Random rnd = new Random();
+      int njump = rnd.Next(1, 12);
+      playSound($"jump{njump}");
       state = State.rolling;
       speed = Vector2.Zero;
       hasRoll = false;
@@ -222,7 +229,9 @@ public partial class Player : Actor{
     // Interact with LevelTransition objects 
     if(!alive) {
       AudioManager.Replay();
-      playSound("spawn");
+      Random rnd = new Random();
+      int ndeath = rnd.Next(1, 4);
+      playSound($"death{ndeath}");
       spawn();
     }
     foreach(IPlayerCollider pc in Level.col.CheckCollideAll<IPlayerCollider>(this)){

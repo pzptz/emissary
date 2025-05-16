@@ -28,7 +28,7 @@ public partial class AudioManager : Node
         
         // Set up initial properties
         _musicPlayer.VolumeDb = -15.0f;
-        _sfxPlayer.VolumeDb = -10.0f;
+        _sfxPlayer.VolumeDb = -12.5f;
         
         // Connect to the finished signal for looping
         _musicPlayer.Finished += OnMusicFinished;

@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://4fmd77nki0xl"
-path="res://.godot/imported/spawn.wav-1b0b3246b673722abb3d0073acc6cd93.sample"
+uid="uid://bgnkha7rgmiwg"
+path="res://.godot/imported/jump5.wav-d9ca665cb1e9cb526870d2b18b2dfa99.sample"
 
 [deps]
 
-source_file="res://assets/sfx/spawn.wav"
-dest_files=["res://.godot/imported/spawn.wav-1b0b3246b673722abb3d0073acc6cd93.sample"]
+source_file="res://assets/sfx/jump5.wav"
+dest_files=["res://.godot/imported/jump5.wav-d9ca665cb1e9cb526870d2b18b2dfa99.sample"]
 
 [params]
 
