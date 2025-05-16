@@ -19,7 +19,7 @@ public partial class Player : Actor{
     _dialogic = GetNode("/root/Dialogic");
   }
 
-  static FloatRect normalHitbox = new FloatRect(-4,-25,8,25);
+  static FloatRect normalHitbox = new FloatRect(-4,-20,8,20);
   static FloatRect normalHurtbox = new FloatRect(-4,-25,8,20);
 
   // Jump parameters
@@ -109,6 +109,7 @@ public partial class Player : Actor{
       speed.X = rolling?rollbasespeed*(Inputs.hfacing==0?facing:Inputs.hfacing):speed.X+inputX*JUMP_SPEED_X;
     }
     speed += liftspeed;
+    GD.Print($"{speed} {liftspeed}");
     jumpControlSpeed = speed.Y;
     playSound("jump");
   }
@@ -136,21 +137,35 @@ public partial class Player : Actor{
       }
     }
     if(tryStartRoll()) return;
-    TERMINAL_VEL = Util.approach(TERMINAL_VEL,Inputs.vfacing == 1?240f:160f,300*dt);
 
-    if(!grounded) speed.Y = Util.approach(speed.Y,TERMINAL_VEL,900*dt*(Inputs.vfacing==-1?0.5f:1));
-    if(jumpControlTimer>0)speed.Y = Mathf.Min(speed.Y,jumpControlSpeed);
+    if(grounded || !gjump || grapple == null){
+      TERMINAL_VEL = Util.approach(TERMINAL_VEL,Inputs.vfacing == 1?240f:160f,300*dt);
 
-    float normalSpeed = grounded?90f:110f;
-    float fac = Math.Sign(speed.X)==inputX && Math.Abs(speed.X)>normalSpeed?400f:1000f;
-    if(!grounded) fac=2*fac/3;
-    if(!grounded && Math.Sign(speed.X) == inputX) fac=fac/2;
-    speed.X = Util.approach(speed.X,inputX*normalSpeed,fac*dt);
+      if(!grounded) speed.Y = Util.approach(speed.Y,TERMINAL_VEL,900*dt*(Inputs.vfacing==-1?0.5f:1));
+      if(jumpControlTimer>0)speed.Y = Mathf.Min(speed.Y,jumpControlSpeed);
 
-    if(gjump){
+      float normalSpeed = grounded?90f:110f;
+      float fac = Math.Sign(speed.X)==inputX && Math.Abs(speed.X)>normalSpeed?400f:1000f;
+      if(!grounded) fac=2*fac/3;
+      if(!grounded && Math.Sign(speed.X) == inputX) fac=fac/2;
+
+      speed.X = Util.approach(speed.X,inputX*normalSpeed,fac*dt);
+
+      if(gjump){
+        speed-=grapple.getImpul()*dt;
+        speed = grapple.getAbsl();
+        if(grounded && !Inputs.grapple.held) grappleFails();
+      }
+    }else {
+      speed+=grapple.getGravDir()*900*dt;
+      speed+=grapple.getForcexDir(Inputs.hfacing)*(Math.Abs(speed.X)<160?80:20)*dt;
+      if(speed.Length()>500){
+        float fac = Mathf.Min(speed.Length()-500,500*dt);
+        Vector2 friction = -speed.Normalized();
+        speed+=fac*friction;
+      }
       speed-=grapple.getImpul()*dt;
-      speed = grapple.getAbsl();
-      if(grounded && !Inputs.grapple.held) grappleFails();
+      if(gjump)speed = grapple.getAbsl();
     }
 
     tryShootGrapple();
@@ -347,7 +362,7 @@ public partial class Player : Actor{
   }
 
   public override void giveLiftspeed(Vector2 v){
-    if(v.Y < 0 )v.Y = 0;
+    v.Y = Mathf.Clamp(v.Y,-240f, 0);
     base.giveLiftspeed(v);
   }
 
@@ -360,7 +375,7 @@ public partial class Player : Actor{
   }
 
   bool hasGrapple = true;
-  const float grappleSpeed = 300;
+  const float grappleSpeed = 480;
   const float grappleBoost = 120;
   public static Vector2 grappleOrigin = new(0,-5);
   public void tryShootGrapple(){
@@ -368,7 +383,7 @@ public partial class Player : Actor{
       Vector2 gs;
       hasRoll = true;
       hasGrapple = false;
-      if(Inputs.hfacing == 0 && Inputs.vfacing !=0){
+      if(Inputs.vfacing == -1 || Inputs.hfacing == 0){
         gs = new Vector2(0,Inputs.vfacing);
       } else {
         gs = new Vector2(Inputs.hfacing == 0?facing:Inputs.hfacing,0);

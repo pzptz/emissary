@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 using Wax.Col;
 
 [Tracked]
@@ -60,8 +61,10 @@ public partial class Solid : Entity{
       movementFrac.X-=dir;
       foreach(Actor a in Level.col.CheckCollideAll<Actor>(this)){
         //GD.Print("Moving actor "+a.ToString());
+        collidable = false;
         a.MoveH(dir, a.hsquish, this);
         a.giveLiftspeed(liftspeed);
+        collidable = true;
       };
     }
   }
@@ -73,20 +76,25 @@ public partial class Solid : Entity{
   public virtual void MoveV(int amount){
     int dir = Math.Sign(amount);
     Vector2 pos = wpos.Round();
-    GD.Print("moveV");
+    List<Actor> riders = new();
     foreach(Actor a in Level.Tracker.GetEntities<Actor>()){
-      if(a.IsRiding(this)){
-        a.MoveV(amount);
-        a.giveLiftspeed(liftspeed);
-      }
+      if(a.IsRiding(this)) riders.Add(a);
     }
+    collidable = false;
     for(int i=0; i!=amount; i+=dir){
       movementFrac.Y-=dir;
       wpos+=new Vector2(0,dir);
+      foreach(Actor a in riders){
+        if(a.MoveV(dir, a.vsquish, this)){
+          riders.Remove(a);
+        }
+        a.giveLiftspeed(liftspeed);
+      }
       foreach(Actor a in Level.col.CheckCollideAll<Actor>(this)){
-        a.MoveH(dir, a.vsquish, this);
+        a.MoveV(dir, a.vsquish, this);
         a.giveLiftspeed(liftspeed);
       };
     }
+    collidable = true;
   }
 }

@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=4 uid="uid://dyj047m3g2nfq"]
+[gd_scene load_steps=17 format=4 uid="uid://to3y1ex8dg42"]
 
 [ext_resource type="PackedScene" uid="uid://dpopfem372tgu" path="res://src/level/level.tscn" id="1_pdpul"]
 [ext_resource type="PackedScene" uid="uid://3whayu07f0y" path="res://src/entities/spawnpoints/spawnpoint.tscn" id="2_8hd6v"]
@@ -7,28 +7,28 @@
 [ext_resource type="Texture2D" uid="uid://dm06nhdsvdm4t" path="res://assets/hazard_plants_spritesheet.png" id="5_8hd6v"]
 [ext_resource type="Texture2D" uid="uid://kap6g6frw2ns" path="res://assets/16x_tilemap.png" id="5_lf3p4"]
 [ext_resource type="PackedScene" uid="uid://0drstoi57yqn" path="res://src/entities/solids/TileSolid/tile_solid.tscn" id="6_yydhl"]
-[ext_resource type="PackedScene" uid="uid://c61x4f7vmupfy" path="res://src/entities/hazards/hazard3.tscn" id="7_yydhl"]
-[ext_resource type="PackedScene" uid="uid://bjbjv3gxdwmx8" path="res://src/entities/hazards/hazard5.tscn" id="8_bekh1"]
-[ext_resource type="PackedScene" uid="uid://k0lkafpp7l47" path="res://src/entities/hazards/hazard1.tscn" id="8_omn1t"]
-[ext_resource type="PackedScene" uid="uid://cq330edf4mpse" path="res://src/entities/hazards/hazard4.tscn" id="9_bekh1"]
-[ext_resource type="PackedScene" uid="uid://cyy3gtmds6d7m" path="res://src/entities/hazards/hazard2.tscn" id="9_lf3p4"]
+[ext_resource type="PackedScene" path="res://src/entities/hazards/hazard3.tscn" id="7_yydhl"]
+[ext_resource type="PackedScene" path="res://src/entities/hazards/hazard5.tscn" id="8_bekh1"]
+[ext_resource type="PackedScene" path="res://src/entities/hazards/hazard1.tscn" id="8_omn1t"]
+[ext_resource type="PackedScene" path="res://src/entities/hazards/hazard4.tscn" id="9_bekh1"]
+[ext_resource type="PackedScene" path="res://src/entities/hazards/hazard2.tscn" id="9_lf3p4"]
 [ext_resource type="PackedScene" uid="uid://b54lk25siqksa" path="res://src/entities/playercolliders/leveltransitions/level_transition.tscn" id="13_8bcou"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_045es"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8bcou"]
 texture = ExtResource("5_8hd6v")
 0:0/0 = 0
 1:0/0 = 0
 0:1/0 = 0
 1:1/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4kw1h"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f7u7y"]
 texture = ExtResource("5_lf3p4")
 0:0/0 = 0
 1:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_cxy21"]
-sources/2 = SubResource("TileSetAtlasSource_4kw1h")
-sources/0 = SubResource("TileSetAtlasSource_045es")
+sources/2 = SubResource("TileSetAtlasSource_f7u7y")
+sources/0 = SubResource("TileSetAtlasSource_8bcou")
 
 [node name="Level" instance=ExtResource("1_pdpul")]
 

@@ -28,11 +28,11 @@ public class VButton{
   }
   public void Update(){
     if(bufferTimer>0) bufferTimer--; 
-    bool pbool = keyPressed.Length>0;
+    bool pbool = false;
     for(int i=0; i<keyPressed.Length; i++){
       bool n = Input.IsKeyPressed(keys[i]);
       if(n && !keyPressed[i]) bufferTimer=maxBuffer;
-      pbool &= keyPressed[i]=n;
+      pbool |= keyPressed[i]=n;
     }
     held = pbool;
   }
@@ -47,19 +47,21 @@ public static class Inputs{
   public static VButton down;
   public static VButton left;
   public static VButton right;
+  public static VButton reset;
 
   static Inputs() {
     SetButtons();
   }
 
   public static void SetButtons(){
-    left = new((InputMap.ActionGetEvents("move_left")[0] as InputEventKey).PhysicalKeycode);
-    right = new((InputMap.ActionGetEvents("move_right")[0] as InputEventKey).PhysicalKeycode);
-    up = new((InputMap.ActionGetEvents("move_up")[0] as InputEventKey).PhysicalKeycode);
-    down = new((InputMap.ActionGetEvents("move_down")[0] as InputEventKey).PhysicalKeycode);
-    jump = new((InputMap.ActionGetEvents("jump")[0] as InputEventKey).PhysicalKeycode);
-    roll = new((InputMap.ActionGetEvents("roll")[0] as InputEventKey).PhysicalKeycode);
-    grapple = new((InputMap.ActionGetEvents("grapple")[0] as InputEventKey).PhysicalKeycode);
+    left = new(new List<Key>{(InputMap.ActionGetEvents("move_left")[0] as InputEventKey).PhysicalKeycode,Key.K});
+    right = new(new List<Key>{(InputMap.ActionGetEvents("move_right")[0] as InputEventKey).PhysicalKeycode,Key.Semicolon});
+    up = new(new List<Key>{(InputMap.ActionGetEvents("move_up")[0] as InputEventKey).PhysicalKeycode,Key.O});
+    down = new(new List<Key>{(InputMap.ActionGetEvents("move_down")[0] as InputEventKey).PhysicalKeycode,Key.L});
+    jump = new(new List<Key>{(InputMap.ActionGetEvents("jump")[0] as InputEventKey).PhysicalKeycode,Key.D});
+    roll = new(new List<Key>{(InputMap.ActionGetEvents("roll")[0] as InputEventKey).PhysicalKeycode,Key.S});
+    grapple = new(new List<Key>{(InputMap.ActionGetEvents("grapple")[0] as InputEventKey).PhysicalKeycode,Key.A});
+    reset  = new(Key.R);
   }
 
   public static  void Update(){

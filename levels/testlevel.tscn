@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://0drstoi57yqn" path="res://src/entities/solids/TileSolid/tile_solid.tscn" id="9_dyqbh"]
 [ext_resource type="PackedScene" uid="uid://dqdqsjpm67qc3" path="res://src/entities/solids/Toggler/toggler.tscn" id="10_01x3j"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dyqbh"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_01x3j"]
 texture = ExtResource("8_82lur")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -23,7 +23,7 @@ texture_region_size = Vector2i(32, 32)
 
 [sub_resource type="TileSet" id="TileSet_01x3j"]
 tile_size = Vector2i(32, 32)
-sources/0 = SubResource("TileSetAtlasSource_dyqbh")
+sources/0 = SubResource("TileSetAtlasSource_01x3j")
 
 [node name="Testlevel3" instance=ExtResource("1_uu6m2")]
 
