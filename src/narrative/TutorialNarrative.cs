@@ -3,7 +3,7 @@ using Godot;
 public partial class TutorialNarrative : Node2D
 {
     [Export] Node2D phase1;
-    [Export] Node2D phase2;
+    [Export] PackedScene phase2;
     private Node _dialogic;
     public override void _Ready() { // runs every time the scene loads
         _dialogic = GetNode("/root/Dialogic");
@@ -12,8 +12,9 @@ public partial class TutorialNarrative : Node2D
         bool talkedToAnna = (bool)dialogicVariables.Call("get_variable", "talked_to_anna");
 
         if (talkedToAnna) {
-            phase1.Hide();
-            phase2.Show();
+            phase1.QueueFree();
+            Node2D phaseTwoInstance = (Node2D)phase2.Instantiate();
+            AddChild(phaseTwoInstance);
         }
     }
 }
