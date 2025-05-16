@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://d1xkjsg2kbfqr"]
+
+[ext_resource type="PackedScene" uid="uid://b4k6h7oc2vwca" path="res://src/narrative/conversationalist.tscn" id="1_56kby"]
+[ext_resource type="Resource" uid="uid://cbmbwy0n8bo5m" path="res://dialogue/level0-phase2-blond.dtl" id="2_au8wi"]
+[ext_resource type="SpriteFrames" uid="uid://dje3v3f4soj44" path="res://animations/Blond-idle.tres" id="6_udhg0"]
+
+[node name="Phase2" type="Node2D"]
+
+[node name="Blond" parent="." instance=ExtResource("1_56kby")]
+position = Vector2(591, -97)
+timeline = ExtResource("2_au8wi")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Blond"]
+position = Vector2(0, -15)
+sprite_frames = ExtResource("6_udhg0")
