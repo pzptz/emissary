@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Wax.Col;
 
 [Tracked]
@@ -84,7 +85,7 @@ public partial class Solid : Entity{
     for(int i=0; i!=amount; i+=dir){
       movementFrac.Y-=dir;
       wpos+=new Vector2(0,dir);
-      foreach(Actor a in riders){
+      foreach(Actor a in riders.ToList()){
         if(a.MoveV(dir, a.vsquish, this)){
           riders.Remove(a);
         }

@@ -23,7 +23,7 @@ public partial class Player : Actor{
   static FloatRect normalHurtbox = new FloatRect(-4,-25,8,20);
 
   // Jump parameters
-  float TERMINAL_VEL = 160f;
+  float TERMINAL_VEL = 260f;
   float JUMP_SPEED_Y = -105f;
   float JUMP_SPEED_X = 40f;
   float WALLJUMP_SPEED_X = 120f;
@@ -107,10 +107,11 @@ public partial class Player : Actor{
     if(!grappleJump()){
       speed.Y = JUMP_SPEED_Y;
       speed.X = rolling?rollbasespeed*(Inputs.hfacing==0?facing:Inputs.hfacing):speed.X+inputX*JUMP_SPEED_X;
+      speed += liftspeed;
+      jumpControlSpeed = speed.Y;
+    } else {
+      jumpControlSpeed = Mathf.Clamp(speed.Y,-240,0);
     }
-    speed += liftspeed;
-    GD.Print($"{speed} {liftspeed}");
-    jumpControlSpeed = speed.Y;
     playSound("jump");
   }
   
@@ -139,7 +140,7 @@ public partial class Player : Actor{
     if(tryStartRoll()) return;
 
     if(grounded || !gjump || grapple == null){
-      TERMINAL_VEL = Util.approach(TERMINAL_VEL,Inputs.vfacing == 1?240f:160f,300*dt);
+      TERMINAL_VEL = Util.approach(TERMINAL_VEL,Inputs.vfacing == 1?320:240f,300*dt);
 
       if(!grounded) speed.Y = Util.approach(speed.Y,TERMINAL_VEL,900*dt*(Inputs.vfacing==-1?0.5f:1));
       if(jumpControlTimer>0)speed.Y = Mathf.Min(speed.Y,jumpControlSpeed);
@@ -261,20 +262,24 @@ public partial class Player : Actor{
     }
   }
   IEnumerator<float?> DieSequence(){
+    collidable = false;
     for(int i=0; i<10; i++){
       Deathparticle.isnt.Add(new Deathparticle(i*Mathf.Pi/5));
     }
     yield return Deathparticle.duration;
     Deathparticle.isnt.Clear();
+    collidable = true;
     spawn();
   }
   public void Die(){
+    if(alive==false) return;
 	  alive = false;
     Add(new Coroutine(DieSequence()));
   }
 
   public override void Update(float dt){
     // Interact with LevelTransition objects 
+    if(Inputs.reset.ConsumeBuffer())Die();
     if(!alive){
       base.Update(dt);
       Deathparticle.advance(dt);
@@ -290,6 +295,7 @@ public partial class Player : Actor{
     grounded = Level.col.CheckCollideFirst<Solid>(this,wpos+Vector2.Down)!=null && speed.Y>=0;
     if(!oldg && grounded && downflag){
       speed.X *= 1.2f;
+      downflag = false;
     }
 
     // Update coyote timer
@@ -323,7 +329,7 @@ public partial class Player : Actor{
 
     // Stop player on impact with impact
     bool vsuc = MoveV(speed.Y*dt, onCollideV);
-    bool hsuc = MoveH(speed.X*dt);
+    bool hsuc = MoveH(speed.X*dt, onCollideH);
     if(vsuc||hsuc){
       if(retainSpeedTimer>0)retainSpeedTimer-=dt;
       else{
@@ -359,7 +365,52 @@ public partial class Player : Actor{
   void onCollideV(CollisionInfo d){
     if(d.target<0) jumpControlTimer = 0;
     speed.Y=0;
+    if(d.pusher!=null){
+      d.pusher.collidable = true;
+      int vdir = Math.Sign(d.remaining);
+      for(int i=1; i<=4; i++){
+        for(int hdir = -1; hdir<=1; hdir++){
+          if(Level.col.CheckCollideFirst<Solid>(this, wpos+new Vector2(i*hdir, vdir))==null){
+            wpos += new Vector2(i*hdir, vdir);
+            if(d.remaining!=vdir){
+              MoveV(d.remaining-vdir, onCollideV, d.pusher);
+            }
+            d.pusher.collidable = false;
+            return;
+          }
+        }
+      }
+      d.pusher.collidable = false;
+      Die();
+    }
   }
+  void onCollideH(CollisionInfo d){
+    int hdir = Math.Sign(d.remaining);
+    int top = d.pusher!=null || rolling?4:2;
+    if(d.pusher != null) d.pusher.collidable=true;
+    for(int i=1; i<=top; i++){
+      for(int vdir = -1; vdir<=1; vdir+=2){
+        if(Level.col.CheckCollideFirst<Solid>(this, wpos+new Vector2(hdir, i*vdir))==null){
+          wpos += new Vector2(hdir, i*vdir);
+          if(d.remaining!=hdir){
+            MoveH(d.remaining-hdir, onCollideH, d.pusher);
+          }
+          goto done;
+        }
+      }
+    }
+    if(d.pusher!=null) Die();
+    done:
+    if(d.pusher!=null)d.pusher.collidable=false;
+  }
+  public override void hsquish(CollisionInfo d){
+    onCollideH(d);
+  }
+  public override void vsquish(CollisionInfo d){
+    onCollideV(d);
+  }
+
+
 
   public override void giveLiftspeed(Vector2 v){
     v.Y = Mathf.Clamp(v.Y,-240f, 0);

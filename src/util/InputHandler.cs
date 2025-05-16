@@ -66,7 +66,8 @@ public static class Inputs{
 
   public static  void Update(){
     jump.Update(); roll.Update(); grapple.Update();
-    up.Update(); down.Update(); left.Update(); right.Update();
+    up.Update(); down.Update(); left.Update(); right.Update(); 
+    reset.Update();
   }
   public static int hfacing=>right.val-left.val;
   public static int vfacing=>down.val-up.val;

@@ -58,7 +58,9 @@ public partial class GrappleHook:Actor{
       return Vector2.Zero;
     } 
     float o = clen-len;
-    return (p.wpos-wpos).Normalized()*k*o;
+    Vector2 v  =(p.wpos-wpos).Normalized();
+   // float fac = -10*Mathf.Sign(v.Dot(p.speed));
+    return v*k*o;//+v*fac;
   }
   public Vector2 getAbsl(){
     Vector2 d = wpos-p.wpos;
@@ -89,7 +91,7 @@ public partial class GrappleHook:Actor{
   }
   public override bool MoveV(int amount, CollideCallback cb = null, Solid pusher = null){
     if(s!=null){
-      _wpos+=new Vector2(amount,0);
+      _wpos+=new Vector2(0,amount);
       return false;
     }
     return base.MoveV(amount, cb, pusher);

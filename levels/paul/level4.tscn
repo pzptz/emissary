@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://brtjfggmcnjca"]
+[gd_scene load_steps=17 format=4 uid="uid://brtjfggmcnjca"]
 
 [ext_resource type="PackedScene" uid="uid://dpopfem372tgu" path="res://src/level/level.tscn" id="1_rxes3"]
 [ext_resource type="PackedScene" uid="uid://3whayu07f0y" path="res://src/entities/spawnpoints/spawnpoint.tscn" id="2_1jw75"]
@@ -24,13 +24,16 @@ size = Vector2(72, 115.75)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gh4cy"]
 size = Vector2(186, 28)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cc5tm"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qi51e"]
+size = Vector2(85, 20)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qbww4"]
 texture = ExtResource("5_8s3b3")
 0:0/0 = 0
 1:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_mj76i"]
-sources/2 = SubResource("TileSetAtlasSource_cc5tm")
+sources/2 = SubResource("TileSetAtlasSource_qbww4")
 
 [node name="Level4" instance=ExtResource("1_rxes3")]
 
@@ -44,7 +47,7 @@ position = Vector2(71, -33)
 offset = Vector2(-100, -100)
 
 [node name="Toggler" parent="." index="2" instance=ExtResource("6_8s3b3")]
-position = Vector2(208, -32)
+position = Vector2(207, -32)
 scale = Vector2(10, 1)
 dirvec = Vector2(0, -30)
 time = 0.25
@@ -86,6 +89,10 @@ shape = SubResource("RectangleShape2D_naavy")
 [node name="CollisionShape2D6" type="CollisionShape2D" parent="Hazard" index="6"]
 position = Vector2(207, -364)
 shape = SubResource("RectangleShape2D_gh4cy")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="Hazard" index="7"]
+position = Vector2(-189, 33)
+shape = SubResource("RectangleShape2D_qi51e")
 
 [node name="Toggler4" parent="." index="6" instance=ExtResource("6_8s3b3")]
 position = Vector2(286, -384)
