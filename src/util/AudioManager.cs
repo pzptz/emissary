@@ -4,9 +4,9 @@ using System;
 public partial class AudioManager : Node
 {
     // Audio stream player nodes
-    private AudioStreamPlayer _musicPlayer;
-    private AudioStreamPlayer _sfxPlayer;
-    private AudioStreamPlayer _generatedAudioPlayer;
+    private static AudioStreamPlayer _musicPlayer;
+    private static AudioStreamPlayer _sfxPlayer;
+    private static AudioStreamPlayer _generatedAudioPlayer;
 
     // Paths to audio files
     private const string MUSIC_PATH = "res://assets/music/";
@@ -33,7 +33,7 @@ public partial class AudioManager : Node
     }
 
     // Play a music track
-    public void PlayMusic(string filename, bool loop = true)
+    public static void PlayMusic(string filename, bool loop = true)
     {
         string fullPath = MUSIC_PATH + filename;
         var audioStream = GD.Load<AudioStream>(fullPath);
@@ -52,7 +52,7 @@ public partial class AudioManager : Node
     }
 
     // Play a sound effect
-    public void PlaySfx(string filename)
+    public static void PlaySfx(string filename)
     {
         string fullPath = SFX_PATH + filename;
         var audioStream = GD.Load<AudioStream>(fullPath);
@@ -70,25 +70,25 @@ public partial class AudioManager : Node
     }
 
     // Stop the music
-    public void StopMusic()
+    public static void StopMusic()
     {
         _musicPlayer.Stop();
     }
 
     // Change music volume (in decibels)
-    public void SetMusicVolume(float volumeDb)
+    public static void SetMusicVolume(float volumeDb)
     {
         _musicPlayer.VolumeDb = volumeDb;
     }
 
     // Change SFX volume (in decibels)
-    public void SetSfxVolume(float volumeDb)
+    public static void SetSfxVolume(float volumeDb)
     {
         _sfxPlayer.VolumeDb = volumeDb;
     }
 
     // Generate and play a simple tone
-    public void PlayGeneratedTone(float frequency = 440.0f, float duration = 1.0f, float amplitude = 0.5f)
+    public static void PlayGeneratedTone(float frequency = 440.0f, float duration = 1.0f, float amplitude = 0.5f)
     {
         // Create a new AudioStreamGenerator
         var generator = new AudioStreamGenerator();
@@ -121,7 +121,7 @@ public partial class AudioManager : Node
     }
 
     // Generate white noise
-    public void PlayWhiteNoise(float duration = 1.0f, float amplitude = 0.2f)
+    public static void PlayWhiteNoise(float duration = 1.0f, float amplitude = 0.2f)
     {
         var generator = new AudioStreamGenerator();
         generator.MixRate = 44100;

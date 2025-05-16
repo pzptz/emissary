@@ -11,14 +11,12 @@ public partial class Player : Actor{
 	Sprite2D sprite;
   AnimationPlayer animation;
   private Node _dialogic;
-  private AudioManager _audioManager;
 
   public override void _Ready() {
     base._Ready();
     sprite = GetNode<Sprite2D>("Sprite2D");
     animation = GetNode<AnimationPlayer>("AnimationPlayer");
     _dialogic = GetNode("/root/Dialogic");
-    _audioManager = GetNode<AudioManager>("/root/AudioManager");
   }
 
   static FloatRect normalHitbox = new FloatRect(-4,-25,8,25);
@@ -84,11 +82,7 @@ public partial class Player : Actor{
   public bool alive = true;
 
   void playSound(string filename) {
-    if (_audioManager != null) {
-      _audioManager.PlaySfx($"{filename}.wav");
-    } else {
-      GD.PrintErr("Cannot play sound: AudioManager is null");
-    }
+    AudioManager.PlaySfx($"{filename}.wav");
   }
 
   public void spawn(){
@@ -414,24 +408,16 @@ public partial class Player : Actor{
     return false;
   }
 
+  private void AreaEntered(Area2D area) {
+    GD.Print("Area entered: " + area.Name);
+  }
+
   public override void _Input(InputEvent @event) {
     if (@event.IsActionPressed("interact")) {
-      // Find closest interactable
-      Area2D interactionRange = GetNode<Area2D>("InteractionRadius");
-      Array<Area2D> interactables = interactionRange.GetOverlappingAreas();
-      // Unlike gdscript, Godot's C# library doesn't support lambdas, so we do this the old fashioned way
-      Area2D closest = null;
-      float closestDistance = float.MaxValue;
-      foreach (Area2D interactable in interactables) {
-        float distance = Position.DistanceTo(interactable.Position);
-        if (distance < closestDistance) {
-          closestDistance = distance;
-          closest = interactable;
-        }
+      Conversationalist conversationalist = Level.col.CheckCollideFirst<Conversationalist>(this);
+      if (conversationalist == null) {
+        return;
       }
-      if (closest == null) return;
-      GD.Print($"Closest interactable: {closest}");
-      Conversationalist conversationalist = closest.GetParent<Conversationalist>();
       // Handle dialog stuff
       // if (_dialogic.Get("current_timeline") != null) {
       // 	return;
