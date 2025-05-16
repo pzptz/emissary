@@ -496,14 +496,11 @@ public partial class Player : Actor{
       if (conversationalist == null) {
         return;
       }
-      // Handle dialog stuff
-      // if (_dialogic.Get("current_timeline") != null) {
-      // 	return;
-      // }
+      if (_dialogic.Get("current_timeline").VariantType != Variant.Type.Nil) {
+        return;
+      }
       _dialogic.Call("start", conversationalist.timeline);
       GetViewport().SetInputAsHandled();
-
-      GD.Print("interact");
     }
   }
 
