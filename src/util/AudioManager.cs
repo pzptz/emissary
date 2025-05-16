@@ -7,6 +7,7 @@ public partial class AudioManager : Node
     private static AudioStreamPlayer _musicPlayer;
     private static AudioStreamPlayer _sfxPlayer;
     private static AudioStreamPlayer _generatedAudioPlayer;
+    public static bool MusicLooping { get; set; } = true;
 
     // Paths to audio files
     private const string MUSIC_PATH = "res://assets/music/";
@@ -26,24 +27,61 @@ public partial class AudioManager : Node
         AddChild(_generatedAudioPlayer);
         
         // Set up initial properties
-        _musicPlayer.VolumeDb = -5.0f; // Slightly quieter than default
-        _sfxPlayer.VolumeDb = 0.0f;    // Default volume
+        _musicPlayer.VolumeDb = -15.0f;
+        _sfxPlayer.VolumeDb = -10.0f;
         
-        GD.Print("AudioManager initialized");
+        // Connect to the finished signal for looping
+        _musicPlayer.Finished += OnMusicFinished;
     }
 
-    // Play a music track
+    // Method to restart the currently playing music
+    public static void Replay()
+    {
+        if (_musicPlayer.Stream != null)
+        {
+            // Seek to the beginning (position 0)
+            _musicPlayer.Seek(0);
+            
+            // Start playing if it's not already playing
+            if (!_musicPlayer.Playing)
+            {
+                _musicPlayer.Play();
+            }
+            
+            GD.Print("Music replayed from beginning");
+        }
+    }
+
+    private void OnMusicFinished()
+    {
+        if (MusicLooping)
+        {
+            // Make sure we're at the beginning
+            _musicPlayer.Seek(0);
+            _musicPlayer.Play();
+        }
+    }
+
+    // Play background music
     public static void PlayMusic(string filename, bool loop = true)
     {
+        MusicLooping = loop;
+        
         string fullPath = MUSIC_PATH + filename;
         var audioStream = GD.Load<AudioStream>(fullPath);
         
         if (audioStream != null)
         {
+            // Check if this is the same stream that's already loaded
+            bool sameStream = _musicPlayer.Stream == audioStream;
+            
             _musicPlayer.Stream = audioStream;
-            //_musicPlayer.Stream.Loop = loop;
+            
+            // Always seek to beginning, whether it's a new track or the same one
+            _musicPlayer.Seek(0);
             _musicPlayer.Play();
-            //GD.Print($"Playing music: {filename}");
+            
+            GD.Print($"Playing music: {filename} with looping: {loop}");
         }
         else
         {
