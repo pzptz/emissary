@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=4 uid="uid://dc56xupdlr6fr"]
+[gd_scene load_steps=20 format=4 uid="uid://dc56xupdlr6fr"]
 
 [ext_resource type="PackedScene" uid="uid://dpopfem372tgu" path="res://src/level/level.tscn" id="1_7d4te"]
 [ext_resource type="PackedScene" uid="uid://3whayu07f0y" path="res://src/entities/spawnpoints/spawnpoint.tscn" id="2_ajdjh"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://kap6g6frw2ns" path="res://assets/16x_tilemap.png" id="5_sqr8h"]
 [ext_resource type="PackedScene" uid="uid://0drstoi57yqn" path="res://src/entities/solids/TileSolid/tile_solid.tscn" id="6_f0j6g"]
 [ext_resource type="PackedScene" uid="uid://b4k6h7oc2vwca" path="res://src/conversationalist.tscn" id="7_ufdxj"]
+[ext_resource type="Script" uid="uid://dxexelislfqvp" path="res://src/TutorialNarrative.cs" id="8_muost"]
 [ext_resource type="SpriteFrames" uid="uid://q5gdnmxbmt4e" path="res://animations/Foreman-idle.tres" id="8_n2bai"]
 [ext_resource type="Resource" uid="uid://j4qngb826kci" path="res://dialogue/level0-foreman-2.dtl" id="9_ks3sg"]
 [ext_resource type="Resource" uid="uid://bino84m7hghwf" path="res://dialogue/level0-foreman-3.dtl" id="10_b8tn5"]
@@ -41,53 +42,58 @@ tile_set = SubResource("TileSet_cxy21")
 
 [node name="TileSolid" parent="TileMapLayer" index="0" instance=ExtResource("6_f0j6g")]
 
-[node name="Foreman1" parent="." index="3" instance=ExtResource("7_ufdxj")]
-position = Vector2(132, -32)
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Foreman1" index="1"]
-position = Vector2(0, -15)
-sprite_frames = ExtResource("8_n2bai")
-
-[node name="Foreman2" parent="." index="4" instance=ExtResource("7_ufdxj")]
-position = Vector2(478, -80)
-timeline = ExtResource("9_ks3sg")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Foreman2" index="1"]
-position = Vector2(0, -15)
-sprite_frames = ExtResource("8_n2bai")
-
-[node name="Foreman3" parent="." index="5" instance=ExtResource("7_ufdxj")]
-position = Vector2(817, -96)
-timeline = ExtResource("10_b8tn5")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Foreman3" index="1"]
-position = Vector2(0, -15)
-sprite_frames = ExtResource("8_n2bai")
-
-[node name="Blond" parent="." index="6" instance=ExtResource("7_ufdxj")]
-position = Vector2(767, -208)
-timeline = ExtResource("11_3qmh4")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Blond" index="1"]
-position = Vector2(0, -15)
-sprite_frames = ExtResource("12_2oavo")
-
-[node name="Foreman4" parent="." index="7" instance=ExtResource("7_ufdxj")]
-position = Vector2(532, -336)
-timeline = ExtResource("13_2ib50")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Foreman4" index="1"]
-position = Vector2(0, -15)
-sprite_frames = ExtResource("8_n2bai")
-
-[node name="LevelTransition" parent="." index="8" instance=ExtResource("14_ajdjh")]
+[node name="LevelTransition" parent="." index="3" instance=ExtResource("14_ajdjh")]
 position = Vector2(1299, -467)
 nextLevelPath = "res://levels/level1.tscn"
 spawnpointName = "SpawnpointLeft"
 
-[node name="Decision" parent="." index="9" instance=ExtResource("14_ugd16")]
+[node name="SpawnpointRight" parent="." index="4" instance=ExtResource("2_ajdjh")]
+position = Vector2(1262, -451)
+
+[node name="Narrative" type="Node2D" parent="." index="5"]
+script = ExtResource("8_muost")
+
+[node name="Phase1" type="Node2D" parent="Narrative" index="0"]
+
+[node name="Foreman1" parent="Narrative/Phase1" index="0" instance=ExtResource("7_ufdxj")]
+position = Vector2(132, -32)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Narrative/Phase1/Foreman1" index="1"]
+position = Vector2(0, -15)
+sprite_frames = ExtResource("8_n2bai")
+
+[node name="Foreman2" parent="Narrative/Phase1" index="1" instance=ExtResource("7_ufdxj")]
+position = Vector2(478, -80)
+timeline = ExtResource("9_ks3sg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Narrative/Phase1/Foreman2" index="1"]
+position = Vector2(0, -15)
+sprite_frames = ExtResource("8_n2bai")
+
+[node name="Foreman3" parent="Narrative/Phase1" index="2" instance=ExtResource("7_ufdxj")]
+position = Vector2(817, -96)
+timeline = ExtResource("10_b8tn5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Narrative/Phase1/Foreman3" index="1"]
+position = Vector2(0, -15)
+sprite_frames = ExtResource("8_n2bai")
+
+[node name="Blond" parent="Narrative/Phase1" index="3" instance=ExtResource("7_ufdxj")]
+position = Vector2(767, -208)
+timeline = ExtResource("11_3qmh4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Narrative/Phase1/Blond" index="1"]
+position = Vector2(0, -15)
+sprite_frames = ExtResource("12_2oavo")
+
+[node name="Foreman4" parent="Narrative/Phase1" index="4" instance=ExtResource("7_ufdxj")]
+position = Vector2(532, -336)
+timeline = ExtResource("13_2ib50")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Narrative/Phase1/Foreman4" index="1"]
+position = Vector2(0, -15)
+sprite_frames = ExtResource("8_n2bai")
+
+[node name="Decision" parent="Narrative/Phase1" index="5" instance=ExtResource("14_ugd16")]
 position = Vector2(1077, -472)
 timeline = ExtResource("15_kfpmd")
-
-[node name="SpawnpointRight" parent="." index="10" instance=ExtResource("2_ajdjh")]
-position = Vector2(1262, -451)
