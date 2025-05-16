@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://cdoxi6lrur15n"
-path="res://.godot/imported/walljump.wav-56be755389092269a99ac1a17a8f26d2.sample"
+uid="uid://bcq4wdi7e1ive"
+path="res://.godot/imported/jump6.wav-38c30a164b636282cc50d5539ebff096.sample"
 
 [deps]
 
-source_file="res://assets/sfx/walljump.wav"
-dest_files=["res://.godot/imported/walljump.wav-56be755389092269a99ac1a17a8f26d2.sample"]
+source_file="res://assets/sfx/jump6.wav"
+dest_files=["res://.godot/imported/jump6.wav-38c30a164b636282cc50d5539ebff096.sample"]
 
 [params]
 

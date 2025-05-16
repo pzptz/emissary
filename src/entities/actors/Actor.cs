@@ -9,6 +9,7 @@ public partial class Actor : Entity{
     public Solid collides;
     public int target;
     public int amount;
+    public int remaining=>target-amount;
     public Solid pusher;
     public CollisionInfo(Solid c, int t, int a, Solid p){
       collides = c; target = t; amount = a; pusher = p;
