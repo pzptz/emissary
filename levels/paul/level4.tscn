@@ -51,21 +51,18 @@ position = Vector2(207, -32)
 scale = Vector2(10, 1)
 dirvec = Vector2(0, -30)
 time = 0.25
-size = Vector2(1, 1)
 
 [node name="Toggler2" parent="." index="3" instance=ExtResource("6_8s3b3")]
 position = Vector2(456, -176)
 scale = Vector2(8, 1)
 dirvec = Vector2(150, 0)
 time = 1.5
-size = Vector2(1, 1)
 
 [node name="Toggler3" parent="." index="4" instance=ExtResource("6_8s3b3")]
 position = Vector2(879, -200)
 scale = Vector2(8, 1)
 dirvec = Vector2(64, 0)
 time = 0.5
-size = Vector2(1, 1)
 
 [node name="Hazard" parent="." index="5" instance=ExtResource("7_cc5tm")]
 position = Vector2(437, -27)
@@ -99,21 +96,18 @@ position = Vector2(286, -384)
 scale = Vector2(10, 1)
 dirvec = Vector2(0, -30)
 time = 0.25
-size = Vector2(1, 1)
 
 [node name="Toggler5" parent="." index="7" instance=ExtResource("6_8s3b3")]
 position = Vector2(357, -312)
 scale = Vector2(10, 1)
 dirvec = Vector2(0, -30)
 time = 0.25
-size = Vector2(1, 1)
 
 [node name="Toggler6" parent="." index="8" instance=ExtResource("6_8s3b3")]
 position = Vector2(394, -445)
 scale = Vector2(10, 1)
 dirvec = Vector2(0, -30)
 time = 0.25
-size = Vector2(1, 1)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." index="9"]
 position = Vector2(-1, 0)
