@@ -165,5 +165,5 @@ text = "Back
 [connection signal="pressed" from="MainScreen/Buttons/Quit" to="." method="OnQuitPressed"]
 [connection signal="pressed" from="OptionsScreen/Change Mapping" to="." method="OnChangeMappingPressed"]
 [connection signal="pressed" from="OptionsScreen/OptionsBack" to="." method="OnOptionsBackPressed"]
-[connection signal="pressed" from="MappingScreen/PanelContainer/MarginContainer/BoxContainer/ResetButton" to="." method="_onResetButtonPressed"]
+[connection signal="pressed" from="MappingScreen/PanelContainer/MarginContainer/BoxContainer/ResetButton" to="MappingScreen" method="_OnResetButtonPressed"]
 [connection signal="pressed" from="MappingScreen/PanelContainer/MarginContainer/BoxContainer/MappingBack" to="." method="OnMappingBackPressed"]

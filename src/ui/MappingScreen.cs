@@ -30,6 +30,7 @@ public partial class MappingScreen : Control
   }
   
   public void _CreateActionList(bool reset) {
+    GD.Print("Creating action list. Resetting: " + reset);
     // Reset input map
     InputMap.LoadFromProjectSettings();
     if (!reset) {
@@ -39,7 +40,6 @@ public partial class MappingScreen : Control
         foreach (string action in config.GetSectionKeys("controls")) {
           InputMap.ActionEraseEvents(action);
           InputMap.ActionAddEvent(action, (InputEvent)config.GetValue("controls", action));
-          GD.Print("loaded " + action + " as " + ((InputEvent)config.GetValue("controls", action)).ToString());
         }
       } else {
         GD.Print("Error loading controls from config file: " + err.ToString());
@@ -65,13 +65,13 @@ public partial class MappingScreen : Control
       // } else {
       //   inputLabel.Text = "";
       // }
+      GD.Print(action + ": " + events[0].AsText());
 
       actionList.AddChild(button);
       button.Pressed += () => _OnInputButtonPressed(button, action);
     
       // Update save file
       config.SetValue("controls", action, events[0]);
-      GD.Print("Saved " + action + " as " + events[0].ToString());
     }
 
     // Update Paul's input infrastructure with the new input map
@@ -105,7 +105,6 @@ public partial class MappingScreen : Control
         // Save to file
         config.SetValue("controls", actionToRemap, inputEvent);
         config.Save(configFilename);
-        GD.Print("Saved " + actionToRemap + " as " + inputEvent.ToString());
 
         // Update UI
         _UpdateActionList(remappingButton, inputEvent);
