@@ -32,6 +32,9 @@ public partial class AudioManager : Node
         
         // Connect to the finished signal for looping
         _musicPlayer.Finished += OnMusicFinished;
+        
+        // Prevent music from pausing in dialogue
+        ProcessMode = ProcessModeEnum.Always;
     }
 
     // Method to restart the currently playing music

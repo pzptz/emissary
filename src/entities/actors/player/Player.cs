@@ -1,10 +1,8 @@
 using Godot;
+using Godot.NativeInterop;
 using System;
-using Godot.Collections;
 using System.Collections.Generic;
-using System.Threading.Tasks.Dataflow;
 using Wax.Col;
-using System.Collections;
 
 [Tracked]
 public partial class Player : Actor{
@@ -17,6 +15,8 @@ public partial class Player : Actor{
     sprite = GetNode<Sprite2D>("Sprite2D");
     animation = GetNode<AnimationPlayer>("AnimationPlayer");
     _dialogic = GetNode("/root/Dialogic");
+    _dialogic.Connect("timeline_ended", Callable.From(_onTimelineEnded));
+    _dialogic.ProcessMode = ProcessModeEnum.Always; // TODO: Move this somewhere that makes more sense but still runs everywhere
   }
 
   static FloatRect normalHitbox = new FloatRect(-4,-20,8,20);
@@ -499,9 +499,14 @@ public partial class Player : Actor{
       if (_dialogic.Get("current_timeline").VariantType != Variant.Type.Nil) {
         return;
       }
-      _dialogic.Call("start", conversationalist.timeline);
+      ((Node)_dialogic.Call("start", conversationalist.timeline)).ProcessMode = ProcessModeEnum.Always;
+      GetTree().Paused = true;
       GetViewport().SetInputAsHandled();
     }
   }
-
+  
+  private void _onTimelineEnded() {
+    // TODO: Move out of player because it needs to not be paused to run I think?
+    GetTree().Paused = false;
+  }
 }

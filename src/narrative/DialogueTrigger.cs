@@ -15,7 +15,8 @@ public partial class DialogueTrigger : Entity, IPlayerCollider
     }
     public void onPlayer(Player p)
     {
-        _dialogic.Call("start", timeline);
+        ((Node)_dialogic.Call("start", timeline)).ProcessMode = ProcessModeEnum.Always;
+        GetTree().Paused = true;
         QueueFree(); // Delete ourselves to avoid double-triggering
     }
 }
