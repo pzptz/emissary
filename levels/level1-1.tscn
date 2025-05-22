@@ -58,7 +58,7 @@ nextLevelPath = "res://levels/level0.tscn"
 spawnpointName = "SpawnpointRight"
 
 [node name="SpawnpointLeft" parent="." index="3" instance=ExtResource("13_0cdm4")]
-position = Vector2(538, -123)
+position = Vector2(-107, -34)
 
 [node name="Toggler" parent="." index="4" instance=ExtResource("9_0rwv1")]
 position = Vector2(80, -112)
