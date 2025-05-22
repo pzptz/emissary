@@ -54,13 +54,13 @@ public static class Inputs{
   }
 
   public static void SetButtons(){
-    left = new(new List<Key>{(InputMap.ActionGetEvents("move_left")[0] as InputEventKey).PhysicalKeycode,Key.K});
-    right = new(new List<Key>{(InputMap.ActionGetEvents("move_right")[0] as InputEventKey).PhysicalKeycode,Key.Semicolon});
-    up = new(new List<Key>{(InputMap.ActionGetEvents("move_up")[0] as InputEventKey).PhysicalKeycode,Key.O});
-    down = new(new List<Key>{(InputMap.ActionGetEvents("move_down")[0] as InputEventKey).PhysicalKeycode,Key.L});
-    jump = new(new List<Key>{(InputMap.ActionGetEvents("jump")[0] as InputEventKey).PhysicalKeycode,Key.D});
-    roll = new(new List<Key>{(InputMap.ActionGetEvents("roll")[0] as InputEventKey).PhysicalKeycode,Key.S});
-    grapple = new(new List<Key>{(InputMap.ActionGetEvents("grapple")[0] as InputEventKey).PhysicalKeycode,Key.A});
+    left = new(new List<Key>{(InputMap.ActionGetEvents("move_left")[0] as InputEventKey).PhysicalKeycode});
+    right = new(new List<Key>{(InputMap.ActionGetEvents("move_right")[0] as InputEventKey).PhysicalKeycode});
+    up = new(new List<Key>{(InputMap.ActionGetEvents("move_up")[0] as InputEventKey).PhysicalKeycode});
+    down = new(new List<Key>{(InputMap.ActionGetEvents("move_down")[0] as InputEventKey).PhysicalKeycode});
+    jump = new(new List<Key>{(InputMap.ActionGetEvents("jump")[0] as InputEventKey).PhysicalKeycode});
+    roll = new(new List<Key>{(InputMap.ActionGetEvents("roll")[0] as InputEventKey).PhysicalKeycode});
+    grapple = new(new List<Key>{(InputMap.ActionGetEvents("grapple")[0] as InputEventKey).PhysicalKeycode});
     reset  = new(Key.R);
   }
 
