@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=4 uid="uid://blbkrcab8fj08"]
+[gd_scene load_steps=35 format=4 uid="uid://blbkrcab8fj08"]
 
 [ext_resource type="PackedScene" uid="uid://dpopfem372tgu" path="res://src/level/level.tscn" id="1_v5g1h"]
 [ext_resource type="PackedScene" uid="uid://3whayu07f0y" path="res://src/entities/spawnpoints/spawnpoint.tscn" id="2_c1e7a"]
@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://dru736kbwhgf7" path="res://assets/richard-assets/Untitled 27.png" id="16_kqf5a"]
 [ext_resource type="Texture2D" uid="uid://bgtfgjorlxqpi" path="res://assets/tree1.png" id="18_fadqn"]
 [ext_resource type="Texture2D" uid="uid://dgn3hwnxl6j81" path="res://assets/tree2.png" id="19_snuqi"]
+[ext_resource type="PackedScene" uid="uid://b54lk25siqksa" path="res://src/entities/playercolliders/leveltransitions/level_transition.tscn" id="20_axbad"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_axbad"]
 texture = ExtResource("5_x5c10")
@@ -123,8 +124,8 @@ sources/0 = SubResource("TileSetAtlasSource_x5c10")
 
 [node name="Level" instance=ExtResource("1_v5g1h")]
 
-[node name="Spawnpoint" parent="." index="0" instance=ExtResource("2_c1e7a")]
-position = Vector2(-1, -83)
+[node name="SpawnpointLeft" parent="." index="0" instance=ExtResource("2_c1e7a")]
+position = Vector2(15, -17)
 
 [node name="Player" parent="." index="1" instance=ExtResource("3_pqdp0")]
 position = Vector2(8, -33)
@@ -206,3 +207,8 @@ z_index = -1
 position = Vector2(1887, -23)
 scale = Vector2(0.029961, 0.0327771)
 texture = ExtResource("19_snuqi")
+
+[node name="LevelTransition" parent="." index="11" instance=ExtResource("20_axbad")]
+position = Vector2(-11, -33)
+nextLevelPath = "res://levels/level1-1.tscn"
+spawnpointName = "SpawnpointRight"
