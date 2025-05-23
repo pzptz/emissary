@@ -6,6 +6,9 @@ public partial class Main : Node2D{
   PackedScene firstlevel = null;
   [Export]
   string firstspawnpointname = "";
+  [Export]
+  private Godot.Collections.Array<PackedScene> levels = [];
+  private int teleportedLevelIndex = 0;
   Node2D Gameplay;
   public static float GLOBSCALE {get; private set;} = 4;
 
@@ -23,6 +26,16 @@ public partial class Main : Node2D{
     if(instance == null) instance = this;
     else GD.PushError("bad bad bad bad engine is not unique");
     AudioManager.PlayMusic("test.wav", true);
+  }
+  
+  public override void _Process(double delta) {
+    if (Inputs.debug_teleport.ConsumeBuffer()) {
+      // Debug teleport
+      LevelTransition.nextLevel = levels[teleportedLevelIndex];
+      // LevelTransition.nextSpawnpointName = 
+      teleportedLevelIndex++;
+      teleportedLevelIndex %= levels.Count;
+    }
   }
 
   public void SetLevel(PackedScene s){
