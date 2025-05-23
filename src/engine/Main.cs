@@ -30,6 +30,11 @@ public partial class Main : Node2D{
   
   public override void _Process(double delta) {
     if (Inputs.debug_teleport.ConsumeBuffer()) {
+      // Note: This is for developer use only! Teleporting recklessly may result in
+      // skipping triggers and ending up with flags set incorrectly, creating behavior
+      // that would be impossible to encounter in the proccess of normal gameplay.
+      // use responsibly!
+
       // Debug teleport
       LevelTransition.nextLevel = levels[teleportedLevelIndex];
       // LevelTransition.nextSpawnpointName = 
