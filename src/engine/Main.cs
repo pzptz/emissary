@@ -22,7 +22,7 @@ public partial class Main : Node2D{
     SetLevel(firstlevel);
     if(instance == null) instance = this;
     else GD.PushError("bad bad bad bad engine is not unique");
-    AudioManager.PlayMusic("test.wav", true);
+    //AudioManager.PlayMusic("test.wav", true);
   }
 
   public void SetLevel(PackedScene s){

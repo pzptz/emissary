@@ -35,6 +35,8 @@ public partial class MainMenu : Control
         
         // Initialize slider values from current audio settings
         InitializeSliderValues();
+
+        AudioManager.PlayMusic("test.wav", true);
     }
 
     private void InitializeSliderValues()
