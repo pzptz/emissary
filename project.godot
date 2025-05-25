@@ -25,9 +25,15 @@ AudioManager="*res://src/util/AudioManager.cs"
 directories/dch_directory={
 "Anna": "res://dialogue/Anna.dch",
 "Blond": "res://dialogue/Blond.dch",
-"Foreman": "res://dialogue/Foreman.dch"
+"Buck": "res://dialogue/Buck.dch",
+"Foreman": "res://dialogue/Foreman.dch",
+"cactus": "res://dialogue/cactus.dch",
+"character": "res://character.dch"
 }
 directories/dtl_directory={
+"anna-garden-1": "res://dialogue/anna-garden-1.dtl",
+"buck-garden": "res://dialogue/buck-garden.dtl",
+"cactus-garden1": "res://dialogue/cactus-garden1.dtl",
 "level0-blond": "res://dialogue/level0-blond.dtl",
 "level0-decision": "res://dialogue/level0-decision.dtl",
 "level0-foreman-1": "res://dialogue/level0-foreman-1.dtl",

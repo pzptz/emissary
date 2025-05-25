@@ -1,8 +1,7 @@
 using Godot;
+using Godot.NativeInterop;
 using System;
-using Godot.Collections;
 using System.Collections.Generic;
-using System.Threading.Tasks.Dataflow;
 using Wax.Col;
 
 [Tracked]
@@ -16,13 +15,15 @@ public partial class Player : Actor{
     sprite = GetNode<Sprite2D>("Sprite2D");
     animation = GetNode<AnimationPlayer>("AnimationPlayer");
     _dialogic = GetNode("/root/Dialogic");
+    _dialogic.Connect("timeline_ended", Callable.From(_onTimelineEnded));
+    _dialogic.ProcessMode = ProcessModeEnum.Always; // TODO: Move this somewhere that makes more sense but still runs everywhere
   }
 
-  static FloatRect normalHitbox = new FloatRect(-4,-25,8,25);
+  static FloatRect normalHitbox = new FloatRect(-4,-20,8,20);
   static FloatRect normalHurtbox = new FloatRect(-4,-25,8,20);
 
   // Jump parameters
-  float TERMINAL_VEL = 160f;
+  float TERMINAL_VEL = 260f;
   float JUMP_SPEED_Y = -105f;
   float JUMP_SPEED_X = 40f;
   float WALLJUMP_SPEED_X = 120f;
@@ -70,7 +71,7 @@ public partial class Player : Actor{
 
   Vector2 getSpawnpointFromName(string name){
     //GD.Print("Looking for spawnpoint " + name);
-    if (name == "") return wpos;
+    if (name == "") return Level.Tracker.GetEntity<Spawnpoint>().wpos;
 
     foreach(Spawnpoint s in Level.Tracker.GetEntities<Spawnpoint>()) {
       if (s.Name == LevelTransition.nextSpawnpointName) {
@@ -79,6 +80,7 @@ public partial class Player : Actor{
     }
     return wpos;
   }
+
   public bool alive = true;
 
   void playSound(string filename) {
@@ -106,9 +108,11 @@ public partial class Player : Actor{
     if(!grappleJump()){
       speed.Y = JUMP_SPEED_Y;
       speed.X = rolling?rollbasespeed*(Inputs.hfacing==0?facing:Inputs.hfacing):speed.X+inputX*JUMP_SPEED_X;
+      speed += liftspeed;
+      jumpControlSpeed = speed.Y;
+    } else {
+      jumpControlSpeed = Mathf.Clamp(speed.Y,-240,0);
     }
-    speed += liftspeed;
-    jumpControlSpeed = speed.Y;
     Random rnd = new Random();
     int njump = rnd.Next(1, 12);
     playSound($"jump{njump}");
@@ -139,20 +143,35 @@ public partial class Player : Actor{
       }
     }
     if(tryStartRoll()) return;
-    TERMINAL_VEL = Util.approach(TERMINAL_VEL,Inputs.vfacing == 1?240f:160f,300*dt);
 
-    if(!grounded) speed.Y = Util.approach(speed.Y,TERMINAL_VEL,900*dt*(Inputs.vfacing==-1?0.5f:1));
-    if(jumpControlTimer>0)speed.Y = Mathf.Min(speed.Y,jumpControlSpeed);
+    if(grounded || !gjump || grapple == null){
+      TERMINAL_VEL = Util.approach(TERMINAL_VEL,Inputs.vfacing == 1?320:240f,300*dt);
 
-    float normalSpeed = grounded?90f:110f;
-    float fac = Math.Sign(speed.X)==inputX && Math.Abs(speed.X)>normalSpeed?500f:1000f;
-    if(!grounded) fac=2*fac/3;
-    speed.X = Util.approach(speed.X,inputX*normalSpeed,fac*dt);
+      if(!grounded) speed.Y = Util.approach(speed.Y,TERMINAL_VEL,900*dt*(Inputs.vfacing==-1?0.5f:1));
+      if(jumpControlTimer>0)speed.Y = Mathf.Min(speed.Y,jumpControlSpeed);
 
-    if(gjump){
+      float normalSpeed = grounded?90f:110f;
+      float fac = Math.Sign(speed.X)==inputX && Math.Abs(speed.X)>normalSpeed?400f:1000f;
+      if(!grounded) fac=2*fac/3;
+      if(!grounded && Math.Sign(speed.X) == inputX) fac=fac/2;
+
+      speed.X = Util.approach(speed.X,inputX*normalSpeed,fac*dt);
+
+      if(gjump){
+        speed-=grapple.getImpul()*dt;
+        speed = grapple.getAbsl();
+        if(grounded && !Inputs.grapple.held) grappleFails();
+      }
+    }else {
+      speed+=grapple.getGravDir()*900*dt;
+      speed+=grapple.getForcexDir(Inputs.hfacing)*(Math.Abs(speed.X)<160?80:20)*dt;
+      if(speed.Length()>500){
+        float fac = Mathf.Min(speed.Length()-500,500*dt);
+        Vector2 friction = -speed.Normalized();
+        speed+=fac*friction;
+      }
       speed-=grapple.getImpul()*dt;
-      speed = grapple.getAbsl();
-      if(grounded && !Inputs.grapple.held) grappleFails();
+      if(gjump)speed = grapple.getAbsl();
     }
 
     tryShootGrapple();
@@ -163,29 +182,30 @@ public partial class Player : Actor{
   Vector2 rollspeed;
   bool hasRoll = false;
   bool rolling = false;
+  bool downflag = false;
   const float rollbasespeed = 240f;
   const float rolldivespeed = 100;
   const float rollboostspeed = -240;
   const int rollframes = 5;
   const int rollrecoveryframes = 5;
   const int rollrecoveryspeed = 160;
-  IEnumerator<float?> rollRoutine(){
+  IEnumerator<float?> rollRoutine(Vector2 ispeed){
     rolling = true;
     for(int i=0; i<4; i++) yield return null;
     if(Inputs.hfacing!=0) rolldir = new Vector2(Inputs.hfacing,0);
     else if(Inputs.vfacing!=0) rolldir = new Vector2(0,Inputs.vfacing);
     else rolldir = new Vector2(facing, 0);
     if(rolldir.X !=0){
-      rollspeed = new Vector2(rolldir.X*Mathf.Max(rollbasespeed,rolldir.X*speed.X),0);
+      rollspeed = new Vector2(rolldir.X*Mathf.Max(rollbasespeed,rolldir.X*ispeed.X),0);
       if(rollspeed.X*liftspeed.X>0) rollspeed.X+=liftspeed.X;
     } else {
-      rollspeed = new Vector2(rolldir.Y == 1?speed.X:0,rolldir.Y==1?Mathf.Max(speed.Y,rolldivespeed):rollboostspeed);
+      rollspeed = new Vector2(rolldir.Y == 1?ispeed.X:0,rolldir.Y==1?Mathf.Max(ispeed.Y,rolldivespeed):rollboostspeed);
+      downflag = true;
     }
     if(rolldir.Y == -1) goto rollRecover;
-    GD.Print(rollspeed);
-
     //rollPhase:
     for(int i=0; i<rollframes; i++){
+      GD.Print($"init {speed}");
       speed = rollspeed;
       if(canFlatjump && Inputs.jump.ConsumeBuffer()){
         normaljump(); goto end;
@@ -197,6 +217,7 @@ public partial class Player : Actor{
     rollRecover:
     state = State.normal;
     for(int i=0; i<rollrecoveryframes; i++){
+      GD.Print($"recover {speed}");
       if(state != State.normal) yield break;
       if(canFlatjump && Inputs.jump.ConsumeBuffer()){
         normaljump(); goto end;
@@ -205,6 +226,7 @@ public partial class Player : Actor{
       yield return null;
     }
     end:
+    GD.Print($"end {speed}");
     rolling = false;
     yield break;
   }
@@ -214,32 +236,79 @@ public partial class Player : Actor{
       int njump = rnd.Next(1, 12);
       playSound($"jump{njump}");
       state = State.rolling;
+      Vector2 ispeed = speed;
       speed = Vector2.Zero;
       hasRoll = false;
-      Add(new Coroutine(rollRoutine()));
+      Add(new Coroutine(rollRoutine(ispeed)));
       return true;
     }
     return false;
   }
+
+  class Deathparticle{
+    public static List<Deathparticle> isnt = new();
+    public Vector2 pos;
+    public Vector2 vel;
+    public float time;
+    public const float duration = 0.5f;
+    public Deathparticle(float theta){
+      vel = new Vector2(Mathf.Cos(theta), Mathf.Sin(theta))*150;
+      pos = vel.Normalized()*10;
+    }
+    public static void advance(float time){
+      float tfac = time;
+      for(int i=0; i<isnt.Count; i++){
+        Deathparticle p = isnt[i];
+        p.time+=time;
+        p.vel = p.vel.Rotated(MathF.PI*Mathf.Pi/1.5f/duration*Mathf.Sin(Mathf.Pi*p.time/duration)*time);
+        p.pos+=p.vel*time;
+      }
+    }
+    public static void draw(Player p){
+      foreach(var d in isnt)
+        p.DrawRect(new Rect2(d.pos.X-2, d.pos.Y-16, 4, 4), Colors.White, filled: true);
+    }
+  }
+  IEnumerator<float?> DieSequence(){
+    collidable = false;
+    for(int i=0; i<10; i++){
+      Deathparticle.isnt.Add(new Deathparticle(i*Mathf.Pi/5));
+    }
+    yield return Deathparticle.duration;
+    Deathparticle.isnt.Clear();
+    collidable = true;
+    spawn();
+  }
   public void Die(){
+    if(alive==false) return;
 	  alive = false;
+    AudioManager.Replay();
+    Random rnd = new Random();
+    int ndeath = rnd.Next(1, 4);
+    playSound($"death{ndeath}");
+    Add(new Coroutine(DieSequence()));
   }
 
   public override void Update(float dt){
     // Interact with LevelTransition objects 
-    if(!alive) {
-      AudioManager.Replay();
-      Random rnd = new Random();
-      int ndeath = rnd.Next(1, 4);
-      playSound($"death{ndeath}");
-      spawn();
-    }
+    if(Inputs.reset.ConsumeBuffer())Die();
+    if(!alive){
+      base.Update(dt);
+      Deathparticle.advance(dt);
+      QueueRedraw();
+      return;
+    };
     foreach(IPlayerCollider pc in Level.col.CheckCollideAll<IPlayerCollider>(this)){
       pc.onPlayer(this);
       if(!alive) break;
     }
 
+    bool oldg = grounded;
     grounded = Level.col.CheckCollideFirst<Solid>(this,wpos+Vector2.Down)!=null && speed.Y>=0;
+    if(!oldg && grounded && downflag){
+      speed.X *= 1.2f;
+      downflag = false;
+    }
 
     // Update coyote timer
     if(grounded){
@@ -272,7 +341,7 @@ public partial class Player : Actor{
 
     // Stop player on impact with impact
     bool vsuc = MoveV(speed.Y*dt, onCollideV);
-    bool hsuc = MoveH(speed.X*dt);
+    bool hsuc = MoveH(speed.X*dt, onCollideH);
     if(vsuc||hsuc){
       if(retainSpeedTimer>0)retainSpeedTimer-=dt;
       else{
@@ -290,13 +359,12 @@ public partial class Player : Actor{
     }
     QueueRedraw();
 
+    sprite.FlipH = facing==-1;
     if (!grounded) {
       animation.Play("jump");
     } else {
       if (inputX != 0) {
         if (animation.CurrentAnimation != "running") 
-        animation.Play("running");
-        sprite.FlipH = inputX < 0;
         animation.Play("running");
       } else {
         animation.Play("standing");
@@ -309,10 +377,55 @@ public partial class Player : Actor{
   void onCollideV(CollisionInfo d){
     if(d.target<0) jumpControlTimer = 0;
     speed.Y=0;
+    if(d.pusher!=null){
+      d.pusher.collidable = true;
+      int vdir = Math.Sign(d.remaining);
+      for(int i=1; i<=4; i++){
+        for(int hdir = -1; hdir<=1; hdir++){
+          if(Level.col.CheckCollideFirst<Solid>(this, wpos+new Vector2(i*hdir, vdir))==null){
+            wpos += new Vector2(i*hdir, vdir);
+            if(d.remaining!=vdir){
+              MoveV(d.remaining-vdir, onCollideV, d.pusher);
+            }
+            d.pusher.collidable = false;
+            return;
+          }
+        }
+      }
+      d.pusher.collidable = false;
+      Die();
+    }
+  }
+  void onCollideH(CollisionInfo d){
+    int hdir = Math.Sign(d.remaining);
+    int top = d.pusher!=null || rolling?4:2;
+    if(d.pusher != null) d.pusher.collidable=true;
+    for(int i=1; i<=top; i++){
+      for(int vdir = -1; vdir<=1; vdir+=2){
+        if(Level.col.CheckCollideFirst<Solid>(this, wpos+new Vector2(hdir, i*vdir))==null){
+          wpos += new Vector2(hdir, i*vdir);
+          if(d.remaining!=hdir){
+            MoveH(d.remaining-hdir, onCollideH, d.pusher);
+          }
+          goto done;
+        }
+      }
+    }
+    if(d.pusher!=null) Die();
+    done:
+    if(d.pusher!=null)d.pusher.collidable=false;
+  }
+  public override void hsquish(CollisionInfo d){
+    onCollideH(d);
+  }
+  public override void vsquish(CollisionInfo d){
+    onCollideV(d);
   }
 
+
+
   public override void giveLiftspeed(Vector2 v){
-    if(v.Y < 0 )v.Y = 0;
+    v.Y = Mathf.Clamp(v.Y,-240f, 0);
     base.giveLiftspeed(v);
   }
 
@@ -321,18 +434,19 @@ public partial class Player : Actor{
     if(grapple != null){
       DrawLine(grappleOrigin, ToLocal(grapple.wpos*Main.GLOBSCALE), Colors.Red, 2.0f);
     }
+    if(!alive) Deathparticle.draw(this);
   }
 
   bool hasGrapple = true;
-  const float grappleSpeed = 300;
-  const float grappleBoost = 80;
+  const float grappleSpeed = 480;
+  const float grappleBoost = 120;
   public static Vector2 grappleOrigin = new(0,-5);
   public void tryShootGrapple(){
     if(grapple == null && hasGrapple && Inputs.grapple.ConsumeBuffer()){
       Vector2 gs;
       hasRoll = true;
       hasGrapple = false;
-      if(Inputs.hfacing == 0 && Inputs.vfacing !=0){
+      if(Inputs.vfacing == -1 || Inputs.hfacing == 0){
         gs = new Vector2(0,Inputs.vfacing);
       } else {
         gs = new Vector2(Inputs.hfacing == 0?facing:Inputs.hfacing,0);
@@ -382,15 +496,17 @@ public partial class Player : Actor{
       if (conversationalist == null) {
         return;
       }
-      // Handle dialog stuff
-      // if (_dialogic.Get("current_timeline") != null) {
-      // 	return;
-      // }
-      _dialogic.Call("start", conversationalist.timeline);
+      if (_dialogic.Get("current_timeline").VariantType != Variant.Type.Nil) {
+        return;
+      }
+      ((Node)_dialogic.Call("start", conversationalist.timeline)).ProcessMode = ProcessModeEnum.Always;
+      GetTree().Paused = true;
       GetViewport().SetInputAsHandled();
-
-      GD.Print("interact");
     }
   }
-
+  
+  private void _onTimelineEnded() {
+    // TODO: Move out of player because it needs to not be paused to run I think?
+    GetTree().Paused = false;
+  }
 }
