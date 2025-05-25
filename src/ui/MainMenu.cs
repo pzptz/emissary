@@ -4,10 +4,14 @@ public partial class MainMenu : Control
 {
     [Export]
     public PackedScene PlayScene;
-    // test
+
     private Control _mainScreen;
     private Control _optionsScreen;
     private Control _mappingScreen;
+    
+    // Volume sliders
+    private HSlider _volSlider;
+    private HSlider _sfxSlider;
 
     // Animation Settings
     private const float Duration = 0.2f;
@@ -20,6 +24,45 @@ public partial class MainMenu : Control
         _mainScreen = GetNode<Control>("MainScreen");
         _optionsScreen = GetNode<Control>("./OptionsScreen");
         _mappingScreen = GetNode<Control>("./MappingScreen");
+        
+        // Get references to the volume sliders
+        _volSlider = GetNode<HSlider>("./OptionsScreen/Vol");
+        _sfxSlider = GetNode<HSlider>("./OptionsScreen/SFX");
+        
+        // Connect slider signals
+        _volSlider.ValueChanged += OnVolSliderChanged;
+        _sfxSlider.ValueChanged += OnSfxSliderChanged;
+        
+        // Initialize slider values from current audio settings
+        InitializeSliderValues();
+    }
+
+    private void InitializeSliderValues()
+    {
+        // Get current music volume from AudioManager (default is -15.0f)
+        // Convert dB to linear scale and then to slider range (0-100)
+        float musicVolumeLinear = Mathf.DbToLinear(-15.0f);
+        float sfxVolumeLinear = Mathf.DbToLinear(-12.5f);
+        
+        // Set slider values (assuming slider range 0-100)
+        _volSlider.Value = musicVolumeLinear * 100;
+        _sfxSlider.Value = sfxVolumeLinear * 100;
+    }
+
+    private void OnVolSliderChanged(double value)
+    {
+        // Convert slider value (0-100) to linear (0.0-1.0)
+        float volumeLinear = (float)value / 100.0f;
+        float volumeDb = Mathf.LinearToDb(volumeLinear);
+        AudioManager.SetMusicVolume(volumeDb);
+    }
+
+    private void OnSfxSliderChanged(double value)
+    {
+        // Convert slider value (0-100) to linear (0.0-1.0)
+        float volumeLinear = (float)value / 100.0f;
+        float volumeDb = Mathf.LinearToDb(volumeLinear);
+        AudioManager.SetSfxVolume(volumeDb);
     }
 
     private void OnPlayPressed()
