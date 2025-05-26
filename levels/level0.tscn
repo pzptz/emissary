@@ -115,7 +115,7 @@ tile_set = SubResource("TileSet_cxy21")
 
 [node name="LevelTransition" parent="." index="3" instance=ExtResource("14_ajdjh")]
 position = Vector2(1298, -467)
-nextLevelPath = "res://levels/level1-1.tscn"
+nextLevelPath = "res://levels/level1.tscn"
 spawnpointName = "SpawnpointLeft"
 
 [node name="SpawnpointRight" parent="." index="4" instance=ExtResource("2_ajdjh")]
