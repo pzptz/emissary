@@ -26,7 +26,6 @@ public partial class TransitionScreen : CanvasLayer
 
   private void _OnAnimationFinished(StringName anim_name)
   {
-    GD.Print("Animation finished", anim_name);
     if (anim_name == "fade_to_black")
     {
       EmitSignal(SignalName.OnTransitionFinished);
