@@ -210,5 +210,5 @@ texture = ExtResource("19_snuqi")
 
 [node name="LevelTransition" parent="." index="11" instance=ExtResource("20_axbad")]
 position = Vector2(-11, -33)
-nextLevelPath = "res://levels/level1-1.tscn"
+nextLevelPath = "res://levels/level1.tscn"
 spawnpointName = "SpawnpointRight"
