@@ -392,7 +392,7 @@ duration = 6.0
 delay = 0.5
 
 [node name="OneWayPlatformTrigger2" parent="." index="61" node_paths=PackedStringArray("platforms") instance=ExtResource("13_tx362")]
-position = Vector2(2110, 107)
+position = Vector2(2114, 120)
 platforms = [NodePath("../OneWayPlatform5")]
 
 [node name="Checkpoint9" parent="." index="62" instance=ExtResource("17_ls4ot")]
