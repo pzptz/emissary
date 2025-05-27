@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://0drstoi57yqn" path="res://src/entities/solids/TileSolid/tile_solid.tscn" id="3_es1kq"]
 [ext_resource type="PackedScene" uid="uid://3whayu07f0y" path="res://src/entities/spawnpoints/spawnpoint.tscn" id="4_ols51"]
 [ext_resource type="PackedScene" uid="uid://dyunuqr00uvsu" path="res://src/entities/actors/player/player.tscn" id="5_bb7it"]
-[ext_resource type="PackedScene" path="res://src/checkpoint.tscn" id="6_es1kq"]
+[ext_resource type="PackedScene" uid="uid://cmlgcns36ofme" path="res://src/checkpoint.tscn" id="6_es1kq"]
 [ext_resource type="Texture2D" uid="uid://jwnfmnc1i8mn" path="res://assets/paul/lo.png" id="7_vp15u"]
 [ext_resource type="Texture2D" uid="uid://b8hg1ijye5vk5" path="res://assets/paul/lo2.png" id="8_8epm8"]
 [ext_resource type="PackedScene" uid="uid://cxv2nwy26d66o" path="res://src/entities/hazards/hazard.tscn" id="9_utpvt"]
@@ -47,9 +47,6 @@ position = Vector2(51, -56)
 
 [node name="Player" parent="." index="2" instance=ExtResource("5_bb7it")]
 position = Vector2(58, -65)
-
-[node name="Camera2D" type="Camera2D" parent="Player" index="2"]
-offset = Vector2(400, -100)
 
 [node name="Spawnpoint" parent="." index="3" instance=ExtResource("4_ols51")]
 position = Vector2(904, 11)

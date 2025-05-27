@@ -7,12 +7,14 @@ using Wax.Col;
 public partial class Player : Actor{
 	Sprite2D sprite;
   AnimationPlayer animation;
+  Camera2D camera;
   private Node _dialogic;
 
   public override void _Ready() {
     base._Ready();
     sprite = GetNode<Sprite2D>("Sprite2D");
     animation = GetNode<AnimationPlayer>("AnimationPlayer");
+    camera = GetNode<Camera2D>("Camera2D");
     _dialogic = GetNode("/root/Dialogic");
     _dialogic.Connect("timeline_ended", Callable.From(_onTimelineEnded));
     _dialogic.ProcessMode = ProcessModeEnum.Always; // TODO: Move this somewhere that makes more sense but still runs everywhere
@@ -97,6 +99,7 @@ public partial class Player : Actor{
     forceX = 0;
     coyoteJumpAvailable = false;
     alive = true;
+    camera.ResetSmoothing();  // Center camera to player
   	GD.Print("Spawn at " + wpos);
   }
   
