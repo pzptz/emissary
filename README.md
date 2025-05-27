@@ -1,9 +1,10 @@
-# spr25-team-9
+# Team Perihelion
 
-You can find more information about this project on our [wiki](https://github.com/StanfordCS194/spr25-team-9/wiki)
+Welcome! You can find more information about this project on our [wiki](https://github.com/StanfordCS194/spr25-team-9/wiki).
 
-Tae Kyu Kim
-Peter Li
-Lucien Lasseau
-Paul Duggan
-Richard yin
+Contributors:
+Tae Kyu Kim,
+Peter Li,
+Lucien Lasseau,
+Paul Duggan,
+Richard Yin
