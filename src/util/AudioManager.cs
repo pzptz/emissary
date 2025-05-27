@@ -9,6 +9,10 @@ public partial class AudioManager : Node
     private static AudioStreamPlayer _generatedAudioPlayer;
     public static bool MusicLooping { get; set; } = true;
 
+    // Default volume levels
+    private const float DEFAULT_MUSIC_VOLUME_DB = -15.0f;
+    private const float DEFAULT_SFX_VOLUME_DB = -12.5f;
+
     // Paths to audio files
     private const string MUSIC_PATH = "res://assets/music/";
     private const string SFX_PATH = "res://assets/sfx/";
@@ -27,14 +31,28 @@ public partial class AudioManager : Node
         AddChild(_generatedAudioPlayer);
         
         // Set up initial properties
-        _musicPlayer.VolumeDb = -15.0f;
-        _sfxPlayer.VolumeDb = -12.5f;
+        _musicPlayer.VolumeDb = DEFAULT_MUSIC_VOLUME_DB;
+        _sfxPlayer.VolumeDb = DEFAULT_SFX_VOLUME_DB;
         
         // Connect to the finished signal for looping
         _musicPlayer.Finished += OnMusicFinished;
         
         // Prevent music from pausing in dialogue
         ProcessMode = ProcessModeEnum.Always;
+    }
+
+    // Get current music volume in decibels
+    public static float GetMusicVolume()
+    {
+        if (_musicPlayer != null) return _musicPlayer.VolumeDb;
+        return DEFAULT_MUSIC_VOLUME_DB;
+    }
+
+    // Get current SFX volume in decibels
+    public static float GetSfxVolume()
+    {
+        if (_sfxPlayer != null) return _sfxPlayer.VolumeDb;
+        return DEFAULT_SFX_VOLUME_DB;
     }
 
     // Method to restart the currently playing music
@@ -119,13 +137,13 @@ public partial class AudioManager : Node
     // Change music volume (in decibels)
     public static void SetMusicVolume(float volumeDb)
     {
-        _musicPlayer.VolumeDb = volumeDb;
+        if (_musicPlayer != null) _musicPlayer.VolumeDb = volumeDb;
     }
 
     // Change SFX volume (in decibels)
     public static void SetSfxVolume(float volumeDb)
     {
-        _sfxPlayer.VolumeDb = volumeDb;
+        if (_sfxPlayer != null) _sfxPlayer.VolumeDb = volumeDb;
     }
 
     // Generate and play a simple tone

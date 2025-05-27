@@ -1,0 +1,137 @@
+[gd_scene load_steps=5 format=3 uid="uid://d1pkt6kmv5ul8"]
+
+[ext_resource type="Script" uid="uid://les72j7ipjm2" path="res://src/ui/PauseMenu.cs" id="1_lbq8y"]
+[ext_resource type="Theme" uid="uid://mtjn7ey765jq" path="res://themes/menu_theme.tres" id="3_ww1cn"]
+[ext_resource type="Script" uid="uid://jpfwsjy0pubj" path="res://src/ui/MappingScreen.cs" id="4_rew03"]
+[ext_resource type="PackedScene" path="res://src/ui/input_button.tscn" id="5_i6wv5"]
+
+[node name="PauseMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lbq8y")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 6
+
+[node name="OptionsScreen" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.5
+anchor_top = 0.5
+anchor_right = 1.5
+anchor_bottom = 0.5
+offset_left = -1416.0
+offset_top = -119.5
+offset_right = -1149.0
+offset_bottom = 141.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OptionsResume" type="Button" parent="OptionsScreen"]
+layout_mode = 2
+theme = ExtResource("3_ww1cn")
+text = "Resume"
+
+[node name="OptionsRestart" type="Button" parent="OptionsScreen"]
+layout_mode = 2
+theme = ExtResource("3_ww1cn")
+text = "Restart"
+
+[node name="VolText" type="Label" parent="OptionsScreen"]
+layout_mode = 2
+text = "Music Volume"
+horizontal_alignment = 1
+
+[node name="Vol" type="HSlider" parent="OptionsScreen"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="OptionsScreen"]
+layout_mode = 2
+text = "SFX Volume"
+horizontal_alignment = 1
+
+[node name="SFX" type="HSlider" parent="OptionsScreen"]
+layout_mode = 2
+
+[node name="OptionsMain" type="Button" parent="OptionsScreen"]
+layout_mode = 2
+theme = ExtResource("3_ww1cn")
+text = "Main Menu"
+
+[node name="MappingScreen" type="Control" parent="." node_paths=PackedStringArray("actionList")]
+layout_mode = 1
+anchor_left = 2.0
+anchor_right = 3.0
+anchor_bottom = 1.0
+offset_left = -1282.5
+offset_top = 11.0
+offset_right = -1282.5
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_rew03")
+inputButtonScene = ExtResource("5_i6wv5")
+actionList = NodePath("PanelContainer/MarginContainer/BoxContainer/ScrollContainer/ActionList")
+
+[node name="PanelContainer" type="PanelContainer" parent="MappingScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -410.0
+offset_top = -274.0
+offset_right = 410.0
+offset_bottom = 274.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MappingScreen/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="BoxContainer" type="VBoxContainer" parent="MappingScreen/PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MappingScreen/PanelContainer/MarginContainer/BoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ActionList" type="VBoxContainer" parent="MappingScreen/PanelContainer/MarginContainer/BoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InputButton" parent="MappingScreen/PanelContainer/MarginContainer/BoxContainer/ScrollContainer/ActionList" instance=ExtResource("5_i6wv5")]
+layout_mode = 2
+
+[node name="ResetButton" type="Button" parent="MappingScreen/PanelContainer/MarginContainer/BoxContainer"]
+layout_mode = 2
+theme = ExtResource("3_ww1cn")
+text = "Reset to Default
+"
+
+[node name="MappingBack" type="Button" parent="MappingScreen/PanelContainer/MarginContainer/BoxContainer"]
+layout_mode = 2
+theme = ExtResource("3_ww1cn")
+text = "Back
+"
+
+[connection signal="pressed" from="OptionsScreen/OptionsResume" to="." method="OnResumePressed"]
+[connection signal="pressed" from="OptionsScreen/OptionsRestart" to="." method="OnRestartPressed"]
+[connection signal="pressed" from="OptionsScreen/OptionsMain" to="." method="OnMainMenuPressed"]
+[connection signal="pressed" from="MappingScreen/PanelContainer/MarginContainer/BoxContainer/ResetButton" to="MappingScreen" method="_OnResetButtonPressed"]
+[connection signal="pressed" from="MappingScreen/PanelContainer/MarginContainer/BoxContainer/MappingBack" to="." method="OnMappingBackPressed"]
