@@ -1,0 +1,159 @@
+[gd_scene load_steps=6 format=3 uid="uid://c8np7ja7wxx4v"]
+
+[ext_resource type="Script" uid="uid://bmox2hu6enj7r" path="res://src/ui/MainMenu.cs" id="1_cttwf"]
+[ext_resource type="PackedScene" uid="uid://c6tyc2nk8pqm8" path="res://src/engine/main.tscn" id="2_kcxqm"]
+[ext_resource type="Theme" uid="uid://mtjn7ey765jq" path="res://themes/menu_theme.tres" id="3_ww1cn"]
+[ext_resource type="Script" uid="uid://jpfwsjy0pubj" path="res://src/ui/MappingScreen.cs" id="4_rew03"]
+[ext_resource type="PackedScene" path="res://src/ui/input_button.tscn" id="5_i6wv5"]
+
+[node name="PauseMenu" type="Control"]
+z_index = 100
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cttwf")
+PlayScene = ExtResource("2_kcxqm")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+z_index = 100
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 6
+
+[node name="OptionsScreen" type="VBoxContainer" parent="."]
+z_index = 100
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.5
+anchor_top = 0.5
+anchor_right = 1.5
+anchor_bottom = 0.5
+offset_left = -1416.0
+offset_top = -119.5
+offset_right = -1149.0
+offset_bottom = 141.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VolText" type="Label" parent="OptionsScreen"]
+z_index = 100
+layout_mode = 2
+text = "Music Volume"
+horizontal_alignment = 1
+
+[node name="Vol" type="HSlider" parent="OptionsScreen"]
+z_index = 100
+layout_mode = 2
+
+[node name="Label" type="Label" parent="OptionsScreen"]
+z_index = 100
+layout_mode = 2
+text = "SFX Volume"
+horizontal_alignment = 1
+
+[node name="SFX" type="HSlider" parent="OptionsScreen"]
+z_index = 100
+layout_mode = 2
+
+[node name="Change Mapping" type="Button" parent="OptionsScreen"]
+z_index = 100
+layout_mode = 2
+theme = ExtResource("3_ww1cn")
+text = "Change Mapping
+"
+
+[node name="OptionsBack" type="Button" parent="OptionsScreen"]
+z_index = 100
+layout_mode = 2
+theme = ExtResource("3_ww1cn")
+text = "Resume Game"
+
+[node name="OptionsMain" type="Button" parent="OptionsScreen"]
+z_index = 100
+layout_mode = 2
+theme = ExtResource("3_ww1cn")
+text = "Main Menu"
+
+[node name="MappingScreen" type="Control" parent="." node_paths=PackedStringArray("actionList")]
+z_index = 100
+layout_mode = 1
+anchor_left = 2.0
+anchor_right = 3.0
+anchor_bottom = 1.0
+offset_left = -1282.5
+offset_top = 11.0
+offset_right = -1282.5
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_rew03")
+inputButtonScene = ExtResource("5_i6wv5")
+actionList = NodePath("PanelContainer/MarginContainer/BoxContainer/ScrollContainer/ActionList")
+
+[node name="PanelContainer" type="PanelContainer" parent="MappingScreen"]
+z_index = 100
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -410.0
+offset_top = -274.0
+offset_right = 410.0
+offset_bottom = 274.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MappingScreen/PanelContainer"]
+z_index = 100
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="BoxContainer" type="VBoxContainer" parent="MappingScreen/PanelContainer/MarginContainer"]
+z_index = 100
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MappingScreen/PanelContainer/MarginContainer/BoxContainer"]
+z_index = 100
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ActionList" type="VBoxContainer" parent="MappingScreen/PanelContainer/MarginContainer/BoxContainer/ScrollContainer"]
+z_index = 100
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InputButton" parent="MappingScreen/PanelContainer/MarginContainer/BoxContainer/ScrollContainer/ActionList" instance=ExtResource("5_i6wv5")]
+z_index = 100
+layout_mode = 2
+
+[node name="ResetButton" type="Button" parent="MappingScreen/PanelContainer/MarginContainer/BoxContainer"]
+z_index = 100
+layout_mode = 2
+theme = ExtResource("3_ww1cn")
+text = "Reset to Default
+"
+
+[node name="MappingBack" type="Button" parent="MappingScreen/PanelContainer/MarginContainer/BoxContainer"]
+z_index = 100
+layout_mode = 2
+theme = ExtResource("3_ww1cn")
+text = "Back
+"
+
+[connection signal="pressed" from="OptionsScreen/Change Mapping" to="." method="OnChangeMappingPressed"]
+[connection signal="pressed" from="OptionsScreen/OptionsBack" to="." method="OnResumePressed"]
+[connection signal="pressed" from="OptionsScreen/OptionsMain" to="." method="OnQuitToMenuPressed"]
+[connection signal="pressed" from="MappingScreen/PanelContainer/MarginContainer/BoxContainer/ResetButton" to="MappingScreen" method="_OnResetButtonPressed"]
+[connection signal="pressed" from="MappingScreen/PanelContainer/MarginContainer/BoxContainer/MappingBack" to="." method="OnMappingBackPressed"]
