@@ -29,12 +29,6 @@ public partial class Main : Node2D
   {
     base._Ready();
     
-    // Reset instance when scene is reloaded
-    instance = this;
-    // Previous instance handler in case we need to revert
-    //if (instance == null) instance = this;
-    //else GD.PushError("bad bad bad bad engine is not unique");
-    
     ProcessMode = ProcessModeEnum.Always;
     
     Gameplay = new Node2D();
@@ -47,6 +41,9 @@ public partial class Main : Node2D
     AddChild(transitionScreen);
     LevelTransition.nextSpawnpointName = firstspawnpointname;
     SetLevel(firstlevel);
+
+    if (instance == null) instance = this;
+    else GD.PushError("bad bad bad bad engine is not unique");
     
     // Create a CanvasLayer for UI elements
     var uiLayer = new CanvasLayer();
