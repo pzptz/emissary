@@ -1,7 +1,5 @@
-join Anna center
-Anna: Welcome to my garden. What? You have a message. 
-Anna: It's interesting that the Foreman would say that.
-Anna: You should tell him this. He must have some serious meetings with his people to discuss leadership structure.
-Anna: carry that message will you? many thanks
-leave Anna
-[end_timeline]
+if {talked_to_anna} == false:
+	Anna: Welcome to my garden. What? You have a message. [n] It's interesting that the Foreman would say that. [n] You should tell him this. He must have some serious meetings with his people to discuss leadership structure. [n] Carry that message to him, will you? Many thanks...
+	set {talked_to_anna} = true
+else:
+	Anna: Have you delivered my message to the Foreman? Please hurry, I fear the 
