@@ -36,7 +36,11 @@ public partial class MainMenu : Control
         // Initialize slider values from current audio settings
         InitializeSliderValues();
 
+        // Play background music
         AudioManager.PlayMusic("test.wav", true);
+
+        // Set fullscreen mode
+        DisplayServer.WindowSetMode(DisplayServer.WindowMode.Fullscreen);
     }
 
     private void InitializeSliderValues()

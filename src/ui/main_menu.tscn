@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://cgshkgi5sfd58"]
 
-[ext_resource type="Script" uid="uid://bmox2hu6enj7r" path="res://src/ui/MainMenu.cs" id="1_f0s2b"]
+[ext_resource type="Script" uid="uid://bmox2hu6enj7r" path="res://src/ui/MainMenu.cs" id="1_h03rr"]
 [ext_resource type="PackedScene" uid="uid://c6tyc2nk8pqm8" path="res://src/engine/main.tscn" id="2_5mgu5"]
 [ext_resource type="Theme" uid="uid://mtjn7ey765jq" path="res://themes/menu_theme.tres" id="3_h03rr"]
 [ext_resource type="Script" uid="uid://jpfwsjy0pubj" path="res://src/ui/MappingScreen.cs" id="4_glbon"]
@@ -16,7 +16,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_f0s2b")
+script = ExtResource("1_h03rr")
 PlayScene = ExtResource("2_5mgu5")
 
 [node name="TextureRect" type="TextureRect" parent="."]
