@@ -1,8 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://c6tyc2nk8pqm8"]
+[gd_scene load_steps=6 format=3 uid="uid://c6tyc2nk8pqm8"]
 
 [ext_resource type="Script" uid="uid://dmf0y0sltge7d" path="res://src/engine/Main.cs" id="1_jxksc"]
 [ext_resource type="PackedScene" uid="uid://dc56xupdlr6fr" path="res://levels/level0.tscn" id="2_xduwg"]
+[ext_resource type="PackedScene" uid="uid://dyj047m3g2nfq" path="res://levels/level1.tscn" id="3_0aqf5"]
+[ext_resource type="PackedScene" uid="uid://dr7v7gr565d70" path="res://levels/level4.tscn" id="4_mgqaa"]
+[ext_resource type="PackedScene" uid="uid://y2f2cocy5bs7" path="res://src/ui/transition_screen.tscn" id="3_8murp"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_jxksc")
 firstlevel = ExtResource("2_xduwg")
+transitionScreenScene = ExtResource("3_8murp")
+levels = Array[PackedScene]([ExtResource("2_xduwg"), ExtResource("3_0aqf5"), ExtResource("4_mgqaa")])
