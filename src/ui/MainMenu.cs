@@ -80,7 +80,7 @@ public partial class MainMenu : Control
     private void OnOptionsPressed()
     {
         // Slide to options
-        var tween = GetTree().CreateTween();
+        var tween = GetTree().CreateTween().SetParallel(true);
         tween.TweenProperty(_mainScreen, "anchor_right", GetLocation(optionsIndex, mainIndex), Duration).FromCurrent();
         tween.TweenProperty(_optionsScreen, "anchor_right", GetLocation(optionsIndex, optionsIndex), Duration).FromCurrent();
         tween.TweenProperty(_mappingScreen, "anchor_right", GetLocation(optionsIndex, mappingIndex), Duration).FromCurrent();
@@ -93,7 +93,7 @@ public partial class MainMenu : Control
 
     private void OnOptionsBackPressed()
     {
-        var tween = GetTree().CreateTween();
+        var tween = GetTree().CreateTween().SetParallel(true);
         tween.TweenProperty(_mainScreen, "anchor_left", GetLocation(mainIndex, mainIndex), Duration).FromCurrent();
         tween.TweenProperty(_optionsScreen, "anchor_left", GetLocation(mainIndex, optionsIndex), Duration).FromCurrent();
         tween.TweenProperty(_mappingScreen, "anchor_left", GetLocation(mainIndex, mappingIndex), Duration).FromCurrent();
@@ -101,7 +101,7 @@ public partial class MainMenu : Control
 
     private void OnMappingBackPressed()
     {
-        var tween = GetTree().CreateTween();
+        var tween = GetTree().CreateTween().SetParallel(true);
         tween.TweenProperty(_mainScreen, "anchor_left", GetLocation(optionsIndex, mainIndex), Duration).FromCurrent();
         tween.TweenProperty(_optionsScreen, "anchor_left", GetLocation(optionsIndex, optionsIndex), Duration).FromCurrent();
         tween.TweenProperty(_mappingScreen, "anchor_left", GetLocation(optionsIndex, mappingIndex), Duration).FromCurrent();
@@ -109,7 +109,7 @@ public partial class MainMenu : Control
 
     private void OnChangeMappingPressed()
     {
-        var tween = GetTree().CreateTween();
+        var tween = GetTree().CreateTween().SetParallel(true);
         tween.TweenProperty(_mainScreen, "anchor_right", GetLocation(mappingIndex, mainIndex), Duration).FromCurrent();
         tween.TweenProperty(_optionsScreen, "anchor_right", GetLocation(mappingIndex, optionsIndex), Duration).FromCurrent();
         tween.TweenProperty(_mappingScreen, "anchor_right", GetLocation(mappingIndex, mappingIndex), Duration).FromCurrent();
