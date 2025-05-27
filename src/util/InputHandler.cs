@@ -48,6 +48,7 @@ public static class Inputs{
   public static VButton left;
   public static VButton right;
   public static VButton reset;
+  public static VButton debug_teleport;
 
   static Inputs() {
     SetButtons();
@@ -61,13 +62,15 @@ public static class Inputs{
     jump = new(new List<Key>{(InputMap.ActionGetEvents("jump")[0] as InputEventKey).PhysicalKeycode});
     roll = new(new List<Key>{(InputMap.ActionGetEvents("roll")[0] as InputEventKey).PhysicalKeycode});
     grapple = new(new List<Key>{(InputMap.ActionGetEvents("grapple")[0] as InputEventKey).PhysicalKeycode});
-    reset  = new(Key.R);
+    reset = new(Key.R);
+    debug_teleport = new(Key.Minus);
   }
 
   public static  void Update(){
     jump.Update(); roll.Update(); grapple.Update();
     up.Update(); down.Update(); left.Update(); right.Update(); 
     reset.Update();
+    debug_teleport.Update();
   }
   public static int hfacing=>right.val-left.val;
   public static int vfacing=>down.val-up.val;
