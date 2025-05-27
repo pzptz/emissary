@@ -46,7 +46,7 @@ public partial class Player : Actor{
   int inputX=>forceX==0?Inputs.hfacing:Math.Sign(forceX);
   bool canFlatjump => coyoteJumpAvailable || grounded || gjump;
   
-  Vector2 spawnpoint;
+  public Vector2 spawnpoint;
   
   enum State {
     normal,
