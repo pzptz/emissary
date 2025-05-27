@@ -45,10 +45,13 @@ public partial class MainMenu : Control
 
     private void InitializeSliderValues()
     {
-        // Get current music volume from AudioManager (default is -15.0f)
-        // Convert dB to linear scale and then to slider range (0-100)
-        float musicVolumeLinear = Mathf.DbToLinear(-15.0f);
-        float sfxVolumeLinear = Mathf.DbToLinear(-12.5f);
+        // Get current volume levels from AudioManager
+        float musicVolumeDb = AudioManager.GetMusicVolume();
+        float sfxVolumeDb = AudioManager.GetSfxVolume();
+        
+        // Convert dB to linear scale for the slider (0-100 range)
+        float musicVolumeLinear = Mathf.DbToLinear(musicVolumeDb);
+        float sfxVolumeLinear = Mathf.DbToLinear(sfxVolumeDb);
         
         // Set slider values (assuming slider range 0-100)
         _volSlider.Value = musicVolumeLinear * 100;
@@ -75,6 +78,7 @@ public partial class MainMenu : Control
     {
         // Load into an empty game board
         GetTree().ChangeSceneToFile(PlayScene.ResourcePath);
+        AudioManager.PlaySfx("click.wav");
     }
 
     private void OnOptionsPressed()
@@ -84,6 +88,7 @@ public partial class MainMenu : Control
         tween.TweenProperty(_mainScreen, "anchor_right", GetLocation(optionsIndex, mainIndex), Duration).FromCurrent();
         tween.TweenProperty(_optionsScreen, "anchor_right", GetLocation(optionsIndex, optionsIndex), Duration).FromCurrent();
         tween.TweenProperty(_mappingScreen, "anchor_right", GetLocation(optionsIndex, mappingIndex), Duration).FromCurrent();
+        AudioManager.PlaySfx("click.wav");
     }
 
     private void OnQuitPressed()
@@ -97,6 +102,7 @@ public partial class MainMenu : Control
         tween.TweenProperty(_mainScreen, "anchor_left", GetLocation(mainIndex, mainIndex), Duration).FromCurrent();
         tween.TweenProperty(_optionsScreen, "anchor_left", GetLocation(mainIndex, optionsIndex), Duration).FromCurrent();
         tween.TweenProperty(_mappingScreen, "anchor_left", GetLocation(mainIndex, mappingIndex), Duration).FromCurrent();
+        AudioManager.PlaySfx("click.wav");
     }
 
     private void OnMappingBackPressed()
@@ -105,6 +111,7 @@ public partial class MainMenu : Control
         tween.TweenProperty(_mainScreen, "anchor_left", GetLocation(optionsIndex, mainIndex), Duration).FromCurrent();
         tween.TweenProperty(_optionsScreen, "anchor_left", GetLocation(optionsIndex, optionsIndex), Duration).FromCurrent();
         tween.TweenProperty(_mappingScreen, "anchor_left", GetLocation(optionsIndex, mappingIndex), Duration).FromCurrent();
+        AudioManager.PlaySfx("click.wav");
     }
 
     private void OnChangeMappingPressed()
@@ -113,6 +120,7 @@ public partial class MainMenu : Control
         tween.TweenProperty(_mainScreen, "anchor_right", GetLocation(mappingIndex, mainIndex), Duration).FromCurrent();
         tween.TweenProperty(_optionsScreen, "anchor_right", GetLocation(mappingIndex, optionsIndex), Duration).FromCurrent();
         tween.TweenProperty(_mappingScreen, "anchor_right", GetLocation(mappingIndex, mappingIndex), Duration).FromCurrent();
+        AudioManager.PlaySfx("click.wav");
     }
 
     private float GetLocation(int targetIndex, int currentIndex) 

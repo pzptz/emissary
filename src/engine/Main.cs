@@ -25,6 +25,9 @@ public partial class Main : Node2D
   {
     base._Ready();
     
+    // Reset instance when scene is reloaded
+    instance = this;
+    
     ProcessMode = ProcessModeEnum.Always;
     
     Gameplay = new Node2D();
@@ -34,8 +37,6 @@ public partial class Main : Node2D
     AddChild(Gameplay);
     LevelTransition.nextSpawnpointName = firstspawnpointname;
     SetLevel(firstlevel);
-    if(instance == null) instance = this;
-    else GD.PushError("bad bad bad bad engine is not unique");
     
     // Create a CanvasLayer for UI elements
     var uiLayer = new CanvasLayer();
@@ -59,6 +60,19 @@ public partial class Main : Node2D
     else if (pauseMenuScene == null)
     {
       GD.PrintErr("PauseMenu scene not found!");
+    }
+    
+    // Ensure game starts unpaused after a restart
+    isPaused = false;
+    GetTree().Paused = false;
+  }
+
+  public override void _ExitTree()
+  {
+    // Clean up instance reference when leaving the tree
+    if (instance == this)
+    {
+      instance = null;
     }
   }
 
@@ -84,15 +98,16 @@ public partial class Main : Node2D
     {
       GetTree().Paused = isPaused;
       pauseMenu.Visible = isPaused;
-      
-      // AudioManager.PlaySfx("click.wav");
+
       if (isPaused)
       {
         GD.Print("Game paused");
+        AudioManager.PlaySfx("click.wav");  // change to pause later
       }
       else
       {
         GD.Print("Game resumed");
+        AudioManager.PlaySfx("click.wav");
       }
     }
   }

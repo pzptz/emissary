@@ -121,7 +121,7 @@ texture = ExtResource("6_1nyjw")
 [sub_resource type="TileSet" id="TileSet_1nyjw"]
 sources/0 = SubResource("TileSetAtlasSource_x5c10")
 
-[node name="Level2" instance=ExtResource("1_v5g1h")]
+[node name="Level" instance=ExtResource("1_v5g1h")]
 
 [node name="Spawnpoint" parent="." index="0" instance=ExtResource("2_c1e7a")]
 position = Vector2(-1, -83)

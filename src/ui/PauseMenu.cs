@@ -22,10 +22,6 @@ public partial class PauseMenu : Control
         _optionsScreen = GetNode<Control>("OptionsScreen");
         _mappingScreen = GetNode<Control>("MappingScreen");
         
-        // Make sure screens don't block mouse input
-        _optionsScreen.MouseFilter = Control.MouseFilterEnum.Ignore;
-        _mappingScreen.MouseFilter = Control.MouseFilterEnum.Ignore;
-        
         // Get references to the volume sliders
         _volSlider = GetNode<HSlider>("OptionsScreen/Vol");
         _sfxSlider = GetNode<HSlider>("OptionsScreen/SFX");
@@ -38,10 +34,13 @@ public partial class PauseMenu : Control
 
     private void InitializeSliderValues()
     {
-        // Get current music volume from AudioManager (default is -15.0f)
-        // Convert dB to linear scale and then to slider range (0-100)
-        float musicVolumeLinear = Mathf.DbToLinear(-15.0f);
-        float sfxVolumeLinear = Mathf.DbToLinear(-12.5f);
+        // Get current volume levels from AudioManager
+        float musicVolumeDb = AudioManager.GetMusicVolume();
+        float sfxVolumeDb = AudioManager.GetSfxVolume();
+        
+        // Convert dB to linear scale for the slider (0-100 range)
+        float musicVolumeLinear = Mathf.DbToLinear(musicVolumeDb);
+        float sfxVolumeLinear = Mathf.DbToLinear(sfxVolumeDb);
         
         // Set slider values (assuming slider range 0-100)
         _volSlider.Value = musicVolumeLinear * 100;
@@ -66,24 +65,27 @@ public partial class PauseMenu : Control
 
     private void OnResumePressed()
     {
+        GetTree().Paused = false;
+        Visible = false;
+        
+        // Try to notify Main.instance if it exists
         if (Main.instance != null)
         {
             Main.instance.SetPaused(false);
         }
-        else
-        {
-            // Fallback if instance is not available
-            GetTree().Paused = false;
-            Visible = false;
-        }
-        // AudioManager.PlaySfx("click.wav");
+        
+        AudioManager.PlaySfx("click.wav");
     }
 
     private void OnRestartPressed()
     {
         GetTree().Paused = false;
+        Visible = false;
+        
+        // Reload the scene
         GetTree().ReloadCurrentScene();
         AudioManager.Replay();
+        AudioManager.PlaySfx("click.wav");
     }
 
     private void OnChangeMappingPressed()
@@ -97,8 +99,9 @@ public partial class PauseMenu : Control
     private void OnMainMenuPressed()
     {
         GD.Print($"Changing to scene: {mainMenuScene.ResourcePath}");
-        //GetTree().Paused = false;
+        GetTree().Paused = false;
         GetTree().ChangeSceneToFile(mainMenuScene.ResourcePath);
+        AudioManager.PlaySfx("click.wav");
     }
 
     private void OnMappingBackPressed()
