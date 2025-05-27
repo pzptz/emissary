@@ -1,5 +1,7 @@
 using Godot;
 using System;
+using System.Collections;
+using System.Threading.Tasks;
 
 public partial class Main : Node2D
 {
@@ -14,7 +16,9 @@ public partial class Main : Node2D
   private Godot.Collections.Array<PackedScene> levels = [];
   private int teleportedLevelIndex = 0;
   Node2D Gameplay;
-  public static float GLOBSCALE {get; private set;} = 4;
+  [Export] PackedScene transitionScreenScene;
+  TransitionScreen transitionScreen;
+  public static float GLOBSCALE { get; private set; } = 4;
 
   Level currentLevel = null;
   public static Main instance;
@@ -27,6 +31,9 @@ public partial class Main : Node2D
     
     // Reset instance when scene is reloaded
     instance = this;
+    // Previous instance handler in case we need to revert
+    //if (instance == null) instance = this;
+    //else GD.PushError("bad bad bad bad engine is not unique");
     
     ProcessMode = ProcessModeEnum.Always;
     
@@ -35,6 +42,9 @@ public partial class Main : Node2D
     Gameplay.Scale = new Vector2(GLOBSCALE, GLOBSCALE);
     Gameplay.ProcessMode = ProcessModeEnum.Pausable;
     AddChild(Gameplay);
+
+    transitionScreen = transitionScreenScene.Instantiate() as TransitionScreen;
+    AddChild(transitionScreen);
     LevelTransition.nextSpawnpointName = firstspawnpointname;
     SetLevel(firstlevel);
     
@@ -127,15 +137,18 @@ public partial class Main : Node2D
     }
   }
 
-  public void SetLevel(PackedScene s)
+  public async Task SetLevel(PackedScene s)
   {
-    GD.Print("Setting level");
-    if(currentLevel != null)
+    if (currentLevel != null)
     {
       currentLevel.Unload();
       Gameplay.RemoveChild(currentLevel);
       currentLevel.QueueFree();
     }
+
+    transitionScreen.Transition();
+    await ToSignal(transitionScreen, TransitionScreen.SignalName.OnTransitionFinished);
+
     var st = s.Instantiate();
     currentLevel = st as Level;
     GD.Print(st.GetType().ToString());
