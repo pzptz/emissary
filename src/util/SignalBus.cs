@@ -9,14 +9,13 @@ public partial class SignalBus : Node
     [Signal]
     public delegate void PlayerDeathEventHandler();
 
-    // In case this gets used for more events
+    // In case this gets used for more events - feel free to edit
     [Signal]
     public delegate void CustomEventEventHandler(string eventName, Godot.Collections.Dictionary data);
     
     public override void _Ready()
     {
-        if (_instance == null) _instance = this;
-        else GD.PushError("bad bad bad bad engine is not unique");
+        _instance = this;
     }
     
     public static SignalBus Instance
@@ -36,6 +35,7 @@ public partial class SignalBus : Node
         EmitSignal(SignalName.PlayerDeath);
     }
     
+    // In case this gets used for more events - feel free to edit
     public void EmitCustomEvent(string eventName, Godot.Collections.Dictionary data = null)
     {
         if (data == null) data = new Godot.Collections.Dictionary();
