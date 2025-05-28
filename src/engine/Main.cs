@@ -68,19 +68,6 @@ public partial class Main : Node2D
     {
       GD.PrintErr("PauseMenu scene not found!");
     }
-    
-    // Ensure game starts unpaused after a restart
-    isPaused = false;
-    GetTree().Paused = false;
-  }
-
-  public override void _ExitTree()
-  {
-    // Clean up instance reference when leaving the tree
-    if (instance == this)
-    {
-      instance = null;
-    }
   }
 
   public override void _UnhandledInput(InputEvent @event)

@@ -18,6 +18,10 @@ public partial class Player : Actor{
     _dialogic = GetNode("/root/Dialogic");
     _dialogic.Connect("timeline_ended", Callable.From(_onTimelineEnded));
     _dialogic.ProcessMode = ProcessModeEnum.Always; // TODO: Move this somewhere that makes more sense but still runs everywhere
+    SignalBus.SafeConnect(
+      SignalBus.SignalName.PlayerDeath,
+      Callable.From(Die)
+    );
   }
 
   static FloatRect normalHitbox = new FloatRect(-4,-20,8,20);
