@@ -8,6 +8,8 @@ public partial class SignalBus : Node
 
     [Signal]
     public delegate void PlayerDeathEventHandler();
+    [Signal]
+    public delegate void CheckpointChangedEventHandler(Player p);
 
     // In case this gets used for more events - feel free to edit
     [Signal]
