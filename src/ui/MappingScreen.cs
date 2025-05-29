@@ -86,6 +86,7 @@ public partial class MappingScreen : Control
       remappingButton = button;
       (button.FindChild("LabelInput") as Label).Text = "Press Key to bind...";
     }
+    AudioManager.PlaySfx("click.wav");
   }
 
   public override void _Input(InputEvent inputEvent) {
@@ -125,5 +126,6 @@ public partial class MappingScreen : Control
 
   public void _OnResetButtonPressed() {
     _CreateActionList(true);
+    AudioManager.PlaySfx("click.wav");
   }
 }

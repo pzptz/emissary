@@ -10,6 +10,9 @@ public partial class Main : Node2D
   [Export]
   string firstspawnpointname = "";
   [Export]
+  PackedScene pauseMenuScene;
+  
+  [Export]
   private Godot.Collections.Array<PackedScene> levels = [];
   private int teleportedLevelIndex = 0;
   Node2D Gameplay;
@@ -19,12 +22,19 @@ public partial class Main : Node2D
 
   Level currentLevel = null;
   public static Main instance;
+  private Control pauseMenu;
+  private bool isPaused = false;
+
   public override void _Ready()
   {
     base._Ready();
+    
+    ProcessMode = ProcessModeEnum.Always;
+    
     Gameplay = new Node2D();
     Gameplay.Name = "Gameplay";
-    Gameplay.Scale = new Vector2(GLOBSCALE, GLOBSCALE); // Apply 4x scale here
+    Gameplay.Scale = new Vector2(GLOBSCALE, GLOBSCALE);
+    Gameplay.ProcessMode = ProcessModeEnum.Pausable;
     AddChild(Gameplay);
 
     transitionScreen = transitionScreenScene.Instantiate() as TransitionScreen;
@@ -34,8 +44,66 @@ public partial class Main : Node2D
 
     if (instance == null) instance = this;
     else GD.PushError("bad bad bad bad engine is not unique");
+    
+    // Create a CanvasLayer for UI elements
+    var uiLayer = new CanvasLayer();
+    uiLayer.Name = "UILayer";
+    uiLayer.ProcessMode = ProcessModeEnum.Always;
+    AddChild(uiLayer);
+    
+    // Load pause menu if not set in editor
+    if (pauseMenuScene == null)
+    {
+      pauseMenuScene = GD.Load<PackedScene>("res://src/ui/pause_menu.tscn");
+    }
+    
+    if (pauseMenuScene != null && pauseMenu == null)
+    {
+      pauseMenu = pauseMenuScene.Instantiate<Control>();
+      pauseMenu.ProcessMode = Node.ProcessModeEnum.WhenPaused;
+      pauseMenu.Visible = false; // Start hidden
+      uiLayer.AddChild(pauseMenu);
+    }
+    else if (pauseMenuScene == null)
+    {
+      GD.PrintErr("PauseMenu scene not found!");
+    }
+  }
 
-    AudioManager.PlayMusic("test.wav", true);
+  public override void _UnhandledInput(InputEvent @event)
+  {
+    if (@event.IsActionPressed("ui_cancel"))
+    {
+      TogglePause();
+      GetViewport().SetInputAsHandled();
+    }
+  }
+
+  private void TogglePause()
+  {
+    SetPaused(!isPaused);
+  }
+
+  public void SetPaused(bool paused)
+  {
+    isPaused = paused;
+    
+    if (pauseMenu != null)
+    {
+      GetTree().Paused = isPaused;
+      pauseMenu.Visible = isPaused;
+
+      if (isPaused)
+      {
+        GD.Print("Game paused");
+        AudioManager.PlaySfx("click.wav");  // change to pause later
+      }
+      else
+      {
+        GD.Print("Game resumed");
+        AudioManager.PlaySfx("click.wav");
+      }
+    }
   }
   
   public override void _Process(double delta) {
