@@ -82,10 +82,14 @@ public partial class PauseMenu : Control
         GetTree().Paused = false;
         Visible = false;
         
-        // Reload the scene
-        GetTree().ReloadCurrentScene();
+        if (Main.instance != null)
+        {
+            Main.instance.SetPaused(false);
+        }
+        
+        SignalBus.Instance?.EmitPlayerDeath();
+
         AudioManager.Replay();
-        AudioManager.PlaySfx("click.wav");
     }
 
     private void OnChangeMappingPressed()

@@ -40,12 +40,12 @@ grow_vertical = 2
 [node name="OptionsResume" type="Button" parent="OptionsScreen"]
 layout_mode = 2
 theme = ExtResource("3_ww1cn")
-text = "Resume"
+text = "Resume (Esc)"
 
 [node name="OptionsRestart" type="Button" parent="OptionsScreen"]
 layout_mode = 2
 theme = ExtResource("3_ww1cn")
-text = "Restart"
+text = "Restart (R)"
 
 [node name="VolText" type="Label" parent="OptionsScreen"]
 layout_mode = 2
