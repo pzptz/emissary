@@ -67,6 +67,14 @@ text/autopauses={}
 layout/style_list=[]
 layout/default_style=""
 variables={
+"grapple": "",
+"interact": "",
+"jump": "",
+"move_down": "",
+"move_left": "",
+"move_right": "",
+"move_up": "",
+"roll": "",
 "talked_to_anna": false
 }
 glossary/default_case_sensitive=true

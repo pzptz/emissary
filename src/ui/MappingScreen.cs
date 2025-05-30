@@ -25,8 +25,21 @@ public partial class MappingScreen : Control
     {"interact", "Interact"}
   };
 
+  private Node _dialogic;
+
   public override void _Ready() {
+    _dialogic = GetNode("/root/Dialogic");
     _CreateActionList(false);
+  }
+  
+  private void UpdateDialogicVariables() {
+    GodotObject dialogicVariables = (GodotObject)_dialogic.Get("VAR");
+    
+    // loop through all input actions and set them in dialogic variables
+    foreach (var action in inputActions.Keys) {
+      var events = InputMap.ActionGetEvents(action);
+      dialogicVariables.Set(action, events[0].AsText());
+    }
   }
   
   public void _CreateActionList(bool reset) {
@@ -75,6 +88,8 @@ public partial class MappingScreen : Control
     // Update Paul's input infrastructure with the new input map
     Inputs.SetButtons();
     
+    UpdateDialogicVariables();
+    
     // Save the config file
     config.Save(configFilename);
   }
@@ -116,6 +131,8 @@ public partial class MappingScreen : Control
 
         // Update Paul infrastructure
         Inputs.SetButtons();
+        
+        UpdateDialogicVariables();
       }
     }
   }
