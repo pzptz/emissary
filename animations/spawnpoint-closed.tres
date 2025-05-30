@@ -1,0 +1,25 @@
+[gd_resource type="SpriteFrames" load_steps=4 format=3 uid="uid://tkshsvs7s7fr"]
+
+[ext_resource type="Texture2D" uid="uid://cfsthn2yiet5q" path="res://assets/spawnpoint_spritesheet.png" id="1_abeq2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1bc3"]
+atlas = ExtResource("1_abeq2")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ocl2j"]
+atlas = ExtResource("1_abeq2")
+region = Rect2(16, 0, 16, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o1bc3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ocl2j")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
