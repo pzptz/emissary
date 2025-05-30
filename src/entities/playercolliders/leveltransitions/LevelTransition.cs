@@ -17,15 +17,14 @@ public partial class LevelTransition : Entity, IPlayerCollider {
   PackedScene preloadNextLevel;   // Load potential next level behind the scenes
 
   // Give LevelTransition collision
-  public virtual Vector2 baseSize => Vector2.One*8;
+  //public virtual Vector2 baseSize => Vector2.One*8;
 
   public override void _EnterTree(){
   	base._EnterTree();
-  	collider = new FloatRect(Vector2.Zero,(GlobalTransform.Scale*baseSize/Main.GLOBSCALE).Round());
-  	//GD.Print($"LevelTransition collider: {collider} Position:{GlobalPosition}");
   }
 
   public override void _Ready() {
+    base._Ready();
 	  if (nextLevelPath == null) {
 		  GD.PrintErr("LevelTransition does not have nextLevelPath.");
 	  }

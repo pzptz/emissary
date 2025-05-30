@@ -7,7 +7,7 @@
 atlas = ExtResource("2_bfeol")
 region = Rect2(1, 17, 15, 15)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_jtnjg"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_kxga7"]
 radius = 7.0
 
 [node name="Hazard" instance=ExtResource("1_kxga7")]
@@ -17,4 +17,5 @@ position = Vector2(-8, -8)
 texture = SubResource("AtlasTexture_tpose")
 
 [node name="CollisionShape2D" parent="." index="1"]
-shape = SubResource("CircleShape2D_jtnjg")
+visible = true
+shape = SubResource("CircleShape2D_kxga7")
