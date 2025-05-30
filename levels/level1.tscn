@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=4 uid="uid://bv1clqwyy0uai"]
+[gd_scene load_steps=32 format=4 uid="uid://bv1clqwyy0uai"]
 
 [ext_resource type="PackedScene" uid="uid://dpopfem372tgu" path="res://src/level/level.tscn" id="1_pdpul"]
 [ext_resource type="PackedScene" uid="uid://3whayu07f0y" path="res://src/entities/spawnpoints/spawnpoint.tscn" id="2_8hd6v"]
@@ -43,6 +43,12 @@ texture = ExtResource("5_lf3p4")
 [sub_resource type="TileSet" id="TileSet_cxy21"]
 sources/2 = SubResource("TileSetAtlasSource_f7u7y")
 sources/0 = SubResource("TileSetAtlasSource_8bcou")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jq2cn"]
+size = Vector2(30, 214)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a5s8o"]
+size = Vector2(20, 231)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gkni5"]
 size = Vector2(209, 43)
@@ -92,6 +98,10 @@ tile_set = SubResource("TileSet_cxy21")
 position = Vector2(-145, -50)
 nextLevelPath = "res://levels/level0.tscn"
 spawnpointName = "SpawnpointRight"
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="LevelTransition" index="0"]
+position = Vector2(-9, -51)
+shape = SubResource("RectangleShape2D_jq2cn")
 
 [node name="SpawnpointLeft" parent="." index="3" instance=ExtResource("2_8hd6v")]
 position = Vector2(-85, -33)
@@ -259,12 +269,16 @@ position = Vector2(2688, 94)
 position = Vector2(2340, -195)
 
 [node name="LevelTransition2" parent="." index="42" instance=ExtResource("13_8bcou")]
-position = Vector2(3430, -146)
-nextLevelPath = "res://levels/richard_garden.tscn"
+position = Vector2(3338, -146)
+nextLevelPath = "res://levels/level2.tscn"
 spawnpointName = "SpawnpointLeft"
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition2" index="0"]
+position = Vector2(0, -64.5)
+shape = SubResource("RectangleShape2D_a5s8o")
+
 [node name="SpawnpointRight" parent="." index="43" instance=ExtResource("2_8hd6v")]
-position = Vector2(3339, -130)
+position = Vector2(3247, -130)
 
 [node name="Hazard17" parent="." index="44" instance=ExtResource("7_yydhl")]
 position = Vector2(2285, 144)

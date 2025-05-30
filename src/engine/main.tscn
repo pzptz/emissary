@@ -4,9 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://dc56xupdlr6fr" path="res://levels/level0.tscn" id="2_xduwg"]
 [ext_resource type="PackedScene" uid="uid://y2f2cocy5bs7" path="res://src/ui/transition_screen.tscn" id="3_8murp"]
 [ext_resource type="PackedScene" uid="uid://bv1clqwyy0uai" path="res://levels/level1.tscn" id="3_ph367"]
-[ext_resource type="PackedScene" uid="uid://blbkrcab8fj08" path="res://levels/richard_garden.tscn" id="4_8k2kj"]
-[ext_resource type="PackedScene" uid="uid://dr7v7gr565d70" path="res://levels/level4.tscn" id="4_mgqaa"]
-[ext_resource type="PackedScene" uid="uid://c8s2ln0jl3lx2" path="res://levels/paul/grappleintro.tscn" id="5_c8tnv"]
+[ext_resource type="PackedScene" uid="uid://blbkrcab8fj08" path="res://levels/level2.tscn" id="4_8k2kj"]
+[ext_resource type="PackedScene" uid="uid://dr7v7gr565d70" path="res://levels/level4-1.tscn" id="4_mgqaa"]
+[ext_resource type="PackedScene" uid="uid://c8s2ln0jl3lx2" path="res://levels/level4-0.tscn" id="5_c8tnv"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_jxksc")
