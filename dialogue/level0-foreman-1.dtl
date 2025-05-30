@@ -1,4 +1,4 @@
 Foreman: There you are. I need someone to carry a message through the city for me.
 Foreman: You think you're up to the task? I'll need to make sure you have what it takes to navigate those ruins.
-Foreman: First, you'll have to be able to jump. You can do that with [C]. Oh, and if you managed to reach me, you already know that you can walk with [left arrow] and [right arrow], and speak to people with [E].
+Foreman: First, you'll have to be able to jump. You can do that with [{jump}]. Oh, and if you managed to reach me, you already know that you can walk with [{move_left}] and [{move_right}], and speak to people with [{interact}].
 Foreman: See you on the other side of this rubble.
