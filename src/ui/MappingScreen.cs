@@ -38,7 +38,7 @@ public partial class MappingScreen : Control
     // loop through all input actions and set them in dialogic variables
     foreach (var action in inputActions.Keys) {
       var events = InputMap.ActionGetEvents(action);
-      dialogicVariables.Set(action, events[0].AsText());
+      dialogicVariables.Set(action, events[0].AsText().TrimSuffix(" (Physical)"));
     }
   }
   
