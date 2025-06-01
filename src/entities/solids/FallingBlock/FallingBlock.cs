@@ -10,14 +10,23 @@ public partial class FallingBlock : Solid{
   float maxspeed=130;
   [Export]
   float gravity = 200;
+  Vector2 ipos;
+  Coroutine sequence;
   public override void Awake() {
     base.Awake();
-    Add(new Coroutine(Sequence()));
+    Add(sequence = new Coroutine(Sequence()));
+    ipos = wpos;
+    Add(new RespawnAction(()=>{
+      Remove(sequence);
+      wpos = ipos;
+      triggered = false;
+      Add(sequence = new Coroutine(Sequence()));
+    }));
   }
   IEnumerator<float?> Sequence(){
     float speed;
     bool first = true;
-    while(!hasRider<Player>() || triggered){
+    while(!hasRider<Player>() && !triggered){
       yield return null;
     }
     triggered = true;
