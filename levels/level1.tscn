@@ -423,10 +423,10 @@ tile_set = SubResource("TileSet_cxy21")
 [node name="TileSolid" parent="Narrative/Phase1/TileMapLayerPhase1" index="0" instance=ExtResource("6_yydhl")]
 
 [node name="Hazard24" parent="." index="64" instance=ExtResource("7_yydhl")]
-position = Vector2(2442, 116)
+position = Vector2(2442, 115)
 
 [node name="Hazard25" parent="." index="65" instance=ExtResource("7_yydhl")]
-position = Vector2(2454, 118)
+position = Vector2(2454, 115)
 
 [node name="Hazard26" parent="." index="66" instance=ExtResource("7_yydhl")]
 position = Vector2(2565, 155)
