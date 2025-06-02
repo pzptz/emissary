@@ -22,6 +22,97 @@ public partial class Player : Actor{
       SignalBus.SignalName.PlayerDeath,
       Callable.From(Die)
     );
+    
+    // Add this node to the Player group for easy access
+    AddToGroup("Player");
+    
+    // Print debug info
+    GD.Print($"LevelTransition.loadFromSave: {LevelTransition.loadFromSave}");
+    GD.Print($"LevelTransition.savedPlayerPosition: {LevelTransition.savedPlayerPosition}");
+
+    // Check if we're loading from a save file
+    if (LevelTransition.loadFromSave) {
+      GD.Print("Loading from save file - setting player position");
+      
+      // First spawn the player normally
+      spawn();
+      
+      // CRITICAL FIX: We need to set the position AFTER the spawn call
+      // Otherwise the spawn method will override our position
+      CallDeferred("SetSavedPosition", LevelTransition.savedPlayerPosition);
+      
+      // Create a timer to show the notification after a delay
+      var timer = new Timer();
+      timer.WaitTime = 0.5f; // Half second delay
+      timer.OneShot = true;
+      timer.Timeout += ShowLoadNotification;
+      AddChild(timer);
+      timer.Start();
+      
+      // Reset the flag so we don't keep loading from save
+      LevelTransition.loadFromSave = false;
+    } else {
+      // Normal game start
+      spawn();
+    }
+  }
+
+  // Method to set the player position after spawn
+  private void SetSavedPosition(Vector2 position)
+  {
+    // Set the player position to the saved position
+    GlobalPosition = position;
+    GD.Print($"Player position set to saved position (deferred): {GlobalPosition}");
+    camera.ResetSmoothing();
+  }
+
+  // Method to show the load notification after a delay
+  private void ShowLoadNotification()
+  {
+    // Create our own notification directly without using NotificationManager
+    try
+    {
+      if (IsInstanceValid(this))
+      {
+        GD.Print("Showing load notification directly");
+        
+        // Create a CanvasLayer to ensure the notification displays on top
+        var canvasLayer = new CanvasLayer();
+        canvasLayer.Layer = 100; // High layer to be on top
+        AddChild(canvasLayer);
+        
+        // Create a new notification label
+        var label = new Label();
+        label.Text = "Game loaded successfully!";
+        label.HorizontalAlignment = HorizontalAlignment.Center;
+        label.VerticalAlignment = VerticalAlignment.Center;
+        label.Size = new Vector2(400, 50);
+        label.Position = new Vector2(GetViewport().GetVisibleRect().Size.X / 2 - 200, 50);
+        label.Modulate = new Color(1, 1, 1, 0);
+        
+        canvasLayer.AddChild(label);
+        
+        // Fade in
+        var tween = CreateTween();
+        tween.TweenProperty(label, "modulate", new Color(1, 1, 1, 1), 0.5f);
+        
+        // Wait
+        tween.TweenInterval(2.0f);
+        
+        // Fade out and remove
+        tween.TweenProperty(label, "modulate", new Color(1, 1, 1, 0), 0.5f);
+        tween.TweenCallback(Callable.From(() => {
+          if (IsInstanceValid(canvasLayer))
+          {
+            canvasLayer.QueueFree();
+          }
+        }));
+      }
+    }
+    catch (Exception ex)
+    {
+      GD.PrintErr($"Error in ShowLoadNotification: {ex.Message}");
+    }
   }
 
   static FloatRect normalHitbox = new FloatRect(-4,-20,8,20);
@@ -93,7 +184,12 @@ public partial class Player : Actor{
   }
 
   public void spawn(){
-		wpos = spawnpoint;
+  // Check if we're loading from a save file first
+  if (LevelTransition.loadFromSave) {
+    // Don't override the position if we're loading from a save
+    GD.Print("spawn() called but not changing position due to loading from save");
+    
+    // Still reset other player state
     speed = Vector2.Zero;
     jumpControlSpeed = 0;
     jumpControlTimer = 0f;
@@ -104,9 +200,23 @@ public partial class Player : Actor{
     coyoteJumpAvailable = false;
     alive = true;
     camera.ResetSmoothing();  // Center camera to player
-  	GD.Print("Spawn at " + wpos);
+  } else {
+    // Normal spawn behavior when not loading from save
+    wpos = spawnpoint;
+    speed = Vector2.Zero;
+    jumpControlSpeed = 0;
+    jumpControlTimer = 0f;
+    grounded = false;
+    coyoteTimer = 0f;
+    retainSpeedTimer = 0f;
+    forceX = 0;
+    coyoteJumpAvailable = false;
+    alive = true;
+    camera.ResetSmoothing();  // Center camera to player
+    GD.Print("Spawn at " + wpos);
   }
-  
+}  
+
   void normaljump(){
     state = State.normal;
     coyoteJumpAvailable = false;

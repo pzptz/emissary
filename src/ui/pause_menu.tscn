@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://les72j7ipjm2" path="res://src/ui/PauseMenu.cs" id="1_lbq8y"]
 [ext_resource type="Theme" uid="uid://mtjn7ey765jq" path="res://themes/menu_theme.tres" id="3_ww1cn"]
 [ext_resource type="Script" uid="uid://jpfwsjy0pubj" path="res://src/ui/MappingScreen.cs" id="4_rew03"]
-[ext_resource type="PackedScene" path="res://src/ui/input_button.tscn" id="5_i6wv5"]
+[ext_resource type="PackedScene" uid="uid://ctoxocigcqyu7" path="res://src/ui/input_button.tscn" id="5_i6wv5"]
 
 [node name="PauseMenu" type="Control"]
 layout_mode = 3
@@ -67,6 +67,10 @@ layout_mode = 2
 layout_mode = 2
 theme = ExtResource("3_ww1cn")
 text = "Main Menu"
+
+[node name="SaveButton" type="Button" parent="OptionsScreen"]
+layout_mode = 2
+text = "Save"
 
 [node name="MappingScreen" type="Control" parent="." node_paths=PackedStringArray("actionList")]
 layout_mode = 1
@@ -133,5 +137,6 @@ text = "Back
 [connection signal="pressed" from="OptionsScreen/OptionsResume" to="." method="OnResumePressed"]
 [connection signal="pressed" from="OptionsScreen/OptionsRestart" to="." method="OnRestartPressed"]
 [connection signal="pressed" from="OptionsScreen/OptionsMain" to="." method="OnMainMenuPressed"]
+[connection signal="pressed" from="OptionsScreen/SaveButton" to="." method="OnSavePressed"]
 [connection signal="pressed" from="MappingScreen/PanelContainer/MarginContainer/BoxContainer/ResetButton" to="MappingScreen" method="_OnResetButtonPressed"]
 [connection signal="pressed" from="MappingScreen/PanelContainer/MarginContainer/BoxContainer/MappingBack" to="." method="OnMappingBackPressed"]

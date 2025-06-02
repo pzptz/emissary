@@ -13,6 +13,10 @@ public partial class LevelTransition : Entity, IPlayerCollider {
   // Global variables: set not-null to transition to a new level, or set new spawnpoint
   public static PackedScene nextLevel;
   public static string nextSpawnpointName;
+  
+  // Variables for save/load system
+  public static Vector2 savedPlayerPosition;
+  public static bool loadFromSave = false;
 
   PackedScene preloadNextLevel;   // Load potential next level behind the scenes
 

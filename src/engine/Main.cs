@@ -25,8 +25,14 @@ public partial class Main : Node2D
   private Control pauseMenu;
   private bool isPaused = false;
 
-  public override void _Ready()
+  public override async void _Ready()
   {
+
+    
+    // Set the singleton instance
+    instance = this;
+    GD.Print("Main instance initialized");
+    
     base._Ready();
     
     ProcessMode = ProcessModeEnum.Always;
@@ -39,12 +45,34 @@ public partial class Main : Node2D
 
     transitionScreen = transitionScreenScene.Instantiate() as TransitionScreen;
     AddChild(transitionScreen);
-    LevelTransition.nextSpawnpointName = firstspawnpointname;
-    SetLevel(firstlevel);
-
-    if (instance == null) instance = this;
-    else GD.PushError("bad bad bad bad engine is not unique");
     
+    // Add SaveManager node
+    var saveManager = new SaveManager();
+    saveManager.Name = "SaveManager";
+    AddChild(saveManager);
+    
+    // Add NotificationManager for save/load messages
+    var notificationManager = new NotificationManager();
+    notificationManager.Name = "NotificationManager";
+    AddChild(notificationManager);
+  
+    // Check if we should load from save using SaveLoader
+    if (SaveLoader.ShouldLoadSave())
+    {
+      GD.Print("Main._Ready: Loading from SaveLoader");
+      GD.Print($"Saved player position: {SaveLoader.GetSavedPosition()}");
+      
+      // Don't set the nextSpawnpointName, we'll use the saved position instead
+      await SetLevel(firstlevel);
+    }
+    else
+    {
+      // Normal game start
+      GD.Print("Main._Ready: Normal game start");
+      LevelTransition.nextSpawnpointName = firstspawnpointname;
+      await SetLevel(firstlevel);
+    }
+
     // Create a CanvasLayer for UI elements
     var uiLayer = new CanvasLayer();
     uiLayer.Name = "UILayer";

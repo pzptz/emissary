@@ -252,21 +252,33 @@ time = 3.0
 
 [node name="Checkpoint" parent="." index="36" instance=ExtResource("17_ls4ot")]
 position = Vector2(272, -82)
+openAnimation = null
+closedAnimation = null
 
 [node name="Checkpoint2" parent="." index="37" instance=ExtResource("17_ls4ot")]
 position = Vector2(680, -98)
+openAnimation = null
+closedAnimation = null
 
 [node name="Checkpoint3" parent="." index="38" instance=ExtResource("17_ls4ot")]
 position = Vector2(1920, -177)
+openAnimation = null
+closedAnimation = null
 
 [node name="Checkpoint4" parent="." index="39" instance=ExtResource("17_ls4ot")]
 position = Vector2(2114, 125)
+openAnimation = null
+closedAnimation = null
 
 [node name="Checkpoint5" parent="." index="40" instance=ExtResource("17_ls4ot")]
 position = Vector2(2688, 94)
+openAnimation = null
+closedAnimation = null
 
 [node name="Checkpoint6" parent="." index="41" instance=ExtResource("17_ls4ot")]
 position = Vector2(2340, -195)
+openAnimation = null
+closedAnimation = null
 
 [node name="LevelTransition2" parent="." index="42" instance=ExtResource("13_8bcou")]
 position = Vector2(3338, -146)
@@ -359,13 +371,16 @@ time = 3.0
 
 [node name="Checkpoint7" parent="." index="53" instance=ExtResource("17_ls4ot")]
 position = Vector2(2688, -322)
+openAnimation = null
+closedAnimation = null
 
 [node name="Checkpoint8" parent="." index="54" instance=ExtResource("17_ls4ot")]
 position = Vector2(2018, -529)
+openAnimation = null
+closedAnimation = null
 
-[node name="OneWayPlatformTrigger" parent="." index="55" node_paths=PackedStringArray("platforms") instance=ExtResource("13_tx362")]
+[node name="OneWayPlatformTrigger" parent="." index="55" instance=ExtResource("13_tx362")]
 position = Vector2(2025, -540)
-platforms = [NodePath("../OneWayPlatform"), NodePath("../OneWayPlatform2"), NodePath("../OneWayPlatform3"), NodePath("../OneWayPlatform4")]
 
 [node name="OneWayPlatform" parent="." index="56" instance=ExtResource("14_l7nqg")]
 position = Vector2(1920, -512)
@@ -402,12 +417,13 @@ dirvec = Vector2(432, 0)
 duration = 6.0
 delay = 0.5
 
-[node name="OneWayPlatformTrigger2" parent="." index="61" node_paths=PackedStringArray("platforms") instance=ExtResource("13_tx362")]
+[node name="OneWayPlatformTrigger2" parent="." index="61" instance=ExtResource("13_tx362")]
 position = Vector2(2114, 120)
-platforms = [NodePath("../OneWayPlatform5")]
 
 [node name="Checkpoint9" parent="." index="62" instance=ExtResource("17_ls4ot")]
 position = Vector2(544, -529)
+openAnimation = null
+closedAnimation = null
 
 [node name="Narrative" type="Node2D" parent="." index="63" node_paths=PackedStringArray("phase1")]
 script = ExtResource("15_w7ck5")
