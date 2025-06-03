@@ -4,9 +4,9 @@ using System;
 public partial class AudioManager : Node
 {
     // Audio stream player nodes
-    private static AudioStreamPlayer _musicPlayer;
-    private static AudioStreamPlayer _sfxPlayer;
-    private static AudioStreamPlayer _generatedAudioPlayer;
+    private static AudioStreamPlayer2D _musicPlayer;
+    private static AudioStreamPlayer2D _sfxPlayer;
+    private static AudioStreamPlayer2D _generatedAudioPlayer;
     public static bool MusicLooping { get; set; } = true;
 
     // Default volume levels
@@ -21,9 +21,9 @@ public partial class AudioManager : Node
     public override void _Ready()
     {
         // Initialize audio players
-        _musicPlayer = new AudioStreamPlayer();
-        _sfxPlayer = new AudioStreamPlayer();
-        _generatedAudioPlayer = new AudioStreamPlayer();
+        _musicPlayer = new AudioStreamPlayer2D();
+        _sfxPlayer = new AudioStreamPlayer2D();
+        _generatedAudioPlayer = new AudioStreamPlayer2D();
         
         // Add them as children to this node
         AddChild(_musicPlayer);
