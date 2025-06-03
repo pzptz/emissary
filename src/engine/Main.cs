@@ -24,10 +24,25 @@ public partial class Main : Node2D
   public static Main instance;
   private Control pauseMenu;
   private bool isPaused = false;
+  
+  // Add a lock to prevent race conditions
+  private static readonly object instanceLock = new object();
 
   public override void _Ready()
   {
     base._Ready();
+    
+    lock (instanceLock)
+    {
+      if (instance != null && IsInstanceValid(instance) && instance != this)
+      {
+        GD.Print("Main instance already exists, removing duplicate");
+        QueueFree();
+        return;
+      }
+      
+      instance = this;
+    }
     
     ProcessMode = ProcessModeEnum.Always;
     
@@ -41,9 +56,6 @@ public partial class Main : Node2D
     AddChild(transitionScreen);
     LevelTransition.nextSpawnpointName = firstspawnpointname;
     SetLevel(firstlevel);
-
-    if (instance == null) instance = this;
-    else GD.PushError("bad bad bad bad engine is not unique");
     
     // Create a CanvasLayer for UI elements
     var uiLayer = new CanvasLayer();
@@ -67,6 +79,17 @@ public partial class Main : Node2D
     else if (pauseMenuScene == null)
     {
       GD.PrintErr("PauseMenu scene not found!");
+    }
+  }
+
+  public override void _ExitTree()
+  {
+    lock (instanceLock)
+    {
+      if (instance == this)
+      {
+        instance = null;
+      }
     }
   }
 

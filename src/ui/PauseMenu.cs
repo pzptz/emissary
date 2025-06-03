@@ -1,4 +1,5 @@
 using Godot;
+using System.Threading.Tasks;
 
 public partial class PauseMenu : Control
 {
@@ -100,12 +101,28 @@ public partial class PauseMenu : Control
         tween.TweenProperty(_mappingScreen, "anchor_right", GetLocation(mappingIndex, mappingIndex), Duration).FromCurrent();
     }
 
-    private void OnMainMenuPressed()
+    private async void OnMainMenuPressed()
     {
-        GD.Print($"Changing to scene: {mainMenuScene.ResourcePath}");
+        AudioManager.PlaySfx("click.wav");
+        
+        // Fade out the pause menu
+        var tween = GetTree().CreateTween();
+        tween.SetPauseMode(Tween.TweenPauseMode.Process); // Continue during pause
+        tween.TweenProperty(this, "modulate:a", 0.0f, 0.3f).FromCurrent();
+        
+        // Use the existing transition screen if available
+        if (Main.instance != null)
+        {
+            var transitionScreen = Main.instance.GetNode<TransitionScreen>("TransitionScreen");
+            if (transitionScreen != null)
+            {
+                transitionScreen.Transition();
+                await ToSignal(transitionScreen, TransitionScreen.SignalName.OnTransitionFinished);
+            }
+        }
+        
         GetTree().Paused = false;
         GetTree().ChangeSceneToFile(mainMenuScene.ResourcePath);
-        AudioManager.PlaySfx("click.wav");
     }
 
     private void OnMappingBackPressed()
