@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 public partial class PauseMenu : Control
 {
     [Export]
-    public PackedScene mainMenuScene = GD.Load<PackedScene>("res://src/ui/main_menu.tscn");
+    public PackedScene mainMenuScene;
 
     private Control _optionsScreen;
     private Control _mappingScreen;
@@ -20,6 +20,11 @@ public partial class PauseMenu : Control
 
     public override void _Ready()
     {
+        if (mainMenuScene == null)
+        {
+            mainMenuScene = GD.Load<PackedScene>("res://src/ui/main_menu.tscn");
+        }
+        
         _optionsScreen = GetNode<Control>("OptionsScreen");
         _mappingScreen = GetNode<Control>("MappingScreen");
         
