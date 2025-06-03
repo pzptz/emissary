@@ -4,7 +4,7 @@ using System;
 public partial class AudioManager : Node
 {
     // Audio stream player nodes
-    private static AudioStreamPlayer2D _musicPlayer;
+    private static AudioStreamPlayer _musicPlayer;
     private static AudioStreamPlayer2D _sfxPlayer;
     private static AudioStreamPlayer2D _generatedAudioPlayer;
     public static bool MusicLooping { get; set; } = true;
@@ -21,7 +21,7 @@ public partial class AudioManager : Node
     public override void _Ready()
     {
         // Initialize audio players
-        _musicPlayer = new AudioStreamPlayer2D();
+        _musicPlayer = new AudioStreamPlayer();
         _sfxPlayer = new AudioStreamPlayer2D();
         _generatedAudioPlayer = new AudioStreamPlayer2D();
         
