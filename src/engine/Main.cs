@@ -36,7 +36,7 @@ public partial class Main : Node2D
     {
       if (instance != null && IsInstanceValid(instance) && instance != this)
       {
-        GD.Print("Main instance already exists, removing duplicate");
+        GD.Print("Engine already exists, removing duplicate");
         QueueFree();
         return;
       }
