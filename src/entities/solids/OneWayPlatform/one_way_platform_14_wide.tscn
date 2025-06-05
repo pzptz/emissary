@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=4 uid="uid://dx7jqmpvuhnbt"]
+
+[ext_resource type="PackedScene" uid="uid://cbgeysqa4lech" path="res://src/entities/solids/OneWayPlatform/one_way_platform.tscn" id="1_pjwej"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0o12j"]
+size = Vector2(112, 17)
+
+[node name="OneWayPlatform_14wide" instance=ExtResource("1_pjwej")]
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(56, 7.5)
+shape = SubResource("RectangleShape2D_0o12j")
+
+[node name="TileMapLayer" parent="." index="2"]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAACAAAAAAABAAAAAAADAAAAAAABAAAAAAAEAAAAAAABAAAAAAAFAAAAAAABAAAAAAAGAAAAAAACAAAAAAA=")
