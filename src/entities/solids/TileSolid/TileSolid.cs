@@ -11,8 +11,8 @@ public partial class TileSolid : Solid{
       GD.Print($"tgpos: {tg.Position}");
       var r = tileGrid.GetUsedRect();
       return FloatRect.fromCorners(
-        tileGrid.MapToLocal(r.Position)+tg.Position,
-        tileGrid.MapToLocal(r.Position+r.Size)+tg.Position
+        tileGrid.MapToLocal(r.Position-Vector2I.One)+tg.Position,
+        tileGrid.MapToLocal(r.Position+r.Size+Vector2I.One)+tg.Position
       );
     }
   }
