@@ -101,9 +101,25 @@ public partial class PauseMenu : Control
         tween.TweenProperty(_mappingScreen, "anchor_right", GetLocation(mappingIndex, mappingIndex), Duration).FromCurrent();
     }
 
-    private void OnSavePressed()
+    // Combined Save + Main Menu method
+    private void OnMainMenuPressed()
     {
-        GD.Print("OnSavePressed called");
+        GD.Print("OnMainMenuPressed called - Saving game before returning to main menu");
+        
+        // First, perform the save operation
+        SaveGame();
+        
+        // Then immediately go to main menu (no delay)
+        GD.Print($"Changing to scene: {mainMenuScene.ResourcePath}");
+        GetTree().Paused = false;
+        AudioManager.PlaySfx("click.wav");
+        GetTree().ChangeSceneToFile(mainMenuScene.ResourcePath);
+    }
+
+    // Save game logic
+    private bool SaveGame()
+    {
+        GD.Print("SaveGame called");
         
         if (Main.instance != null)
         {
@@ -122,7 +138,7 @@ public partial class PauseMenu : Control
                 {
                     GD.Print($"Found player at position: {player.GlobalPosition}");
                     
-                    // Try to find the SaveManager - use the Main.instance to access it
+                    // Try to find the SaveManager
                     SaveManager saveManager = null;
                     try
                     {
@@ -152,9 +168,7 @@ public partial class PauseMenu : Control
                     {
                         saveManager.SaveGame(currentSceneName, player.GlobalPosition);
                         GD.Print($"Game saved: Level {currentSceneName}, Position {player.GlobalPosition}");
-                        
-                        // Show a custom notification directly instead of using NotificationManager
-                        ShowSaveNotification($"Game saved: Level {currentSceneName}");
+                        return true; // Save successful
                     }
                     else
                     {
@@ -181,9 +195,7 @@ public partial class PauseMenu : Control
                     {
                         saveManager.SaveGame(currentSceneName, playerNode.GlobalPosition);
                         GD.Print($"Game saved: Level {currentSceneName}, Position {playerNode.GlobalPosition}");
-                        
-                        // Show a custom notification directly instead of using NotificationManager
-                        ShowSaveNotification($"Game saved: Level {currentSceneName}");
+                        return true; // Save successful
                     }
                 }
                 else
@@ -197,86 +209,7 @@ public partial class PauseMenu : Control
             GD.PrintErr("Main.instance is null!");
         }
         
-        AudioManager.PlaySfx("click.wav");
-    }
-
-    private void OnMainMenuPressed()
-    {
-        GD.Print($"Changing to scene: {mainMenuScene.ResourcePath}");
-        GetTree().Paused = false;
-        AudioManager.PlaySfx("click.wav");
-        GetTree().ChangeSceneToFile(mainMenuScene.ResourcePath);
-    }
-    
-    // Method to show a save notification directly without using NotificationManager
-    private void ShowSaveNotification(string message)
-    {
-        try
-        {
-            GD.Print($"ShowSaveNotification called with message: {message}");
-            
-            // Create a CanvasLayer to ensure the notification displays on top
-            var canvasLayer = new CanvasLayer();
-            canvasLayer.Name = "SaveNotificationLayer";
-            canvasLayer.Layer = 100; // High layer to be on top
-            AddChild(canvasLayer);
-            GD.Print("CanvasLayer added to scene tree");
-            
-            // Create a colored panel background for better visibility
-            var panel = new Panel();
-            panel.Size = new Vector2(400, 60);
-            panel.Position = new Vector2(GetViewport().GetVisibleRect().Size.X / 2 - 200, 50);
-            panel.Modulate = new Color(0, 0, 0, 0.7f); // Semi-transparent black background
-            canvasLayer.AddChild(panel);
-            
-            // Create a new notification label
-            var label = new Label();
-            label.Name = "SaveNotificationLabel";
-            label.Text = message;
-            label.HorizontalAlignment = HorizontalAlignment.Center;
-            label.VerticalAlignment = VerticalAlignment.Center;
-            label.Size = panel.Size;
-            label.Position = panel.Position;
-            label.Modulate = new Color(1, 1, 1, 0); // Start invisible
-            
-            // Use a larger font size and bold text
-            var fontSetting = new LabelSettings();
-            fontSetting.FontSize = 20;
-            label.LabelSettings = fontSetting;
-            
-            canvasLayer.AddChild(label);
-            GD.Print("Label added to CanvasLayer");
-            
-            // Fade in with a slight delay to ensure UI is ready
-            GetTree().CreateTimer(0.1f).Timeout += () => {
-                if (IsInstanceValid(label) && IsInstanceValid(panel))
-                {
-                    // Fade in
-                    var tween = CreateTween();
-                    tween.TweenProperty(panel, "modulate:a", 0.7f, 0.5f);
-                    tween.Parallel().TweenProperty(label, "modulate", new Color(1, 1, 1, 1), 0.5f);
-                    
-                    // Wait
-                    tween.TweenInterval(2.0f);
-                    
-                    // Fade out and remove
-                    tween.TweenProperty(panel, "modulate:a", 0f, 0.5f);
-                    tween.Parallel().TweenProperty(label, "modulate", new Color(1, 1, 1, 0), 0.5f);
-                    tween.TweenCallback(Callable.From(() => {
-                        if (IsInstanceValid(canvasLayer))
-                        {
-                            GD.Print("Removing notification CanvasLayer");
-                            canvasLayer.QueueFree();
-                        }
-                    }));
-                }
-            };
-        }
-        catch (Exception ex)
-        {
-            GD.PrintErr($"Error in ShowSaveNotification: {ex.Message}");
-            GD.PrintErr($"Stack trace: {ex.StackTrace}");
-        }
+        return false; // Save failed
     }
 
     private void OnMappingBackPressed()

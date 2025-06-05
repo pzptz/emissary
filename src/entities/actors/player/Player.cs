@@ -42,12 +42,12 @@ public partial class Player : Actor{
       CallDeferred("SetSavedPosition", LevelTransition.savedPlayerPosition);
       
       // Create a timer to show the notification after a delay
-      var timer = new Timer();
+      /*var timer = new Timer();
       timer.WaitTime = 0.5f; // Half second delay
       timer.OneShot = true;
       timer.Timeout += ShowLoadNotification;
       AddChild(timer);
-      timer.Start();
+      timer.Start();*/
       
       // Reset the flag so we don't keep loading from save
       LevelTransition.loadFromSave = false;
