@@ -131,13 +131,23 @@ public partial class Main : Node2D
     }
   }
 
+  public void ClearCurrentLevel()
+  {
+      currentLevel = null;
+  }
+
   public async Task SetLevel(PackedScene s)
   {
     if (currentLevel != null)
     {
-      currentLevel.Unload();
-      Gameplay.RemoveChild(currentLevel);
-      currentLevel.QueueFree();
+      // Check if the level is still valid before trying to manipulate it
+      if (IsInstanceValid(currentLevel) && currentLevel.GetParent() != null)
+      {
+        currentLevel.Unload();
+        Gameplay.RemoveChild(currentLevel);
+        currentLevel.QueueFree();
+      }
+      currentLevel = null;
     }
 
     transitionScreen.Transition();

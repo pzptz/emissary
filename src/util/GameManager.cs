@@ -58,9 +58,13 @@ public partial class GameManager : Node
             GetTree().Root.AddChild(mainInstance);
         }
         
-        // Make sure Main is visible and enabled
         mainInstance.Visible = true;
         mainInstance.ProcessMode = Node.ProcessModeEnum.Always;
+        var gameplay = mainInstance.GetNodeOrNull<Node2D>("Gameplay");
+        if (gameplay != null)
+        {
+            gameplay.Visible = true;
+        }
         
         // Reset transition screen's ColorRect
         var transitionScreen = mainInstance.GetNodeOrNull<TransitionScreen>("TransitionScreen");
@@ -83,7 +87,7 @@ public partial class GameManager : Node
         // Load the level
         await mainInstance.SetLevel(levelScene);
     }
-    
+
     public void ShowMainMenu()
     {
         // First, remove ALL existing MainMenu instances in the scene
@@ -124,8 +128,27 @@ public partial class GameManager : Node
                 }
             }
             
+            // Hide the entire Main node
             mainInstance.Visible = false;
             mainInstance.ProcessMode = Node.ProcessModeEnum.Disabled;
+            
+            // Clear the current level to free memory and ensure no background shows
+            var gameplay = mainInstance.GetNodeOrNull<Node2D>("Gameplay");
+            if (gameplay != null)
+            {
+                // Remove all children from Gameplay (this removes the current level)
+                foreach (Node child in gameplay.GetChildren())
+                {
+                    child.QueueFree();
+                }
+                gameplay.Visible = false;
+            }
+            
+            // Clear the currentLevel reference in Main to prevent disposal errors
+            mainInstance.ClearCurrentLevel();
+            
+            // Clear the currentLevel reference in Main to prevent disposal errors
+            mainInstance.Call("_clear_current_level");
         }
         
         // Create and show new main menu
