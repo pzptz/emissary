@@ -25,7 +25,7 @@ public partial class GameManager : Node
         // Create a CanvasLayer for menus to ensure they're always on top
         menuLayer = new CanvasLayer();
         menuLayer.Name = "MenuLayer";
-        menuLayer.Layer = 10; // High layer to ensure it's on top
+        menuLayer.Layer = 10;
         AddChild(menuLayer);
         
         mainMenuScene = GD.Load<PackedScene>("res://src/ui/main_menu.tscn");
@@ -84,7 +84,6 @@ public partial class GameManager : Node
             LevelTransition.nextSpawnpointName = spawnPointName;
         }
         
-        // Load the level
         await mainInstance.SetLevel(levelScene);
     }
 
@@ -128,7 +127,6 @@ public partial class GameManager : Node
                 }
             }
             
-            // Hide the entire Main node
             mainInstance.Visible = false;
             mainInstance.ProcessMode = Node.ProcessModeEnum.Disabled;
             
@@ -136,7 +134,6 @@ public partial class GameManager : Node
             var gameplay = mainInstance.GetNodeOrNull<Node2D>("Gameplay");
             if (gameplay != null)
             {
-                // Remove all children from Gameplay (this removes the current level)
                 foreach (Node child in gameplay.GetChildren())
                 {
                     child.QueueFree();
@@ -144,14 +141,9 @@ public partial class GameManager : Node
                 gameplay.Visible = false;
             }
             
-            // Clear the currentLevel reference in Main to prevent disposal errors
             mainInstance.ClearCurrentLevel();
-            
-            // Clear the currentLevel reference in Main to prevent disposal errors
-            mainInstance.Call("_clear_current_level");
         }
         
-        // Create and show new main menu
         if (mainMenuScene == null)
         {
             GD.PrintErr("MainMenu scene is null!");
@@ -159,7 +151,7 @@ public partial class GameManager : Node
         }
         
         currentMenu = mainMenuScene.Instantiate<Control>();
-        currentMenu.AddToGroup("main_menu"); // Add to group for tracking
+        currentMenu.AddToGroup("main_menu");
         menuLayer.AddChild(currentMenu);
         currentMenu.Visible = true;
         
@@ -174,7 +166,6 @@ public partial class GameManager : Node
             currentMenu = null;
         }
         
-        // Show the game again
         if (mainInstance != null)
         {
             mainInstance.Visible = true;
