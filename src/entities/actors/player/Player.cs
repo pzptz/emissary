@@ -277,12 +277,18 @@ public partial class Player : Actor{
   }
   IEnumerator<float?> DieSequence(){
     collidable = false;
+    foreach(RespawnAction r in Level.Tracker.GetComponents<RespawnAction>()){
+      r.act(false);
+    }
     for(int i=0; i<10; i++){
       Deathparticle.isnt.Add(new Deathparticle(i*Mathf.Pi/5));
     }
     yield return Deathparticle.duration;
     Deathparticle.isnt.Clear();
     collidable = true;
+    foreach(RespawnAction r in Level.Tracker.GetComponents<RespawnAction>()){
+      r.act(true);
+    }
     spawn();
   }
   public void Die(){
