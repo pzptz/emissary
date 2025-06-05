@@ -8,7 +8,7 @@ public partial class GameManager : Node
     
     private Main mainInstance;
     private PackedScene mainMenuScene;
-    private Control currentMenu;
+    private Control mainMenuInstance;
     private CanvasLayer menuLayer;
     
     public override void _Ready()
@@ -29,6 +29,18 @@ public partial class GameManager : Node
         AddChild(menuLayer);
         
         mainMenuScene = GD.Load<PackedScene>("res://src/ui/main_menu.tscn");
+        CreateMainMenu();
+    }
+
+    private void CreateMainMenu()
+    {
+        if (mainMenuInstance == null && mainMenuScene != null)
+        {
+            mainMenuInstance = mainMenuScene.Instantiate<Control>();
+            mainMenuInstance.AddToGroup("main_menu");
+            menuLayer.AddChild(mainMenuInstance);
+            mainMenuInstance.Visible = true;
+        }
     }
     
     public void SetMainInstance(Main main)
@@ -44,10 +56,9 @@ public partial class GameManager : Node
     public async Task LoadLevel(PackedScene levelScene, string spawnPointName = "")
     {
         // If we have a menu showing, hide it
-        if (currentMenu != null)
+        if (mainMenuInstance != null)
         {
-            currentMenu.QueueFree();
-            currentMenu = null;
+            mainMenuInstance.Visible = false;
         }
         
         // If Main doesn't exist, create it
@@ -92,21 +103,6 @@ public partial class GameManager : Node
 
     public void ShowMainMenu()
     {
-        // First, remove ALL existing MainMenu instances in the scene
-        var existingMenus = GetTree().GetNodesInGroup("main_menu");
-        foreach (var menu in existingMenus)
-        {
-            GD.Print($"Found existing menu: {menu.Name}, removing it");
-            menu.QueueFree();
-        }
-        
-        // Remove our tracked menu reference
-        if (currentMenu != null)
-        {
-            currentMenu.QueueFree();
-            currentMenu = null;
-        }
-        
         // Hide the game if it exists
         if (mainInstance != null)
         {
@@ -147,26 +143,18 @@ public partial class GameManager : Node
             mainInstance.ClearCurrentLevel();
         }
         
-        if (mainMenuScene == null)
-        {
-            GD.PrintErr("MainMenu scene is null!");
-            return;
+        if (mainMenuInstance != null) {
+            mainMenuInstance.Visible = true;
+        } else {
+            CreateMainMenu();
         }
-        
-        currentMenu = mainMenuScene.Instantiate<Control>();
-        currentMenu.AddToGroup("main_menu");
-        menuLayer.AddChild(currentMenu);
-        currentMenu.Visible = true;
-        
-        GD.Print($"Menu created and added. Visible: {currentMenu.Visible}, Parent: {currentMenu.GetParent().Name}");
     }
     
     public void HideMainMenu()
     {
-        if (currentMenu != null)
+        if (mainMenuInstance != null)
         {
-            currentMenu.QueueFree();
-            currentMenu = null;
+            mainMenuInstance.Visible = false;
         }
         
         if (mainInstance != null)

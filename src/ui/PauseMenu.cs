@@ -122,11 +122,11 @@ public partial class PauseMenu : Control
             }
             
             GameManager.Instance.ShowMainMenu();
+            AudioManager.Replay();
         }
         else
         {
-            GetTree().Paused = false;
-            GetTree().ChangeSceneToFile(mainMenuScene.ResourcePath);
+            GD.PrintErr("bad bad bad bad GameManager is null");
         }
     }
 

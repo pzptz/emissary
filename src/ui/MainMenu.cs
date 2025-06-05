@@ -81,14 +81,13 @@ public partial class MainMenu : Control
         if (GameManager.Instance != null)
         {
             Visible = false;
-            QueueFree();
-            
             var firstLevelScene = GD.Load<PackedScene>("res://levels/level0.tscn");
             await GameManager.Instance.LoadLevel(firstLevelScene, "default_spawn");
+            AudioManager.Replay();
         }
         else
         {
-            GetTree().ChangeSceneToFile(PlayScene.ResourcePath);
+            GD.PrintErr("bad bad bad bad GameManager is null");
         }
     }
 
