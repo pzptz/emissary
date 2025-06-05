@@ -110,24 +110,27 @@ public partial class PauseMenu : Control
     {
         AudioManager.PlaySfx("click.wav");
         
-        // Fade out the pause menu
-        var tween = GetTree().CreateTween();
-        tween.SetPauseMode(Tween.TweenPauseMode.Process); // Continue during pause
-        tween.TweenProperty(this, "modulate:a", 0.0f, 0.3f).FromCurrent();
-        
-        // Use the existing transition screen if available
-        if (Main.instance != null)
+        if (GameManager.Instance != null)
         {
-            var transitionScreen = Main.instance.GetNode<TransitionScreen>("TransitionScreen");
+            Visible = false;
+            
+            var transitionScreen = Main.instance?.GetNodeOrNull<TransitionScreen>("TransitionScreen");
             if (transitionScreen != null)
             {
                 transitionScreen.Transition();
                 await ToSignal(transitionScreen, TransitionScreen.SignalName.OnTransitionFinished);
             }
+            
+            GetTree().Paused = false;
+            Main.instance?.SetPaused(false);
+            
+            GameManager.Instance.ShowMainMenu();
         }
-        
-        GetTree().Paused = false;
-        GetTree().ChangeSceneToFile(mainMenuScene.ResourcePath);
+        else
+        {
+            GetTree().Paused = false;
+            GetTree().ChangeSceneToFile(mainMenuScene.ResourcePath);
+        }
     }
 
     private void OnMappingBackPressed()

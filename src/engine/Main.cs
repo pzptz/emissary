@@ -11,7 +11,7 @@ public partial class Main : Node2D
   string firstspawnpointname = "";
   [Export]
   PackedScene pauseMenuScene;
-  
+
   [Export]
   private Godot.Collections.Array<PackedScene> levels = [];
   private int teleportedLevelIndex = 0;
@@ -24,28 +24,13 @@ public partial class Main : Node2D
   public static Main instance;
   private Control pauseMenu;
   private bool isPaused = false;
-  
-  // Add a lock to prevent race conditions
-  private static readonly object instanceLock = new object();
 
   public override void _Ready()
   {
     base._Ready();
-    
-    lock (instanceLock)
-    {
-      if (instance != null && IsInstanceValid(instance) && instance != this)
-      {
-        GD.Print("Engine already exists, removing duplicate");
-        QueueFree();
-        return;
-      }
-      
-      instance = this;
-    }
-    
+
     ProcessMode = ProcessModeEnum.Always;
-    
+
     Gameplay = new Node2D();
     Gameplay.Name = "Gameplay";
     Gameplay.Scale = new Vector2(GLOBSCALE, GLOBSCALE);
@@ -54,21 +39,34 @@ public partial class Main : Node2D
 
     transitionScreen = transitionScreenScene.Instantiate() as TransitionScreen;
     AddChild(transitionScreen);
-    LevelTransition.nextSpawnpointName = firstspawnpointname;
-    SetLevel(firstlevel);
     
+    if (GameManager.Instance != null)
+    {
+        GameManager.Instance.SetMainInstance(this);
+    }
+    
+    // Load first level when pressing play
+    if (GameManager.Instance == null || GameManager.Instance.GetMainInstance() == null)
+    {
+        LevelTransition.nextSpawnpointName = firstspawnpointname;
+        SetLevel(firstlevel);
+    }
+
+    if (instance == null) instance = this;
+    else GD.PushError("bad bad bad bad engine is not unique");
+
     // Create a CanvasLayer for UI elements
     var uiLayer = new CanvasLayer();
     uiLayer.Name = "UILayer";
     uiLayer.ProcessMode = ProcessModeEnum.Always;
     AddChild(uiLayer);
-    
+
     // Load pause menu if not set in editor
     if (pauseMenuScene == null)
     {
       pauseMenuScene = GD.Load<PackedScene>("res://src/ui/pause_menu.tscn");
     }
-    
+
     if (pauseMenuScene != null && pauseMenu == null)
     {
       pauseMenu = pauseMenuScene.Instantiate<Control>();
@@ -79,17 +77,6 @@ public partial class Main : Node2D
     else if (pauseMenuScene == null)
     {
       GD.PrintErr("PauseMenu scene not found!");
-    }
-  }
-
-  public override void _ExitTree()
-  {
-    lock (instanceLock)
-    {
-      if (instance == this)
-      {
-        instance = null;
-      }
     }
   }
 
@@ -110,7 +97,7 @@ public partial class Main : Node2D
   public void SetPaused(bool paused)
   {
     isPaused = paused;
-    
+
     if (pauseMenu != null)
     {
       GetTree().Paused = isPaused;
@@ -128,7 +115,7 @@ public partial class Main : Node2D
       }
     }
   }
-  
+
   public override void _Process(double delta) {
     if (Inputs.debug_teleport.ConsumeBuffer()) {
       // Note: This is for developer use only! Teleporting recklessly may result in

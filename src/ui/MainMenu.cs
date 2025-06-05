@@ -74,11 +74,22 @@ public partial class MainMenu : Control
         AudioManager.SetSfxVolume(volumeDb);
     }
 
-    private void OnPlayPressed()
+    private async void OnPlayPressed()
     {
-        // Load into an empty game board
-        GetTree().ChangeSceneToFile(PlayScene.ResourcePath);
         AudioManager.PlaySfx("click.wav");
+        
+        if (GameManager.Instance != null)
+        {
+            Visible = false;
+            QueueFree();
+            
+            var firstLevelScene = GD.Load<PackedScene>("res://levels/level0.tscn");
+            await GameManager.Instance.LoadLevel(firstLevelScene, "default_spawn");
+        }
+        else
+        {
+            GetTree().ChangeSceneToFile(PlayScene.ResourcePath);
+        }
     }
 
     private void OnOptionsPressed()
