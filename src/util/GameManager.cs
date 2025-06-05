@@ -28,7 +28,6 @@ public partial class GameManager : Node
         menuLayer.Layer = 10; // High layer to ensure it's on top
         AddChild(menuLayer);
         
-        // Load the main menu scene reference
         mainMenuScene = GD.Load<PackedScene>("res://src/ui/main_menu.tscn");
     }
     
@@ -87,8 +86,6 @@ public partial class GameManager : Node
     
     public void ShowMainMenu()
     {
-        GD.Print("ShowMainMenu called");
-        
         // First, remove ALL existing MainMenu instances in the scene
         var existingMenus = GetTree().GetNodesInGroup("main_menu");
         foreach (var menu in existingMenus)
@@ -107,8 +104,6 @@ public partial class GameManager : Node
         // Hide the game if it exists
         if (mainInstance != null)
         {
-            GD.Print("Hiding main instance");
-            
             // Reset transition screen before hiding Main
             var transitionScreen = mainInstance.GetNodeOrNull<TransitionScreen>("TransitionScreen");
             if (transitionScreen != null)
