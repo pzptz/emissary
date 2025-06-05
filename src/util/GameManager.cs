@@ -56,6 +56,9 @@ public partial class GameManager : Node
             var mainScene = GD.Load<PackedScene>("res://src/engine/main.tscn");
             mainInstance = mainScene.Instantiate<Main>();
             GetTree().Root.AddChild(mainInstance);
+        } else {
+            GetTree().Paused = false;
+            mainInstance.SetPaused(false);
         }
         
         mainInstance.Visible = true;

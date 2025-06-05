@@ -121,9 +121,6 @@ public partial class PauseMenu : Control
                 await ToSignal(transitionScreen, TransitionScreen.SignalName.OnTransitionFinished);
             }
             
-            GetTree().Paused = false;
-            Main.instance?.SetPaused(false);
-            
             GameManager.Instance.ShowMainMenu();
         }
         else
