@@ -9,6 +9,11 @@ public partial class Conversationalist : Entity, IPlayerCollider
     public override void _Ready()
     {
         base._Ready();
-        ((AnimatedSprite2D)FindChild("AnimatedSprite2D")).Play();
+		
+		// Animate child animations, if it exists
+		var maybeAnimatedSprite = ((AnimatedSprite2D)FindChild("AnimatedSprite2D"));
+		if (maybeAnimatedSprite != null) {
+			maybeAnimatedSprite.Play();
+		}
     }
 }
