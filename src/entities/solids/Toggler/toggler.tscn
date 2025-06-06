@@ -1,9 +1,30 @@
-[gd_scene load_steps=3 format=3 uid="uid://dqdqsjpm67qc3"]
+[gd_scene load_steps=7 format=3 uid="uid://dqdqsjpm67qc3"]
 
 [ext_resource type="PackedScene" uid="uid://cwaw4t601k7cf" path="res://src/entities/solids/solid.tscn" id="1_n02yj"]
 [ext_resource type="Script" uid="uid://lrt2ri1dnwnk" path="res://src/entities/solids/Toggler/Toggler.cs" id="2_5p08o"]
+[ext_resource type="Texture2D" uid="uid://cmkdcnfyc3r06" path="res://assets/conveyor.png" id="3_5p08o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5p08o"]
+size = Vector2(8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_53lss"]
+texture = ExtResource("3_5p08o")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_8kefm"]
+sources/0 = SubResource("TileSetAtlasSource_53lss")
 
 [node name="Toggler" instance=ExtResource("1_n02yj")]
 script = ExtResource("2_5p08o")
 dirvec = Vector2(0, 0)
 time = 0.0
+size = Vector2(0, 0)
+
+[node name="CollisionShape2D" parent="." index="1"]
+shape = SubResource("RectangleShape2D_5p08o")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." index="2"]
+visible = false
+tile_set = SubResource("TileSet_8kefm")
