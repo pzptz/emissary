@@ -25,7 +25,6 @@ public partial class GameManager : Node
         // Create a CanvasLayer for menus to ensure they're always on top
         menuLayer = new CanvasLayer();
         menuLayer.Name = "MenuLayer";
-        menuLayer.Layer = 10;
         AddChild(menuLayer);
         
         mainMenuScene = GD.Load<PackedScene>("res://src/ui/main_menu.tscn");
