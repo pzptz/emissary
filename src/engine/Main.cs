@@ -31,6 +31,17 @@ public partial class Main : Node2D
 
     ProcessMode = ProcessModeEnum.Always;
 
+    Node dialogic = GetNode("/root/Dialogic");
+    if (dialogic != null)
+    {
+      GodotObject dialogicVariables = (GodotObject)dialogic.Get("VAR");
+      dialogicVariables.Call("set_variable", "talked_to_anna", false);
+    }
+    else
+    {
+      GD.PrintErr("bad bad bad bad Dialogic not found");
+    }
+
     Gameplay = new Node2D();
     Gameplay.Name = "Gameplay";
     Gameplay.Scale = new Vector2(GLOBSCALE, GLOBSCALE);
