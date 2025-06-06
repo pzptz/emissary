@@ -1,5 +1,7 @@
 using Godot;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 public partial class AudioManager : Node
 {
@@ -16,6 +18,11 @@ public partial class AudioManager : Node
     // Paths to audio files
     private const string MUSIC_PATH = "res://assets/music/";
     private const string SFX_PATH = "res://assets/sfx/";
+
+    // Music tracks array
+    private static readonly string[] MUSIC_TRACKS = { "void", "wandering_earth", "memories" };
+    private static string _currentTrack = "";
+    private static Random _random = new Random();
 
     // Called when the node enters the scene tree for the first time
     public override void _Ready()
@@ -77,32 +84,33 @@ public partial class AudioManager : Node
     {
         if (MusicLooping)
         {
-            // Make sure we're at the beginning
-            _musicPlayer.Seek(0);
-            _musicPlayer.Play();
+            // Play a different random track
+            PlayMusic();
         }
     }
 
-    // Play background music
-    public static void PlayMusic(string filename, bool loop = true)
+    public static void PlayMusic()
     {
-        MusicLooping = loop;
+        MusicLooping = true;
         
+        // Get available tracks (all except the current one)
+        var availableTracks = MUSIC_TRACKS.Where(track => track != _currentTrack).ToList();
+        
+        // Select a random track from available ones
+        string selectedTrack = availableTracks[_random.Next(availableTracks.Count)];
+        _currentTrack = selectedTrack;
+        
+        string filename = selectedTrack + ".wav";
         string fullPath = MUSIC_PATH + filename;
         var audioStream = GD.Load<AudioStream>(fullPath);
         
         if (audioStream != null)
         {
-            // Check if this is the same stream that's already loaded
-            bool sameStream = _musicPlayer.Stream == audioStream;
-            
             _musicPlayer.Stream = audioStream;
-            
-            // Always seek to beginning, whether it's a new track or the same one
             _musicPlayer.Seek(0);
             _musicPlayer.Play();
             
-            GD.Print($"Playing music: {filename} with looping: {loop}");
+            GD.Print($"Now playing: {filename}");
         }
         else
         {
