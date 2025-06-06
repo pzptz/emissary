@@ -79,8 +79,6 @@ public partial class PauseMenu : Control
         {
             Main.instance.SetPaused(false);
         }
-        
-        AudioManager.PlaySfx("click.wav");
     }
 
     private void OnRestartPressed()

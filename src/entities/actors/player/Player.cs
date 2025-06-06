@@ -466,6 +466,7 @@ public partial class Player : Actor{
       }
       //GD.Print($"{gs} {speed+gs*grappleSpeed}");
       Level.Add(grapple = new GrappleHook(this, speed+gs*grappleSpeed));
+      playSound("throw");
     }
   }
 

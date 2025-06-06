@@ -130,12 +130,12 @@ public partial class Main : Node2D
       if (isPaused)
       {
         GD.Print("Game paused");
-        AudioManager.PlaySfx("click.wav");  // change to pause later
+        AudioManager.PlaySfx("pause.wav");
       }
       else
       {
         GD.Print("Game resumed");
-        AudioManager.PlaySfx("click.wav");
+        AudioManager.PlaySfx("unpause.wav");
       }
     }
   }
