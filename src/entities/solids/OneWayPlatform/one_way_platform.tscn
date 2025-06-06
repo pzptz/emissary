@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://cbgeysqa4lech"]
+[gd_scene load_steps=8 format=3 uid="uid://cbgeysqa4lech"]
 
 [ext_resource type="Script" uid="uid://c3hlb2qhp5u71" path="res://src/entities/solids/OneWayPlatform/OneWayPlatform.cs" id="1_4el2a"]
+[ext_resource type="Texture2D" uid="uid://cmkdcnfyc3r06" path="res://assets/conveyor.png" id="2_duy76"]
 
 [sub_resource type="Gradient" id="Gradient_sgyb2"]
 colors = PackedColorArray(0, 0, 0.458824, 1, 1, 0.321569, 1, 1)
@@ -14,10 +15,20 @@ fill_from = Vector2(1, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_duy76"]
 size = Vector2(8, 8)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gtlj3"]
+texture = ExtResource("2_duy76")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_b2k6w"]
+sources/0 = SubResource("TileSetAtlasSource_gtlj3")
+
 [node name="OneWayPlatform" type="Node2D"]
 script = ExtResource("1_4el2a")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
 texture = SubResource("GradientTexture2D_4el2a")
 centered = false
 
@@ -25,3 +36,6 @@ centered = false
 position = Vector2(4, 4)
 shape = SubResource("RectangleShape2D_duy76")
 disabled = true
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_set = SubResource("TileSet_b2k6w")

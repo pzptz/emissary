@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=4 uid="uid://dnxyp51eegdt4"]
+
+[ext_resource type="PackedScene" uid="uid://dqdqsjpm67qc3" path="res://src/entities/solids/Toggler/toggler.tscn" id="1_xbkwn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xbkwn"]
+size = Vector2(128, 17)
+
+[node name="Toggler_16wide" instance=ExtResource("1_xbkwn")]
+
+[node name="Sprite2D" parent="." index="0"]
+visible = false
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(64, 7.5)
+shape = SubResource("RectangleShape2D_xbkwn")
+
+[node name="TileMapLayer" parent="." index="2"]
+visible = true
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAACAAAAAAABAAAAAAADAAAAAAABAAAAAAAEAAAAAAABAAAAAAAFAAAAAAABAAAAAAAGAAAAAAABAAAAAAAHAAAAAAACAAAAAAA=")

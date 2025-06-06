@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://7nunpavhmcqn"]
+
+[ext_resource type="PackedScene" uid="uid://7o66w3vv5r2u" path="res://src/entities/solids/FallingBlock/falling_block.tscn" id="1_wdi20"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wdi20"]
+size = Vector2(64, 9)
+
+[node name="FallingBlock_8wide" instance=ExtResource("1_wdi20")]
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(32, 3.5)
+shape = SubResource("RectangleShape2D_wdi20")
+
+[node name="TileMapLayer" parent="." index="2"]
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 2, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 2, 0, 2, 0, 0, 0)
