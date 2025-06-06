@@ -36,7 +36,7 @@ public partial class Main : Node2D
     {
       if (instance != null && IsInstanceValid(instance) && instance != this)
       {
-        GD.Print("Main instance already exists, removing duplicate");
+        GD.Print("Engine already exists, removing duplicate");
         QueueFree();
         return;
       }
@@ -45,6 +45,17 @@ public partial class Main : Node2D
     }
     
     ProcessMode = ProcessModeEnum.Always;
+    
+    Node dialogic = GetNode("/root/Dialogic");
+    if (dialogic != null)
+    {
+      GodotObject dialogicVariables = (GodotObject)dialogic.Get("VAR");
+      dialogicVariables.Call("set_variable", "talked_to_anna", false);
+    }
+    else
+    {
+      GD.PrintErr("bad bad bad bad Dialogic not found");
+    }
     
     Gameplay = new Node2D();
     Gameplay.Name = "Gameplay";

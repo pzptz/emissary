@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://7o66w3vv5r2u"]
+
+[ext_resource type="PackedScene" uid="uid://cwaw4t601k7cf" path="res://src/entities/solids/solid.tscn" id="1_1sphs"]
+[ext_resource type="Script" uid="uid://cr4ox5pyytxq4" path="res://src/entities/solids/FallingBlock/FallingBlock.cs" id="2_t8sbq"]
+
+[node name="FallingBlock" instance=ExtResource("1_1sphs")]
+script = ExtResource("2_t8sbq")
+maxspeed = 130.0
+gravity = 200.0
+size = Vector2(0, 0)
