@@ -22,7 +22,6 @@ public partial class GameManager : Node
         _instance = this;
         ProcessMode = ProcessModeEnum.Always;
         
-        // Create a CanvasLayer for menus to ensure they're always on top
         menuLayer = new CanvasLayer();
         menuLayer.Name = "MenuLayer";
         AddChild(menuLayer);
