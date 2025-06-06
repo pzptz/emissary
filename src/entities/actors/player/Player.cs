@@ -184,8 +184,13 @@ public void spawn(){
     forceX = 0;
     coyoteJumpAvailable = false;
     alive = true;
-    camera.ResetSmoothing();
-}
+    camera.ResetSmoothing();  // Center camera to player
+    camera.Position = Vector2.Zero;
+    camera.Zoom = Vector2.One;
+    CameraTrigger.last = null;
+  	GD.Print("Spawn at " + wpos);
+  }
+  
   void normaljump(){
     state = State.normal;
     coyoteJumpAvailable = false;
@@ -290,7 +295,7 @@ public void spawn(){
     if(rolldir.Y == -1) goto rollRecover;
     //rollPhase:
     for(int i=0; i<rollframes; i++){
-      GD.Print($"init {speed}");
+      //GD.Print($"init {speed}");
       speed = rollspeed;
       if(canFlatjump && Inputs.jump.ConsumeBuffer()){
         normaljump(); goto end;
@@ -302,7 +307,7 @@ public void spawn(){
     rollRecover:
     state = State.normal;
     for(int i=0; i<rollrecoveryframes; i++){
-      GD.Print($"recover {speed}");
+      //GD.Print($"recover {speed}");
       if(state != State.normal) yield break;
       if(canFlatjump && Inputs.jump.ConsumeBuffer()){
         normaljump(); goto end;
@@ -311,7 +316,7 @@ public void spawn(){
       yield return null;
     }
     end:
-    GD.Print($"end {speed}");
+    //GD.Print($"end {speed}");
     rolling = false;
     yield break;
   }
@@ -356,12 +361,19 @@ public void spawn(){
   }
   IEnumerator<float?> DieSequence(){
     collidable = false;
+    if(grapple!=null)removeGrapple();
+    foreach(RespawnAction r in Level.Tracker.GetComponents<RespawnAction>()){
+      r.act(false);
+    }
     for(int i=0; i<10; i++){
       Deathparticle.isnt.Add(new Deathparticle(i*Mathf.Pi/5));
     }
     yield return Deathparticle.duration;
     Deathparticle.isnt.Clear();
     collidable = true;
+    foreach(RespawnAction r in Level.Tracker.GetComponents<RespawnAction>()){
+      r.act(true);
+    }
     spawn();
   }
   public void Die(){
@@ -521,6 +533,25 @@ public void spawn(){
     }
     if(!alive) Deathparticle.draw(this);
   }
+  Coroutine CameraRoutine;
+  IEnumerator<float?> MoveCamera(Vector2 to, Vector2 zoom, float time){
+    Vector2 from = camera.Position;
+    Vector2 fromzoom = camera.Zoom;
+    float elapsed = 0;
+    while(true){
+      elapsed = Util.approach(elapsed, 1, Level.deltatime/time);
+      float smooth = -Mathf.Cos(elapsed*Mathf.Pi)/2+0.5f;
+      camera.Position = from*(1-smooth)+to*smooth;
+      camera.Zoom = fromzoom*(1-smooth)+zoom*smooth;
+      if(elapsed >=1) break;
+      yield return null;
+    }
+    CameraRoutine = null;
+  }
+  public void SetCamera(Vector2 to, Vector2 zoom, float time){
+    if(CameraRoutine!=null) Remove(CameraRoutine);
+    Add(CameraRoutine = new Coroutine(MoveCamera(to,zoom,time)));
+  }
 
   bool hasGrapple = true;
   const float grappleSpeed = 480;
@@ -531,9 +562,12 @@ public void spawn(){
       Vector2 gs;
       hasRoll = true;
       hasGrapple = false;
-      if(Inputs.vfacing == -1 || Inputs.hfacing == 0){
+      if(Inputs.vfacing == -1){
         gs = new Vector2(0,Inputs.vfacing);
-      } else {
+      } else if(Inputs.hfacing ==0 && Inputs.vfacing == 1){
+        gs = new Vector2(0,Inputs.vfacing);
+      }else {
+        //GD.Print($"Facing: {facing}");
         gs = new Vector2(Inputs.hfacing == 0?facing:Inputs.hfacing,0);
         speed -= gs*grappleBoost;
       }

@@ -48,6 +48,12 @@ public partial class Solid : Entity{
     int amm =(int)Mathf.Round(movementFrac.X);
     if(amm != 0)MoveH(amm);
   }
+  public bool hasRider<T>() where T:Actor{
+    foreach(T a in Level.Tracker.GetEntities<T>()){
+      if(a.IsRiding(this)) return true;
+    }
+    return false;
+  }
   public virtual void MoveH(int amount){
     int dir = Math.Sign(amount);
     Vector2 pos = wpos.Round();
@@ -86,7 +92,7 @@ public partial class Solid : Entity{
       movementFrac.Y-=dir;
       wpos+=new Vector2(0,dir);
       foreach(Actor a in riders.ToList()){
-        if(a.MoveV(dir, a.vsquish, this)){
+        if(dir==-1?a.MoveV(dir,a.vsquish,this):a.MoveV(dir)){
           riders.Remove(a);
         }
         a.giveLiftspeed(liftspeed);

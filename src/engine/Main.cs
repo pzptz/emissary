@@ -24,6 +24,9 @@ public partial class Main : Node2D
   public static Main instance;
   private Control pauseMenu;
   private bool isPaused = false;
+  
+  // Add a lock to prevent race conditions
+  private static readonly object instanceLock = new object();
 
 public override async void _Ready()
 {
@@ -33,7 +36,30 @@ public override async void _Ready()
     
     base._Ready();
     
+    lock (instanceLock)
+    {
+      if (instance != null && IsInstanceValid(instance) && instance != this)
+      {
+        GD.Print("Engine already exists, removing duplicate");
+        QueueFree();
+        return;
+      }
+      
+      instance = this;
+    }
+    
     ProcessMode = ProcessModeEnum.Always;
+    
+    Node dialogic = GetNode("/root/Dialogic");
+    if (dialogic != null)
+    {
+      GodotObject dialogicVariables = (GodotObject)dialogic.Get("VAR");
+      dialogicVariables.Call("set_variable", "talked_to_anna", false);
+    }
+    else
+    {
+      GD.PrintErr("bad bad bad bad Dialogic not found");
+    }
     
     Gameplay = new Node2D();
     Gameplay.Name = "Gameplay";
@@ -100,7 +126,19 @@ public override async void _Ready()
     {
         GD.PrintErr("PauseMenu scene not found!");
     }
-}
+  }
+
+  public override void _ExitTree()
+  {
+    lock (instanceLock)
+    {
+      if (instance == this)
+      {
+        instance = null;
+      }
+    }
+  }
+
   public override void _UnhandledInput(InputEvent @event)
   {
     if (@event.IsActionPressed("ui_cancel"))

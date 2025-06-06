@@ -13,6 +13,7 @@ public class CollisionOracle{
     Level = l;
   }
   public static bool CheckFine(ICollidable a, ICollidable b){
+    if(a==b) return false;
     return a.collideFr(a.gcolliderbounds) && b.collideFr(a.gcolliderbounds);
   }
   public static bool Check(ICollidable a, ICollidable b){

@@ -18,11 +18,14 @@ public partial class Entity : Node2D, ICollidable{
   public virtual void Update(float dt){
     foreach(Component c in _toAdd){
       _components.Add(c);
+      c.Added();
+      Level.Tracker.Add(c);
     }
     _toAdd.Clear();
     foreach(Component c in _components) c.Update(dt);
     foreach(Component c in _toRemove){
       _components.Remove(c);
+      Level.Tracker.Remove(c);
     }
     _toRemove.Clear();
   }
@@ -34,6 +37,7 @@ public partial class Entity : Node2D, ICollidable{
 	  if(Level == l) Level = null;
     foreach(Component c in _components){
       c.EntityRemoved(this);
+      Level.Tracker.Remove(c);
     }
   }
   public override void _ExitTree(){

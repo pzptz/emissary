@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://d1pkt6kmv5ul8"]
+[gd_scene load_steps=6 format=3 uid="uid://d1pkt6kmv5ul8"]
 
 [ext_resource type="Script" uid="uid://les72j7ipjm2" path="res://src/ui/PauseMenu.cs" id="1_lbq8y"]
+[ext_resource type="PackedScene" uid="uid://cgshkgi5sfd58" path="res://src/ui/main_menu.tscn" id="2_cttwf"]
 [ext_resource type="Theme" uid="uid://mtjn7ey765jq" path="res://themes/menu_theme.tres" id="3_ww1cn"]
 [ext_resource type="Script" uid="uid://jpfwsjy0pubj" path="res://src/ui/MappingScreen.cs" id="4_rew03"]
 [ext_resource type="PackedScene" path="res://src/ui/input_button.tscn" id="5_i6wv5"]
@@ -13,6 +14,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lbq8y")
+mainMenuScene = ExtResource("2_cttwf")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 1

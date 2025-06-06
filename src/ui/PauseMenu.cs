@@ -1,10 +1,11 @@
 using Godot;
+using System.Threading.Tasks;
 using System;
 
 public partial class PauseMenu : Control
 {
     [Export]
-    public PackedScene mainMenuScene = GD.Load<PackedScene>("res://src/ui/main_menu.tscn");
+    public PackedScene mainMenuScene;
 
     private Control _optionsScreen;
     private Control _mappingScreen;
@@ -20,6 +21,11 @@ public partial class PauseMenu : Control
 
     public override void _Ready()
     {
+        if (mainMenuScene == null)
+        {
+            mainMenuScene = GD.Load<PackedScene>("res://src/ui/main_menu.tscn");
+        }
+        
         _optionsScreen = GetNode<Control>("OptionsScreen");
         _mappingScreen = GetNode<Control>("MappingScreen");
         
@@ -102,7 +108,7 @@ public partial class PauseMenu : Control
     }
 
     // Combined Save + Main Menu method
-    private void OnMainMenuPressed()
+    private async void OnMainMenuPressed()
     {
         GD.Print("OnMainMenuPressed called - Saving game before returning to main menu");
         
@@ -110,7 +116,24 @@ public partial class PauseMenu : Control
         SaveGame();
         
         // Then immediately go to main menu (no delay)
-        GD.Print($"Changing to scene: {mainMenuScene.ResourcePath}");
+        AudioManager.PlaySfx("click.wav");
+        
+        // Fade out the pause menu
+        var tween = GetTree().CreateTween();
+        tween.SetPauseMode(Tween.TweenPauseMode.Process); // Continue during pause
+        tween.TweenProperty(this, "modulate:a", 0.0f, 0.3f).FromCurrent();
+        
+        // Use the existing transition screen if available
+        if (Main.instance != null)
+        {
+            var transitionScreen = Main.instance.GetNode<TransitionScreen>("TransitionScreen");
+            if (transitionScreen != null)
+            {
+                transitionScreen.Transition();
+                await ToSignal(transitionScreen, TransitionScreen.SignalName.OnTransitionFinished);
+            }
+        }
+        
         GetTree().Paused = false;
         AudioManager.PlaySfx("click.wav");
         GetTree().ChangeSceneToFile(mainMenuScene.ResourcePath);
