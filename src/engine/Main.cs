@@ -30,20 +30,7 @@ public partial class Main : Node2D
     base._Ready();
 
     ProcessMode = ProcessModeEnum.Always;
-
-    Node dialogic = GetNode("/root/Dialogic");
-    if (dialogic != null)
-    {
-      GodotObject dialogicVariables = (GodotObject)dialogic.Get("VAR");
-      dialogicVariables.Call("set_variable", "talked_to_anna", false);
-    }
-    else
-    {
-      GD.PrintErr("bad bad bad bad Dialogic not found");
-    }
-    
-    ProcessMode = ProcessModeEnum.Always;
-    
+  
     Node dialogic = GetNode("/root/Dialogic");
     if (dialogic != null)
     {
