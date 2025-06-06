@@ -480,9 +480,12 @@ public partial class Player : Actor{
       Vector2 gs;
       hasRoll = true;
       hasGrapple = false;
-      if(Inputs.vfacing == -1 || Inputs.hfacing == 0){
+      if(Inputs.vfacing == -1){
         gs = new Vector2(0,Inputs.vfacing);
-      } else {
+      } else if(Inputs.hfacing ==0 && Inputs.vfacing == 1){
+        gs = new Vector2(0,Inputs.vfacing);
+      }else {
+        //GD.Print($"Facing: {facing}");
         gs = new Vector2(Inputs.hfacing == 0?facing:Inputs.hfacing,0);
         speed -= gs*grappleBoost;
       }
