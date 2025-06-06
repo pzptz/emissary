@@ -89,16 +89,32 @@ public partial class AudioManager : Node
         }
     }
 
-    public static void PlayMusic()
+    private static bool _isLevel2 = false;
+
+    public static void PlayMusic(string specificTrack = null)
     {
         MusicLooping = true;
         
-        // Get available tracks (all except the current one)
-        var availableTracks = MUSIC_TRACKS.Where(track => track != _currentTrack).ToList();
+        string selectedTrack;
         
-        // Select a random track from available ones
-        string selectedTrack = availableTracks[_random.Next(availableTracks.Count)];
-        _currentTrack = selectedTrack;
+        // Play custom music for level2
+        if (!string.IsNullOrEmpty(specificTrack))
+        {
+            selectedTrack = specificTrack;
+            _currentTrack = selectedTrack;
+            _isLevel2 = true;
+        }
+        else
+        {
+            _isLevel2 = false;
+            
+            // Get available tracks (all except the current one)
+            var availableTracks = MUSIC_TRACKS.Where(track => track != _currentTrack).ToList();
+            
+            // Select a random track from available ones
+            selectedTrack = availableTracks[_random.Next(availableTracks.Count)];
+            _currentTrack = selectedTrack;
+        }
         
         string filename = selectedTrack + ".wav";
         string fullPath = MUSIC_PATH + filename;

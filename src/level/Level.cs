@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using Wax.Col;
 
 public partial class Level : Node2D{
+  [Export]
+  public string Level2Music = "";
   List<Entity> entities = new();
   List<Entity> toadd = new();
   HashSet<Entity> toremove = new();
