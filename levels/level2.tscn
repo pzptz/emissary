@@ -125,6 +125,7 @@ sources/0 = SubResource("TileSetAtlasSource_x5c10")
 size = Vector2(37, 189)
 
 [node name="Level" instance=ExtResource("1_v5g1h")]
+Level2Music = "anna"
 
 [node name="SpawnpointLeft" parent="." index="0" instance=ExtResource("2_c1e7a")]
 position = Vector2(15, -17)
