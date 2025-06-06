@@ -122,7 +122,7 @@ public struct Circle:ICheck{
     return d2<lim*lim;
   }
   public bool Check(FloatRect c)=>c.Check(this);
-  public FloatRect bounds=>new FloatRect(pos.X-r,pos.Y-r,pos.X+r,pos.Y+r);
+  public FloatRect bounds=>new FloatRect(pos.X-r,pos.Y-r,pos.X+r*2,pos.Y+r*2);
 }
 
 public interface ICheck{

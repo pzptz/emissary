@@ -12,4 +12,6 @@ public abstract class Component{
   public virtual void RemoveSelf(){
     if(entity!=null) entity.Remove(this);
   }
+  public virtual void Added(){
+  }
 }
