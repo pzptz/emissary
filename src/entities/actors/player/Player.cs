@@ -10,53 +10,25 @@ public partial class Player : Actor{
   Camera2D camera;
   private Node _dialogic;
 
-  public override void _Ready() {
+ public override void _Ready() {
     base._Ready();
     sprite = GetNode<Sprite2D>("Sprite2D");
     animation = GetNode<AnimationPlayer>("AnimationPlayer");
     camera = GetNode<Camera2D>("Camera2D");
     _dialogic = GetNode("/root/Dialogic");
     _dialogic.Connect("timeline_ended", Callable.From(_onTimelineEnded));
-    _dialogic.ProcessMode = ProcessModeEnum.Always; // TODO: Move this somewhere that makes more sense but still runs everywhere
+    _dialogic.ProcessMode = ProcessModeEnum.Always;
     SignalBus.SafeConnect(
       SignalBus.SignalName.PlayerDeath,
       Callable.From(Die)
     );
     
-    // Add this node to the Player group for easy access
     AddToGroup("Player");
     
-    // Print debug info
+    // Just print debug info, don't do any spawning
     GD.Print($"LevelTransition.loadFromSave: {LevelTransition.loadFromSave}");
     GD.Print($"LevelTransition.savedPlayerPosition: {LevelTransition.savedPlayerPosition}");
-
-    // Check if we're loading from a save file
-    if (LevelTransition.loadFromSave) {
-      GD.Print("Loading from save file - setting player position");
-      
-      // First spawn the player normally
-      spawn();
-      
-      // CRITICAL FIX: We need to set the position AFTER the spawn call
-      // Otherwise the spawn method will override our position
-      CallDeferred("SetSavedPosition", LevelTransition.savedPlayerPosition);
-      
-      // Create a timer to show the notification after a delay
-      /*var timer = new Timer();
-      timer.WaitTime = 0.5f; // Half second delay
-      timer.OneShot = true;
-      timer.Timeout += ShowLoadNotification;
-      AddChild(timer);
-      timer.Start();*/
-      
-      // Reset the flag so we don't keep loading from save
-      LevelTransition.loadFromSave = false;
-    } else {
-      // Normal game start
-      spawn();
-    }
-  }
-
+}
   // Method to set the player position after spawn
   private void SetSavedPosition(Vector2 position)
   {
@@ -182,14 +154,27 @@ public partial class Player : Actor{
   void playSound(string filename) {
     AudioManager.PlaySfx($"{filename}.wav");
   }
-
-  public void spawn(){
-  // Check if we're loading from a save file first
-  if (LevelTransition.loadFromSave) {
-    // Don't override the position if we're loading from a save
-    GD.Print("spawn() called but not changing position due to loading from save");
+public void spawn(){
+    // Check if we're loading from a save file first
+    if (LevelTransition.loadFromSave) {
+        // Set position to the saved position instead of spawnpoint
+        wpos = LevelTransition.savedPlayerPosition;
+        
+        // IMPORTANT: Update the spawnpoint so future respawns use the loaded position
+        spawnpoint = LevelTransition.savedPlayerPosition;
+        
+        GD.Print($"spawn() called - setting position to saved position: {wpos}");
+        GD.Print($"Updated spawnpoint to: {spawnpoint}");
+        
+        // Reset the flag now that we've used it
+        LevelTransition.loadFromSave = false;
+    } else {
+        // Normal spawn behavior when not loading from save
+        wpos = spawnpoint;
+        GD.Print("Spawn at " + wpos);
+    }
     
-    // Still reset other player state
+    // Common spawn logic for both cases
     speed = Vector2.Zero;
     jumpControlSpeed = 0;
     jumpControlTimer = 0f;
@@ -199,24 +184,8 @@ public partial class Player : Actor{
     forceX = 0;
     coyoteJumpAvailable = false;
     alive = true;
-    camera.ResetSmoothing();  // Center camera to player
-  } else {
-    // Normal spawn behavior when not loading from save
-    wpos = spawnpoint;
-    speed = Vector2.Zero;
-    jumpControlSpeed = 0;
-    jumpControlTimer = 0f;
-    grounded = false;
-    coyoteTimer = 0f;
-    retainSpeedTimer = 0f;
-    forceX = 0;
-    coyoteJumpAvailable = false;
-    alive = true;
-    camera.ResetSmoothing();  // Center camera to player
-    GD.Print("Spawn at " + wpos);
-  }
-}  
-
+    camera.ResetSmoothing();
+}
   void normaljump(){
     state = State.normal;
     coyoteJumpAvailable = false;

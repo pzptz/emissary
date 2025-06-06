@@ -4,6 +4,7 @@ using System;
 [GlobalClass]
 public partial class SaveManager : Node
 {
+    private Node _dialogic;
     private const string SAVE_FILE_NAME = "save_data.dat";
     private string _fullSavePath;
     
@@ -34,20 +35,26 @@ public partial class SaveManager : Node
     }
 
     // Save the game state
-    public void SaveGame(string levelName, Vector2 playerPosition)
+    public void SaveGame(string levelPath, Vector2 playerPosition)
     {
-        GD.Print($"SaveManager.SaveGame called with level: {levelName}, position: {playerPosition}");
+        GD.Print($"SaveManager.SaveGame called with level path: {levelPath}, position: {playerPosition}");
         GD.Print($"Save file path: {GetSaveFilePath()}");
 
         try
         {
+            _dialogic = GetNode("/root/Dialogic");
             // Create a ConfigFile which is easier to work with than JSON
             var config = new ConfigFile();
             
-            // Store the level name and player position
-            config.SetValue("SaveData", "LevelName", levelName);
+                    // Depending on the state of the visited anna flag we need either our first child or our second child enabled
+        GodotObject dialogicVariables = (GodotObject)_dialogic.Get("VAR");
+        bool talkedToAnna = (bool)dialogicVariables.Call("get_variable", "talked_to_anna");
+
+            // Store the level path and player position
+            config.SetValue("SaveData", "LevelPath", levelPath);
             config.SetValue("SaveData", "PlayerPositionX", playerPosition.X);
             config.SetValue("SaveData", "PlayerPositionY", playerPosition.Y);
+            config.SetValue("SaveData", "TalkedToAnna", talkedToAnna);
             
             // Save to file - use the actual file system path
             string savePath = GetSaveFilePath();
@@ -58,13 +65,13 @@ public partial class SaveManager : Node
                 return;
             }
             
-            GD.Print($"Game saved successfully: Level {levelName}, Position {playerPosition}");
+            GD.Print($"Game saved successfully: Level path {levelPath}, Position {playerPosition}");
             GD.Print($"HasSaveFile after save: {HasSaveFile}");
             AudioManager.PlaySfx("click.wav");
             
             // No longer using NotificationManager for notifications
             // The notification is now handled by PauseMenu.ShowSaveNotification
-            GD.Print("Game saved: Level " + levelName + ", Position " + playerPosition);
+            GD.Print("Game saved: Level path " + levelPath + ", Position " + playerPosition);
         }
         catch (Exception e)
         {
@@ -95,16 +102,19 @@ public partial class SaveManager : Node
             }
             
             // Get the saved values
-            string levelName = config.GetValue("SaveData", "LevelName", "").AsString();
+            string levelPath = config.GetValue("SaveData", "LevelPath", "").AsString();
             float posX = (float)config.GetValue("SaveData", "PlayerPositionX", 0.0f).AsDouble();
             float posY = (float)config.GetValue("SaveData", "PlayerPositionY", 0.0f).AsDouble();
+            bool talkedToAnna = (bool)config.GetValue("SaveData", "TalkedToAnna", false).AsBool(); 
+
             
-            GD.Print($"Game loaded successfully: Level {levelName}, Position ({posX}, {posY})");
+            GD.Print($"Game loaded successfully: Level path {levelPath}, Position ({posX}, {posY})");
             
             return new SaveData
             {
-                LevelName = levelName,
-                PlayerPosition = new Vector2(posX, posY)
+                LevelPath = levelPath,
+                PlayerPosition = new Vector2(posX, posY),
+                TalkedToAnna = talkedToAnna
             };
         }
         catch (Exception e)
@@ -118,6 +128,8 @@ public partial class SaveManager : Node
 // Class to hold save data
 public class SaveData
 {
-    public string LevelName { get; set; }
+    public string LevelPath { get; set; }
     public Vector2 PlayerPosition { get; set; }
+    public bool TalkedToAnna { get; set; } 
+
 }

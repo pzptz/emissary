@@ -115,102 +115,113 @@ public partial class PauseMenu : Control
         AudioManager.PlaySfx("click.wav");
         GetTree().ChangeSceneToFile(mainMenuScene.ResourcePath);
     }
-
-    // Save game logic
-    private bool SaveGame()
+private bool SaveGame()
+{
+    GD.Print("SaveGame called");
+    
+    if (Main.instance != null)
     {
-        GD.Print("SaveGame called");
+        // Instead of getting the current scene path, get the actual level path
+        string currentLevelPath = GetCurrentLevelPath();
+        GD.Print($"Current level path: {currentLevelPath}");
         
-        if (Main.instance != null)
+        // Find the player node in the scene
+        var playerNodes = GetTree().GetNodesInGroup("Player");
+        GD.Print($"Found {playerNodes.Count} player nodes in group 'Player'");
+        
+        if (playerNodes != null && playerNodes.Count > 0)
         {
-            // Get the current scene name
-            string currentSceneName = GetTree().CurrentScene.Name;
-            GD.Print($"Current scene name: {currentSceneName}");
-            
-            // Find the player node in the scene
-            var playerNodes = GetTree().GetNodesInGroup("Player");
-            GD.Print($"Found {playerNodes.Count} player nodes in group 'Player'");
-            
-            if (playerNodes != null && playerNodes.Count > 0)
+            var player = playerNodes[0] as Node2D;
+            if (player != null)
             {
-                var player = playerNodes[0] as Node2D;
-                if (player != null)
+                Vector2 unscaledPosition = player.GlobalPosition / Main.GLOBSCALE;
+    GD.Print($"Found player at scaled position: {player.GlobalPosition}");
+    GD.Print($"Unscaled position to save: {unscaledPosition}");
+                
+                // Try to find the SaveManager
+                SaveManager saveManager = null;
+                try
                 {
-                    GD.Print($"Found player at position: {player.GlobalPosition}");
-                    
-                    // Try to find the SaveManager
-                    SaveManager saveManager = null;
-                    try
+                    // First try to get it directly from the scene tree
+                    var saveManagerNode = GetTree().Root.FindChild("SaveManager", true, false);
+                    if (saveManagerNode != null)
                     {
-                        // First try to get it directly from the scene tree
-                        var saveManagerNode = GetTree().Root.FindChild("SaveManager", true, false);
-                        if (saveManagerNode != null)
-                        {
-                            saveManager = saveManagerNode as SaveManager;
-                            GD.Print($"SaveManager found via FindChild: {saveManager != null}");
-                        }
-                        else
-                        {
-                            // If that fails, try to create a new one
-                            GD.Print("SaveManager not found, creating a new one");
-                            saveManager = new SaveManager();
-                            saveManager.Name = "SaveManager";
-                            GetTree().Root.AddChild(saveManager);
-                            GD.Print("New SaveManager created and added to the scene");
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        GD.PrintErr($"Error finding/creating SaveManager: {e.Message}");
-                    }
-                    
-                    if (saveManager != null)
-                    {
-                        saveManager.SaveGame(currentSceneName, player.GlobalPosition);
-                        GD.Print($"Game saved: Level {currentSceneName}, Position {player.GlobalPosition}");
-                        return true; // Save successful
+                        saveManager = saveManagerNode as SaveManager;
+                        GD.Print($"SaveManager found via FindChild: {saveManager != null}");
                     }
                     else
                     {
-                        GD.PrintErr("SaveManager is null, cannot save game!");
+                        // If that fails, try to create a new one
+                        GD.Print("SaveManager not found, creating a new one");
+                        saveManager = new SaveManager();
+                        saveManager.Name = "SaveManager";
+                        GetTree().Root.AddChild(saveManager);
+                        GD.Print("New SaveManager created and added to the scene");
                     }
+                }
+                catch (Exception e)
+                {
+                    GD.PrintErr($"Error finding/creating SaveManager: {e.Message}");
+                }
+                
+                if (saveManager != null)
+                {
+                 saveManager.SaveGame(currentLevelPath, unscaledPosition); // Save unscaled position
+        GD.Print($"Game saved: Level path {currentLevelPath}, Position {unscaledPosition}");
+        return true;
                 }
                 else
                 {
-                    GD.PrintErr("Player node is not a Node2D!");
+                    GD.PrintErr("SaveManager is null, cannot save game!");
                 }
             }
             else
             {
-                GD.PrintErr("No player nodes found in group 'Player'!");
-                
-                // Try to find the player by name as a fallback
-                var playerByName = GetTree().Root.FindChild("Player", true, false);
-                if (playerByName != null && playerByName is Node2D playerNode)
-                {
-                    GD.Print($"Found player by name at position: {playerNode.GlobalPosition}");
-                    
-                    SaveManager saveManager = GetTree().Root.GetNode<SaveManager>("SaveManager");
-                    if (saveManager != null)
-                    {
-                        saveManager.SaveGame(currentSceneName, playerNode.GlobalPosition);
-                        GD.Print($"Game saved: Level {currentSceneName}, Position {playerNode.GlobalPosition}");
-                        return true; // Save successful
-                    }
-                }
-                else
-                {
-                    GD.PrintErr("Could not find player by name either!");
-                }
+                GD.PrintErr("Player node is not a Node2D!");
             }
         }
         else
         {
-            GD.PrintErr("Main.instance is null!");
+            GD.PrintErr("No player nodes found in group 'Player'!");
         }
-        
-        return false; // Save failed
     }
+    else
+    {
+        GD.PrintErr("Main.instance is null!");
+    }
+    
+    return false; // Save failed
+}
+
+// Add this new method to get the actual level path
+private string GetCurrentLevelPath()
+{
+    // Try to get the current level from Main.instance
+    if (Main.instance != null)
+    {
+        // Get the Gameplay node
+        var gameplay = Main.instance.GetNode("Gameplay");
+        if (gameplay != null && gameplay.GetChildCount() > 0)
+        {
+            // Get the current level (should be the first child of Gameplay)
+            var currentLevel = gameplay.GetChild(0);
+            if (currentLevel != null)
+            {
+                // Try to get the scene file path from the level
+                string scenePath = currentLevel.SceneFilePath;
+                if (!string.IsNullOrEmpty(scenePath))
+                {
+                    GD.Print($"Found current level path: {scenePath}");
+                    return scenePath;
+                }
+            }
+        }
+    }
+    
+    // Fallback to the main scene path if we can't determine the level
+    GD.PrintErr("Could not determine current level path, using main scene as fallback");
+    return GetTree().CurrentScene.SceneFilePath;
+}
 
     private void OnMappingBackPressed()
     {

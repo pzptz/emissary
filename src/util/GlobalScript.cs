@@ -30,7 +30,7 @@ public partial class GlobalScript : Node
     public void SetSaveData(SaveData saveData)
     {
         _currentSaveData = saveData;
-        GD.Print($"GlobalScript: Save data set - Level: {saveData.LevelName}, Position: {saveData.PlayerPosition}");
+        GD.Print($"GlobalScript: Save data set - Level path: {saveData.LevelPath}, Position: {saveData.PlayerPosition}");
     }
     
     public SaveData GetSaveData()

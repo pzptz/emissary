@@ -3,6 +3,7 @@ using System;
 
 public partial class MainMenu : Control
 {
+    private Node _dialogic;
     [Export]
     public PackedScene PlayScene;
 
@@ -24,6 +25,8 @@ public partial class MainMenu : Control
 
     public override void _Ready()
     {
+        _dialogic = GetNode("/root/Dialogic");
+
         _mainScreen = GetNode<Control>("MainScreen");
         _optionsScreen = GetNode<Control>("./OptionsScreen");
         _mappingScreen = GetNode<Control>("./MappingScreen");
@@ -184,50 +187,56 @@ public partial class MainMenu : Control
         AudioManager.PlaySfx("click.wav");
     }
 
-    private void OnLoadSavePressed()
+private void OnLoadSavePressed()
+{
+    GD.Print("OnLoadSavePressed called");
+    var saveManager = new SaveManager();
+    if (saveManager.HasSaveFile)
     {
-        GD.Print("OnLoadSavePressed called");
-        
-        // ULTRA SIMPLE APPROACH - Just use the Play button
-        // This is the most reliable way to avoid gray screen
-        
-        // Create a local SaveManager just for loading the save data
-        var saveManager = new SaveManager();
-        
-        if (saveManager.HasSaveFile)
+        GD.Print("Save file found, loading data");
+        var saveData = saveManager.LoadGame();
+        if (saveData != null)
         {
-            GD.Print("Save file found, loading data");
-            var saveData = saveManager.LoadGame();
+                GodotObject dialogicVariables = (GodotObject)_dialogic.Get("VAR");
+            dialogicVariables.Call("set_variable", "talked_to_anna", saveData.TalkedToAnna);
+
+
             
-            if (saveData != null)
-            {
-                // Set the static variables directly in LevelTransition
-                // This is what the original code was trying to do
+            // Set LevelTransition variables 
                 LevelTransition.savedPlayerPosition = saveData.PlayerPosition;
-                LevelTransition.loadFromSave = true;
+            LevelTransition.loadFromSave = true;
+            
+            GD.Print($"Loaded save data: Level path {saveData.LevelPath}, Position {saveData.PlayerPosition}");
+            GD.Print($"Set LevelTransition.savedPlayerPosition = {saveData.PlayerPosition}");
+            GD.Print($"Set LevelTransition.loadFromSave = {LevelTransition.loadFromSave}");
+            
+            AudioManager.PlaySfx("click.wav");
+            
+            // Instead of loading the level directly, go back to main.tscn
+            // and let it handle the level loading properly
+            if (!string.IsNullOrEmpty(saveData.LevelPath))
+            {
+                // Store the level to load in a static variable
+                LevelTransition.nextLevel = ResourceLoader.Load<PackedScene>(saveData.LevelPath);
                 
-                GD.Print($"Loaded save data: Level {saveData.LevelName}, Position {saveData.PlayerPosition}");
-                GD.Print($"Set LevelTransition.savedPlayerPosition = {LevelTransition.savedPlayerPosition}");
-                GD.Print($"Set LevelTransition.loadFromSave = {LevelTransition.loadFromSave}");
-                
-                // Play sound effect
-                AudioManager.PlaySfx("click.wav");
-                
-                // Just load the play scene directly
-                // Don't try to load the saved level directly - that's causing problems
-                GetTree().ChangeSceneToFile(PlayScene.ResourcePath);
+                GD.Print($"Going to main scene to load: {saveData.LevelPath}");
+                GetTree().ChangeSceneToFile("res://src/engine/main.tscn");
             }
             else
             {
-                GD.PrintErr("Failed to load save data");
+                GD.PrintErr("Saved LevelPath is empty! Cannot load scene.");
             }
         }
         else
         {
-            GD.Print("No save file found");
+            GD.PrintErr("Failed to load save data");
         }
     }
-
+    else
+    {
+        GD.Print("No save file found");
+    }
+}
     private void OnOptionsPressed()
     {
         // Slide to options

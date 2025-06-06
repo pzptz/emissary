@@ -25,10 +25,8 @@ public partial class Main : Node2D
   private Control pauseMenu;
   private bool isPaused = false;
 
-  public override async void _Ready()
-  {
-
-    
+public override async void _Ready()
+{
     // Set the singleton instance
     instance = this;
     GD.Print("Main instance initialized");
@@ -55,22 +53,28 @@ public partial class Main : Node2D
     var notificationManager = new NotificationManager();
     notificationManager.Name = "NotificationManager";
     AddChild(notificationManager);
-  
-    // Check if we should load from save using SaveLoader
+
+    // Check if we're loading from save (either SaveLoader or LevelTransition)
     if (SaveLoader.ShouldLoadSave())
     {
-      GD.Print("Main._Ready: Loading from SaveLoader");
-      GD.Print($"Saved player position: {SaveLoader.GetSavedPosition()}");
-      
-      // Don't set the nextSpawnpointName, we'll use the saved position instead
-      await SetLevel(firstlevel);
+        GD.Print("Main._Ready: Loading from SaveLoader");
+        GD.Print($"Saved player position: {SaveLoader.GetSavedPosition()}");
+        await SetLevel(firstlevel);
+    }
+    else if (LevelTransition.nextLevel != null)
+    {
+        // Loading a specific level (from save file)
+        GD.Print("Main._Ready: Loading specific level from save");
+        await SetLevel(LevelTransition.nextLevel);
+        // Clear it so it doesn't interfere with normal transitions
+        LevelTransition.nextLevel = null;
     }
     else
     {
-      // Normal game start
-      GD.Print("Main._Ready: Normal game start");
-      LevelTransition.nextSpawnpointName = firstspawnpointname;
-      await SetLevel(firstlevel);
+        // Normal game start
+        GD.Print("Main._Ready: Normal game start");
+        LevelTransition.nextSpawnpointName = firstspawnpointname;
+        await SetLevel(firstlevel);
     }
 
     // Create a CanvasLayer for UI elements
@@ -82,22 +86,21 @@ public partial class Main : Node2D
     // Load pause menu if not set in editor
     if (pauseMenuScene == null)
     {
-      pauseMenuScene = GD.Load<PackedScene>("res://src/ui/pause_menu.tscn");
+        pauseMenuScene = GD.Load<PackedScene>("res://src/ui/pause_menu.tscn");
     }
     
     if (pauseMenuScene != null && pauseMenu == null)
     {
-      pauseMenu = pauseMenuScene.Instantiate<Control>();
-      pauseMenu.ProcessMode = Node.ProcessModeEnum.WhenPaused;
-      pauseMenu.Visible = false; // Start hidden
-      uiLayer.AddChild(pauseMenu);
+        pauseMenu = pauseMenuScene.Instantiate<Control>();
+        pauseMenu.ProcessMode = Node.ProcessModeEnum.WhenPaused;
+        pauseMenu.Visible = false; // Start hidden
+        uiLayer.AddChild(pauseMenu);
     }
     else if (pauseMenuScene == null)
     {
-      GD.PrintErr("PauseMenu scene not found!");
+        GD.PrintErr("PauseMenu scene not found!");
     }
-  }
-
+}
   public override void _UnhandledInput(InputEvent @event)
   {
     if (@event.IsActionPressed("ui_cancel"))
