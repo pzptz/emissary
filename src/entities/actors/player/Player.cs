@@ -280,6 +280,7 @@ public partial class Player : Actor{
   }
   IEnumerator<float?> DieSequence(){
     collidable = false;
+    removeGrapple();
     foreach(RespawnAction r in Level.Tracker.GetComponents<RespawnAction>()){
       r.act(false);
     }
