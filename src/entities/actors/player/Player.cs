@@ -104,6 +104,9 @@ public partial class Player : Actor{
     coyoteJumpAvailable = false;
     alive = true;
     camera.ResetSmoothing();  // Center camera to player
+    camera.Position = Vector2.Zero;
+    camera.Zoom = Vector2.One;
+    CameraTrigger.last = null;
   	GD.Print("Spawn at " + wpos);
   }
   
@@ -447,6 +450,25 @@ public partial class Player : Actor{
       DrawLine(grappleOrigin, ToLocal(grapple.wpos*Main.GLOBSCALE), Colors.Red, 2.0f);
     }
     if(!alive) Deathparticle.draw(this);
+  }
+  Coroutine CameraRoutine;
+  IEnumerator<float?> MoveCamera(Vector2 to, Vector2 zoom, float time){
+    Vector2 from = camera.Position;
+    Vector2 fromzoom = camera.Zoom;
+    float elapsed = 0;
+    while(true){
+      elapsed = Util.approach(elapsed, 1, Level.deltatime/time);
+      float smooth = -Mathf.Cos(elapsed*Mathf.Pi)/2+0.5f;
+      camera.Position = from*(1-smooth)+to*smooth;
+      camera.Zoom = fromzoom*(1-smooth)+zoom*smooth;
+      if(elapsed >=1) break;
+      yield return null;
+    }
+    CameraRoutine = null;
+  }
+  public void SetCamera(Vector2 to, Vector2 zoom, float time){
+    if(CameraRoutine!=null) Remove(CameraRoutine);
+    Add(CameraRoutine = new Coroutine(MoveCamera(to,zoom,time)));
   }
 
   bool hasGrapple = true;

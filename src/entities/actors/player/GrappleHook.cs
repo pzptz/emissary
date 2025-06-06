@@ -45,7 +45,10 @@ public partial class GrappleHook:Actor{
   }
   void hit(CollisionInfo c){
     s = c.collides;
-    if(s is FallingBlock f) f.triggered = true;
+    if(s is FallingBlock f){
+      f.triggered = true;
+      GD.Print($"triggered {f}");
+    }
     collidable = false;
     p.grappleLands();
     len = clen;
