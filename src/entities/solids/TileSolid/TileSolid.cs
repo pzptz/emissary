@@ -18,8 +18,9 @@ public partial class TileSolid : Solid{
   }
   public override bool collideFr(FloatRect f){
     if(tg==null) return false;
-    var tlc = tg.LocalToMap(f.tlc-tg.Position);
-    var brc = tg.LocalToMap(f.brc-tg.Position);
+    //prevent issues when corners lie exactly on the tile grid
+    var tlc = tg.LocalToMap(f.tlc-tg.Position+Vector2.One*0.1f);
+    var brc = tg.LocalToMap(f.brc-tg.Position-Vector2.One*0.1f);
     for(int i=tlc.X; i<=brc.X; i++){
       for(int j=tlc.Y; j<=brc.Y; j++){
         int sourceId = tg.GetCellSourceId(new Vector2I(i,j));
