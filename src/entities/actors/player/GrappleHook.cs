@@ -45,6 +45,7 @@ public partial class GrappleHook:Actor{
   }
   void hit(CollisionInfo c){
     s = c.collides;
+    if(s is FallingBlock f) f.triggered = true;
     collidable = false;
     p.grappleLands();
     len = clen;

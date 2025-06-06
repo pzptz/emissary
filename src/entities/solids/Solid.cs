@@ -92,7 +92,7 @@ public partial class Solid : Entity{
       movementFrac.Y-=dir;
       wpos+=new Vector2(0,dir);
       foreach(Actor a in riders.ToList()){
-        if(a.MoveV(dir, a.vsquish, this)){
+        if(dir==-1?a.MoveV(dir,a.vsquish,this):a.MoveV(dir)){
           riders.Remove(a);
         }
         a.giveLiftspeed(liftspeed);

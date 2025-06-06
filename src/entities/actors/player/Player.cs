@@ -211,7 +211,7 @@ public partial class Player : Actor{
     if(rolldir.Y == -1) goto rollRecover;
     //rollPhase:
     for(int i=0; i<rollframes; i++){
-      GD.Print($"init {speed}");
+      //GD.Print($"init {speed}");
       speed = rollspeed;
       if(canFlatjump && Inputs.jump.ConsumeBuffer()){
         normaljump(); goto end;
@@ -223,7 +223,7 @@ public partial class Player : Actor{
     rollRecover:
     state = State.normal;
     for(int i=0; i<rollrecoveryframes; i++){
-      GD.Print($"recover {speed}");
+      //GD.Print($"recover {speed}");
       if(state != State.normal) yield break;
       if(canFlatjump && Inputs.jump.ConsumeBuffer()){
         normaljump(); goto end;
@@ -232,7 +232,7 @@ public partial class Player : Actor{
       yield return null;
     }
     end:
-    GD.Print($"end {speed}");
+    //GD.Print($"end {speed}");
     rolling = false;
     yield break;
   }
