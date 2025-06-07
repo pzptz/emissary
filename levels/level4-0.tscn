@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=4 uid="uid://c8s2ln0jl3lx2"]
+[gd_scene load_steps=35 format=4 uid="uid://c8s2ln0jl3lx2"]
 
 [ext_resource type="PackedScene" uid="uid://dpopfem372tgu" path="res://src/level/level.tscn" id="1_e3t7y"]
 [ext_resource type="Texture2D" uid="uid://kap6g6frw2ns" path="res://assets/16x_tilemap.png" id="2_6tnwa"]
@@ -19,6 +19,7 @@
 [ext_resource type="Resource" uid="uid://bjo0elfteuqy2" path="res://dialogue/level4-sign-grapple1.dtl" id="17_ujuxh"]
 [ext_resource type="Texture2D" uid="uid://ba84eajjnaikn" path="res://assets/sign.png" id="18_x4bi7"]
 [ext_resource type="Resource" uid="uid://dopoucbh1k7wx" path="res://dialogue/level4-sign-grapple2.dtl" id="19_x4bi7"]
+[ext_resource type="Texture2D" uid="uid://c8lec0vqhrkr0" path="res://assets/Photo 2.png" id="20_8q4dq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vp15u"]
 texture = ExtResource("2_6tnwa")
@@ -230,3 +231,29 @@ position = Vector2(962, 4)
 
 [node name="Checkpoint2" parent="." index="18" instance=ExtResource("6_yhqt0")]
 position = Vector2(1503, 217)
+
+[node name="Photo4" type="Sprite2D" parent="." index="19"]
+z_index = -2
+position = Vector2(-714, -792)
+rotation = -3.14159
+texture = ExtResource("20_8q4dq")
+
+[node name="Photo3" type="Sprite2D" parent="." index="20"]
+z_index = -2
+position = Vector2(488, 12)
+texture = ExtResource("20_8q4dq")
+
+[node name="Photo5" type="Sprite2D" parent="." index="21"]
+z_index = -2
+position = Vector2(1732, 120)
+texture = ExtResource("20_8q4dq")
+
+[node name="Photo2" type="Sprite2D" parent="." index="22"]
+z_index = -2
+position = Vector2(-715, -73)
+texture = ExtResource("20_8q4dq")
+
+[node name="Photo6" type="Sprite2D" parent="." index="23"]
+z_index = -2
+position = Vector2(-1236, -323)
+texture = ExtResource("20_8q4dq")

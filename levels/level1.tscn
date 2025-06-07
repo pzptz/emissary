@@ -24,7 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://biqt8xljv32gq" path="res://src/entities/solids/OneWayPlatform/one_way_platform_10_wide.tscn" id="23_53hnx"]
 [ext_resource type="PackedScene" uid="uid://3i501lkb3sd5" path="res://src/entities/solids/OneWayPlatform/one_way_platform_6_wide.tscn" id="23_mxqdg"]
 [ext_resource type="PackedScene" uid="uid://b4k6h7oc2vwca" path="res://src/narrative/conversationalist.tscn" id="24_wieee"]
-[ext_resource type="Resource" path="res://dialogue/level1-building-sign.dtl" id="25_7yq2r"]
+[ext_resource type="Resource" uid="uid://fl1enxhrk21d" path="res://dialogue/level1-building-sign.dtl" id="25_7yq2r"]
 [ext_resource type="Texture2D" uid="uid://be87c2taadnj5" path="res://assets/Untitled 42.png" id="26_wieee"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8bcou"]
@@ -800,27 +800,35 @@ position = Vector2(1819, -184)
 timeline = ExtResource("25_7yq2r")
 
 [node name="Sprite2D" type="Sprite2D" parent="." index="28"]
-show_behind_parent = true
-z_index = -1
+z_index = -2
 position = Vector2(528, -300)
 texture = ExtResource("26_wieee")
 
 [node name="Sprite2D2" type="Sprite2D" parent="." index="29"]
-show_behind_parent = true
-z_index = -1
-position = Vector2(1884, -207)
+z_index = -2
+position = Vector2(1881, -207)
 scale = Vector2(1.11641, 1.1625)
 texture = ExtResource("26_wieee")
 
-[node name="Sprite2D3" type="Sprite2D" parent="." index="30"]
-show_behind_parent = true
-z_index = -1
+[node name="Sprite2D5" type="Sprite2D" parent="." index="30"]
+z_index = -2
+position = Vector2(837, -1028)
+scale = Vector2(1.11641, 1.1625)
+texture = ExtResource("26_wieee")
+
+[node name="Sprite2D6" type="Sprite2D" parent="." index="31"]
+z_index = -2
+position = Vector2(2257, -1027)
+scale = Vector2(1.11641, 1.1625)
+texture = ExtResource("26_wieee")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." index="32"]
+z_index = -3
 position = Vector2(3300, -203)
 scale = Vector2(1.11641, 1.1625)
 texture = ExtResource("26_wieee")
 
-[node name="Sprite2D4" type="Sprite2D" parent="." index="31"]
-show_behind_parent = true
-z_index = -1
+[node name="Sprite2D4" type="Sprite2D" parent="." index="33"]
+z_index = -2
 position = Vector2(-718, -304)
 texture = ExtResource("26_wieee")
