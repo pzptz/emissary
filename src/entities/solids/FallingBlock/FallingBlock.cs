@@ -26,10 +26,12 @@ public partial class FallingBlock : Solid{
   IEnumerator<float?> Sequence(){
     float speed;
     bool first = true;
+    bool wasFalling = false;
     while(!hasRider<Player>() && !triggered){
       yield return null;
     }
     triggered = true;
+    AudioManager.PlaySfx("fall_trigger.wav");
     yield return 0.25f;
     trying:
       yield return null;
@@ -42,6 +44,7 @@ public partial class FallingBlock : Solid{
       } else goto trying;
     falling:
       first = false;
+      wasFalling = true;
       yield return null;
       speed = Util.approach(speed,maxspeed,gravity*Level.deltatime);
       liftspeed = speed*Vector2.Down;
@@ -49,6 +52,10 @@ public partial class FallingBlock : Solid{
       if(Level.col.CheckCollideFirst<Solid>(this,wpos+Vector2.Down) == null){
         goto falling;
       } else {
+        if (wasFalling) {
+          AudioManager.PlaySfx("fall_hit.wav");
+          wasFalling = false;
+        }
         goto trying;
       }
   }
