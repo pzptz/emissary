@@ -379,7 +379,6 @@ public void spawn(){
   public void Die(){
     if(alive==false) return;
 	  alive = false;
-    AudioManager.Replay();
     Random rnd = new Random();
     int ndeath = rnd.Next(1, 4);
     playSound($"death{ndeath}");
@@ -573,6 +572,7 @@ public void spawn(){
       }
       //GD.Print($"{gs} {speed+gs*grappleSpeed}");
       Level.Add(grapple = new GrappleHook(this, speed+gs*grappleSpeed));
+      playSound("throw");
     }
   }
 

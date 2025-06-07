@@ -11,7 +11,7 @@ public partial class Main : Node2D
   string firstspawnpointname = "";
   [Export]
   PackedScene pauseMenuScene;
-  
+
   [Export]
   private Godot.Collections.Array<PackedScene> levels = [];
   private int teleportedLevelIndex = 0;
@@ -24,32 +24,16 @@ public partial class Main : Node2D
   public static Main instance;
   private Control pauseMenu;
   private bool isPaused = false;
-  
-  // Add a lock to prevent race conditions
-  private static readonly object instanceLock = new object();
 
-public override async void _Ready()
-{
-    // Set the singleton instance
-    instance = this;
-    GD.Print("Main instance initialized");
-    
+  public override async void _Ready()
+  {
     base._Ready();
     
-    lock (instanceLock)
-    {
-      if (instance != null && IsInstanceValid(instance) && instance != this)
-      {
-        GD.Print("Engine already exists, removing duplicate");
-        QueueFree();
-        return;
-      }
-      
-      instance = this;
-    }
-    
+    if (instance == null) instance = this;
+    else GD.PushError("bad bad bad bad engine is not unique");
+
     ProcessMode = ProcessModeEnum.Always;
-    
+  
     Node dialogic = GetNode("/root/Dialogic");
     if (dialogic != null)
     {
@@ -80,27 +64,36 @@ public override async void _Ready()
     notificationManager.Name = "NotificationManager";
     AddChild(notificationManager);
 
-    // Check if we're loading from save (either SaveLoader or LevelTransition)
-    if (SaveLoader.ShouldLoadSave())
+    if (GameManager.Instance != null)
     {
+      GameManager.Instance.SetMainInstance(this);
+    }
+    
+    // Load first level when pressing play
+    if (GameManager.Instance == null || GameManager.Instance.GetMainInstance() == null)
+    {
+      // Check if we're loading from save (either SaveLoader or LevelTransition)
+      if (SaveLoader.ShouldLoadSave())
+      {
         GD.Print("Main._Ready: Loading from SaveLoader");
         GD.Print($"Saved player position: {SaveLoader.GetSavedPosition()}");
         await SetLevel(firstlevel);
-    }
-    else if (LevelTransition.nextLevel != null)
-    {
+      }
+      else if (LevelTransition.nextLevel != null)
+      {
         // Loading a specific level (from save file)
         GD.Print("Main._Ready: Loading specific level from save");
         await SetLevel(LevelTransition.nextLevel);
         // Clear it so it doesn't interfere with normal transitions
         LevelTransition.nextLevel = null;
-    }
-    else
-    {
+      }
+      else
+      {
         // Normal game start
         GD.Print("Main._Ready: Normal game start");
         LevelTransition.nextSpawnpointName = firstspawnpointname;
         await SetLevel(firstlevel);
+      }
     }
 
     // Create a CanvasLayer for UI elements
@@ -108,34 +101,23 @@ public override async void _Ready()
     uiLayer.Name = "UILayer";
     uiLayer.ProcessMode = ProcessModeEnum.Always;
     AddChild(uiLayer);
-    
+
     // Load pause menu if not set in editor
     if (pauseMenuScene == null)
     {
-        pauseMenuScene = GD.Load<PackedScene>("res://src/ui/pause_menu.tscn");
+      pauseMenuScene = GD.Load<PackedScene>("res://src/ui/pause_menu.tscn");
     }
-    
+
     if (pauseMenuScene != null && pauseMenu == null)
     {
-        pauseMenu = pauseMenuScene.Instantiate<Control>();
-        pauseMenu.ProcessMode = Node.ProcessModeEnum.WhenPaused;
-        pauseMenu.Visible = false; // Start hidden
-        uiLayer.AddChild(pauseMenu);
+      pauseMenu = pauseMenuScene.Instantiate<Control>();
+      pauseMenu.ProcessMode = Node.ProcessModeEnum.WhenPaused;
+      pauseMenu.Visible = false; // Start hidden
+      uiLayer.AddChild(pauseMenu);
     }
     else if (pauseMenuScene == null)
     {
-        GD.PrintErr("PauseMenu scene not found!");
-    }
-  }
-
-  public override void _ExitTree()
-  {
-    lock (instanceLock)
-    {
-      if (instance == this)
-      {
-        instance = null;
-      }
+      GD.PrintErr("PauseMenu scene not found!");
     }
   }
 
@@ -155,8 +137,9 @@ public override async void _Ready()
 
   public void SetPaused(bool paused)
   {
+    bool wasPaused = isPaused && GetTree().Paused;
     isPaused = paused;
-    
+
     if (pauseMenu != null)
     {
       GetTree().Paused = isPaused;
@@ -165,16 +148,16 @@ public override async void _Ready()
       if (isPaused)
       {
         GD.Print("Game paused");
-        AudioManager.PlaySfx("click.wav");  // change to pause later
+        AudioManager.PlaySfx("pause.wav");
       }
-      else
+      else if (wasPaused)  // Only play unpause sound if we were actually paused
       {
         GD.Print("Game resumed");
-        AudioManager.PlaySfx("click.wav");
+        AudioManager.PlaySfx("unpause.wav");
       }
     }
   }
-  
+
   public override void _Process(double delta) {
     if (Inputs.debug_teleport.ConsumeBuffer()) {
       // Note: This is for developer use only! Teleporting recklessly may result in
@@ -190,13 +173,26 @@ public override async void _Ready()
     }
   }
 
+  public void ClearCurrentLevel()
+  {
+    currentLevel = null;
+  }
+
   public async Task SetLevel(PackedScene s)
   {
+    bool wasLevel2 = false;
+    
     if (currentLevel != null)
     {
-      currentLevel.Unload();
-      Gameplay.RemoveChild(currentLevel);
-      currentLevel.QueueFree();
+      wasLevel2 = !string.IsNullOrEmpty(currentLevel.CustomMusic);
+      // Check if the level is still valid before trying to manipulate it
+      if (IsInstanceValid(currentLevel) && currentLevel.GetParent() != null)
+      {
+        currentLevel.Unload();
+        Gameplay.RemoveChild(currentLevel);
+        currentLevel.QueueFree();
+      }
+      currentLevel = null;
     }
 
     transitionScreen.Transition();
@@ -206,5 +202,18 @@ public override async void _Ready()
     currentLevel = st as Level;
     GD.Print(st.GetType().ToString());
     Gameplay.AddChild(st);
+    
+    bool isLevel2 = !string.IsNullOrEmpty(currentLevel.CustomMusic);
+
+    if (isLevel2)
+    {
+      // play custom music
+      AudioManager.PlayMusic(currentLevel.CustomMusic);
+    }
+    else if (wasLevel2)
+    {
+      // play normal music
+      AudioManager.PlayMusic();
+    }
   }
 }

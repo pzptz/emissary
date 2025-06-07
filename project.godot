@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Emissary"
-run/main_scene="uid://cgshkgi5sfd58"
+run/main_scene="uid://byjh82ro3ddc1"
 config/features=PackedStringArray("4.4", "C#", "Forward Plus")
 config/icon="uid://bsnxxxg2xmllp"
 
@@ -21,6 +21,7 @@ Dialogic="*res://addons/dialogic/Core/DialogicGameHandler.gd"
 AudioManager="*res://src/util/AudioManager.cs"
 SignalBus="*res://src/util/SignalBus.cs"
 SaveLoader="*res://src/SaveSystem/SaveLoader.cs"
+GameManager="*res://src/util/GameManager.cs"
 
 [dialogic]
 
@@ -45,7 +46,10 @@ directories/dtl_directory={
 "level0-phase2-blond": "res://dialogue/level0-phase2-blond.dtl",
 "level1-building-sign": "res://dialogue/level1-building-sign.dtl",
 "level1-earthquake-sign": "res://dialogue/level1-earthquake-sign.dtl",
-"level2-anna": "res://dialogue/level2-anna.dtl"
+"level2-anna": "res://dialogue/level2-anna.dtl",
+"level4-buck-grappling": "res://dialogue/level4-buck-grappling.dtl",
+"level4-sign-grapple1": "res://dialogue/level4-sign-grapple1.dtl",
+"level4-sign-grapple2": "res://dialogue/level4-sign-grapple2.dtl"
 }
 extensions_folder="res://addons/dialogic_additions"
 text/letter_speed=0.01
@@ -70,6 +74,14 @@ text/autopauses={}
 layout/style_list=[]
 layout/default_style=""
 variables={
+"grapple": "",
+"interact": "",
+"jump": "",
+"move_down": "",
+"move_left": "",
+"move_right": "",
+"move_up": "",
+"roll": "",
 "talked_to_anna": false
 }
 glossary/default_case_sensitive=true

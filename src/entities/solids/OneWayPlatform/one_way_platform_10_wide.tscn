@@ -3,12 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://cbgeysqa4lech" path="res://src/entities/solids/OneWayPlatform/one_way_platform.tscn" id="1_ncffb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uvwu4"]
-size = Vector2(80, 17)
+size = Vector2(80, 16)
 
 [node name="OneWayPlatform_10wide" instance=ExtResource("1_ncffb")]
 
 [node name="CollisionShape2D" parent="." index="1"]
-position = Vector2(40, 7.5)
+position = Vector2(40, 8)
 shape = SubResource("RectangleShape2D_uvwu4")
 
 [node name="TileMapLayer" parent="." index="2"]

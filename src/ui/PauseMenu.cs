@@ -72,6 +72,8 @@ public partial class PauseMenu : Control
 
     private void OnResumePressed()
     {
+        AudioManager.PlaySfx("unpause.wav");
+
         GetTree().Paused = false;
         Visible = false;
         
@@ -80,8 +82,6 @@ public partial class PauseMenu : Control
         {
             Main.instance.SetPaused(false);
         }
-        
-        AudioManager.PlaySfx("click.wav");
     }
 
     private void OnRestartPressed()
@@ -95,8 +95,6 @@ public partial class PauseMenu : Control
         }
         
         SignalBus.Instance?.EmitPlayerDeath();
-
-        AudioManager.Replay();
     }
 
     private void OnChangeMappingPressed()
@@ -118,25 +116,24 @@ public partial class PauseMenu : Control
         // Then immediately go to main menu (no delay)
         AudioManager.PlaySfx("click.wav");
         
-        // Fade out the pause menu
-        var tween = GetTree().CreateTween();
-        tween.SetPauseMode(Tween.TweenPauseMode.Process); // Continue during pause
-        tween.TweenProperty(this, "modulate:a", 0.0f, 0.3f).FromCurrent();
-        
-        // Use the existing transition screen if available
-        if (Main.instance != null)
+        if (GameManager.Instance != null)
         {
-            var transitionScreen = Main.instance.GetNode<TransitionScreen>("TransitionScreen");
+            Visible = false;
+            
+            var transitionScreen = Main.instance?.GetNodeOrNull<TransitionScreen>("TransitionScreen");
             if (transitionScreen != null)
             {
                 transitionScreen.Transition();
                 await ToSignal(transitionScreen, TransitionScreen.SignalName.OnTransitionFinished);
             }
+            
+            GameManager.Instance.ShowMainMenu();
+            AudioManager.PlayMusic();
         }
-        
-        GetTree().Paused = false;
-        AudioManager.PlaySfx("click.wav");
-        GetTree().ChangeSceneToFile(mainMenuScene.ResourcePath);
+        else
+        {
+            GD.PrintErr("bad bad bad bad GameManager is null");
+        }
     }
 private bool SaveGame()
 {
