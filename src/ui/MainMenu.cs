@@ -37,7 +37,7 @@ public partial class MainMenu : Control
         InitializeSliderValues();
 
         // Play background music
-        AudioManager.PlayMusic("test.wav", true);
+        AudioManager.PlayMusic();
 
         // Set fullscreen mode
         DisplayServer.WindowSetMode(DisplayServer.WindowMode.Fullscreen);

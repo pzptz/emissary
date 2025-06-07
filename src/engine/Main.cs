@@ -130,12 +130,12 @@ public partial class Main : Node2D
       if (isPaused)
       {
         GD.Print("Game paused");
-        AudioManager.PlaySfx("click.wav");  // change to pause later
+        AudioManager.PlaySfx("pause.wav");
       }
       else
       {
         GD.Print("Game resumed");
-        AudioManager.PlaySfx("click.wav");
+        AudioManager.PlaySfx("unpause.wav");
       }
     }
   }
@@ -157,8 +157,11 @@ public partial class Main : Node2D
 
   public async Task SetLevel(PackedScene s)
   {
+    bool wasLevel2 = false;
+    
     if (currentLevel != null)
     {
+      wasLevel2 = !string.IsNullOrEmpty(currentLevel.CustomMusic);
       currentLevel.Unload();
       Gameplay.RemoveChild(currentLevel);
       currentLevel.QueueFree();
@@ -171,5 +174,18 @@ public partial class Main : Node2D
     currentLevel = st as Level;
     GD.Print(st.GetType().ToString());
     Gameplay.AddChild(st);
+    
+    bool isLevel2 = !string.IsNullOrEmpty(currentLevel.CustomMusic);
+
+    if (isLevel2)
+    {
+      // play custom music
+      AudioManager.PlayMusic(currentLevel.CustomMusic);
+    }
+    else if (wasLevel2)
+    {
+      // play normal music
+      AudioManager.PlayMusic();
+    }
   }
 }
