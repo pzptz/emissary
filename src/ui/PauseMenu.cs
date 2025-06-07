@@ -108,13 +108,10 @@ public partial class PauseMenu : Control
     // Combined Save + Main Menu method
     private async void OnMainMenuPressed()
     {
-        GD.Print("OnMainMenuPressed called - Saving game before returning to main menu");
-        
-        // First, perform the save operation
-        SaveGame();
-        
-        // Then immediately go to main menu (no delay)
         AudioManager.PlaySfx("click.wav");
+
+        GetTree().Paused = false;
+        SaveGame();
         
         if (GameManager.Instance != null)
         {
@@ -138,8 +135,6 @@ public partial class PauseMenu : Control
 
     private bool SaveGame()
     {
-        GD.Print("SaveGame called");
-        
         if (Main.instance != null)
         {
             // Instead of getting the current scene path, get the actual level path
