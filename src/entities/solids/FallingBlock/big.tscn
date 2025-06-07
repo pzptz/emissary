@@ -29,7 +29,7 @@ sources/0 = SubResource("TileSetAtlasSource_kxp68")
 size = Vector2(80, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pcve5"]
-size = Vector2(31, 16)
+size = Vector2(32, 16)
 
 [node name="FallingBlock" instance=ExtResource("1_75vxp")]
 
@@ -42,5 +42,5 @@ position = Vector2(40, 8)
 shape = SubResource("RectangleShape2D_75vxp")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." index="2"]
-position = Vector2(16.5, -8)
+position = Vector2(16, -8)
 shape = SubResource("RectangleShape2D_pcve5")

@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dqdqsjpm67qc3" path="res://src/entities/solids/Toggler/toggler.tscn" id="1_pl2o6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8iud8"]
-size = Vector2(80, 17)
+size = Vector2(80, 16)
 
 [node name="Toggler_10wide" instance=ExtResource("1_pl2o6")]
 
@@ -11,7 +11,7 @@ size = Vector2(80, 17)
 visible = false
 
 [node name="CollisionShape2D" parent="." index="1"]
-position = Vector2(40, 7.5)
+position = Vector2(40, 8)
 shape = SubResource("RectangleShape2D_8iud8")
 
 [node name="TileMapLayer" parent="." index="2"]
