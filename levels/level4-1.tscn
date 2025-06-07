@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=4 uid="uid://dr7v7gr565d70"]
+[gd_scene load_steps=39 format=4 uid="uid://dr7v7gr565d70"]
 
 [ext_resource type="PackedScene" uid="uid://dpopfem372tgu" path="res://src/level/level.tscn" id="1_28qox"]
 [ext_resource type="PackedScene" uid="uid://3whayu07f0y" path="res://src/entities/spawnpoints/spawnpoint.tscn" id="2_j3v30"]
@@ -10,6 +10,58 @@
 [ext_resource type="PackedScene" uid="uid://7ht4i2ult2hx" path="res://src/entities/solids/Toggler/toggler_10_wide.tscn" id="8_kd13n"]
 [ext_resource type="PackedScene" uid="uid://b54lk25siqksa" path="res://src/entities/playercolliders/leveltransitions/level_transition.tscn" id="9_ktpxx"]
 [ext_resource type="PackedScene" uid="uid://cmlgcns36ofme" path="res://src/checkpoint.tscn" id="10_j3v30"]
+[ext_resource type="PackedScene" uid="uid://cq330edf4mpse" path="res://src/entities/hazards/hazard4.tscn" id="11_a1dih"]
+[ext_resource type="PackedScene" uid="uid://k0lkafpp7l47" path="res://src/entities/hazards/hazard1.tscn" id="12_b18mv"]
+[ext_resource type="PackedScene" uid="uid://cyy3gtmds6d7m" path="res://src/entities/hazards/hazard2.tscn" id="13_2j25g"]
+[ext_resource type="PackedScene" uid="uid://b4qmmhlomnapo" path="res://src/entities/playercolliders/CameraTrigger.tscn" id="14_b18mv"]
+[ext_resource type="PackedScene" uid="uid://3jaa56h48jbd" path="res://src/entities/solids/FallingBlock/big.tscn" id="15_2j25g"]
+[ext_resource type="PackedScene" uid="uid://cj0n0omsurico" path="res://src/entities/solids/Toggler/toggler_8_wide.tscn" id="16_0e6h6"]
+[ext_resource type="PackedScene" uid="uid://c7ptnkhq5cbme" path="res://src/entities/solids/FallingBlock/small.tscn" id="18_mhpof"]
+[ext_resource type="PackedScene" uid="uid://c77j3b621bryr" path="res://src/entities/solids/FallingBlock/squiggle1.tscn" id="19_3kruu"]
+[ext_resource type="PackedScene" uid="uid://c61x4f7vmupfy" path="res://src/entities/hazards/hazard3.tscn" id="20_3kruu"]
+[ext_resource type="PackedScene" uid="uid://tsowfudya17f" path="res://src/entities/solids/FallingBlock/tall.tscn" id="21_s5oq7"]
+[ext_resource type="Texture2D" uid="uid://c8lec0vqhrkr0" path="res://assets/Photo 2.png" id="22_mgrus"]
+[ext_resource type="Texture2D" uid="uid://dtesqq2n5l6f0" path="res://assets/paul/lo3.png" id="22_s5oq7"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cc5tm"]
+texture = ExtResource("6_b18mv")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+4:1/0 = 0
+4:2/0 = 0
+3:2/0 = 0
+3:1/0 = 0
+2:1/0 = 0
+2:2/0 = 0
+5:0/0 = 0
+5:1/0 = 0
+6:0/0 = 0
+6:1/0 = 0
+7:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_mj76i"]
+sources/2 = SubResource("TileSetAtlasSource_cc5tm")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kd13n"]
+size = Vector2(25.5, 242.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2j25g"]
+size = Vector2(40, 82)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s5oq7"]
+size = Vector2(111, 129)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0e6h6"]
+size = Vector2(209, 453)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mhpof"]
+size = Vector2(81.5, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ktpxx"]
+size = Vector2(59, 134)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mj76i"]
 size = Vector2(287, 20)
@@ -286,5 +338,45 @@ shape = SubResource("RectangleShape2D_aa0mi")
 position = Vector2(646, -185)
 rotation = 1.5708
 
-[node name="Checkpoint3" parent="." index="15" instance=ExtResource("10_j3v30")]
-position = Vector2(456, -495)
+[node name="Lo3" type="Sprite2D" parent="." index="6"]
+position = Vector2(1377, -196)
+texture = ExtResource("22_s5oq7")
+
+[node name="Photo4" type="Sprite2D" parent="." index="7"]
+z_index = -2
+position = Vector2(1959, -875)
+rotation = -3.14159
+texture = ExtResource("22_mgrus")
+
+[node name="Photo7" type="Sprite2D" parent="." index="8"]
+z_index = -2
+position = Vector2(3193, -857)
+rotation = -3.14159
+texture = ExtResource("22_mgrus")
+
+[node name="Photo3" type="Sprite2D" parent="." index="9"]
+z_index = -2
+position = Vector2(1027, -851)
+rotation = -3.14159
+texture = ExtResource("22_mgrus")
+
+[node name="Photo8" type="Sprite2D" parent="." index="10"]
+z_index = -2
+position = Vector2(-35, -737)
+rotation = -3.14159
+texture = ExtResource("22_mgrus")
+
+[node name="Photo2" type="Sprite2D" parent="." index="11"]
+z_index = -2
+position = Vector2(361, -198)
+texture = ExtResource("22_mgrus")
+
+[node name="Photo5" type="Sprite2D" parent="." index="12"]
+z_index = -2
+position = Vector2(1616, -198)
+texture = ExtResource("22_mgrus")
+
+[node name="Photo6" type="Sprite2D" parent="." index="13"]
+z_index = -2
+position = Vector2(2421, -281)
+texture = ExtResource("22_mgrus")
