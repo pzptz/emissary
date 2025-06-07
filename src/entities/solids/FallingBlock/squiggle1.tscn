@@ -3,10 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://7o66w3vv5r2u" path="res://src/entities/solids/FallingBlock/falling_block.tscn" id="1_0vxwi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0vxwi"]
-size = Vector2(63, 16)
+size = Vector2(64, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sxbff"]
-size = Vector2(31, 15)
+size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4itox"]
 size = Vector2(16, 16)
