@@ -169,49 +169,49 @@ frame_progress = 0.443177
 z_index = -2
 
 [node name="Untitled25" type="Sprite2D" parent="Background" index="0"]
-position = Vector2(575, -346)
+position = Vector2(45, -283)
 texture = ExtResource("14_80mfi")
 
 [node name="Untitled27" type="Sprite2D" parent="Background" index="1"]
-position = Vector2(568, 366)
+position = Vector2(38, 429)
 texture = ExtResource("16_kqf5a")
 hframes = 2
 frame = 1
 
 [node name="Untitled28" type="Sprite2D" parent="Background" index="2"]
-position = Vector2(569, 1066)
+position = Vector2(29, 1069)
 texture = ExtResource("16_kqf5a")
 hframes = 2
 frame = 1
 
 [node name="Untitled26" type="Sprite2D" parent="Background" index="3"]
-position = Vector2(1855, -346)
+position = Vector2(1323, -286)
 texture = ExtResource("14_80mfi")
 
 [node name="Untitled29" type="Sprite2D" parent="Background" index="4"]
-position = Vector2(1848, 366)
+position = Vector2(1316, 426)
 texture = ExtResource("16_kqf5a")
 hframes = 2
 frame = 1
 
 [node name="Untitled30" type="Sprite2D" parent="Background" index="5"]
-position = Vector2(1849, 1066)
+position = Vector2(1307, 1066)
 texture = ExtResource("16_kqf5a")
 hframes = 2
 frame = 1
 
 [node name="Untitled31" type="Sprite2D" parent="Background" index="6"]
-position = Vector2(3135, -346)
+position = Vector2(2603, -286)
 texture = ExtResource("14_80mfi")
 
 [node name="Untitled32" type="Sprite2D" parent="Background" index="7"]
-position = Vector2(3128, 366)
+position = Vector2(2596, 426)
 texture = ExtResource("16_kqf5a")
 hframes = 2
 frame = 1
 
 [node name="Untitled33" type="Sprite2D" parent="Background" index="8"]
-position = Vector2(3129, 1066)
+position = Vector2(2587, 1066)
 texture = ExtResource("16_kqf5a")
 hframes = 2
 frame = 1
