@@ -10,7 +10,7 @@ public partial class Player : Actor{
   Camera2D camera;
   private Node _dialogic;
 
- public override void _Ready() {
+  public override void _Ready() {
     base._Ready();
     sprite = GetNode<Sprite2D>("Sprite2D");
     animation = GetNode<AnimationPlayer>("AnimationPlayer");
@@ -28,7 +28,7 @@ public partial class Player : Actor{
     // Just print debug info, don't do any spawning
     GD.Print($"LevelTransition.loadFromSave: {LevelTransition.loadFromSave}");
     GD.Print($"LevelTransition.savedPlayerPosition: {LevelTransition.savedPlayerPosition}");
-}
+  }
   // Method to set the player position after spawn
   private void SetSavedPosition(Vector2 position)
   {
@@ -154,24 +154,24 @@ public partial class Player : Actor{
   void playSound(string filename) {
     AudioManager.PlaySfx($"{filename}.wav");
   }
-public void spawn(){
+  public void spawn(){
     // Check if we're loading from a save file first
     if (LevelTransition.loadFromSave) {
-        // Set position to the saved position instead of spawnpoint
-        wpos = LevelTransition.savedPlayerPosition;
-        
-        // IMPORTANT: Update the spawnpoint so future respawns use the loaded position
-        spawnpoint = LevelTransition.savedPlayerPosition;
-        
-        GD.Print($"spawn() called - setting position to saved position: {wpos}");
-        GD.Print($"Updated spawnpoint to: {spawnpoint}");
-        
-        // Reset the flag now that we've used it
-        LevelTransition.loadFromSave = false;
+      // Set position to the saved position instead of spawnpoint
+      wpos = LevelTransition.savedPlayerPosition;
+      
+      // IMPORTANT: Update the spawnpoint so future respawns use the loaded position
+      spawnpoint = LevelTransition.savedPlayerPosition;
+      
+      GD.Print($"spawn() called - setting position to saved position: {wpos}");
+      GD.Print($"Updated spawnpoint to: {spawnpoint}");
+      
+      // Reset the flag now that we've used it
+      LevelTransition.loadFromSave = false;
     } else {
-        // Normal spawn behavior when not loading from save
-        wpos = spawnpoint;
-        GD.Print("Spawn at " + wpos);
+      // Normal spawn behavior when not loading from save
+      wpos = spawnpoint;
+      GD.Print("Spawn at " + wpos);
     }
     
     // Common spawn logic for both cases
