@@ -196,56 +196,64 @@ public partial class MainMenu : Control
         }
     }
 
-private void OnLoadSavePressed()
-{
-    GD.Print("OnLoadSavePressed called");
-    var saveManager = new SaveManager();
-    if (saveManager.HasSaveFile)
+    private async void OnLoadSavePressed()
     {
-        GD.Print("Save file found, loading data");
-        var saveData = saveManager.LoadGame();
-        if (saveData != null)
+        GD.Print("OnLoadSavePressed called");
+        var saveManager = new SaveManager();
+        if (saveManager.HasSaveFile)
         {
-                GodotObject dialogicVariables = (GodotObject)_dialogic.Get("VAR");
-            dialogicVariables.Call("set_variable", "talked_to_anna", saveData.TalkedToAnna);
-
-
-            
-            // Set LevelTransition variables 
-                LevelTransition.savedPlayerPosition = saveData.PlayerPosition;
-            LevelTransition.loadFromSave = true;
-            
-            GD.Print($"Loaded save data: Level path {saveData.LevelPath}, Position {saveData.PlayerPosition}");
-            GD.Print($"Set LevelTransition.savedPlayerPosition = {saveData.PlayerPosition}");
-            GD.Print($"Set LevelTransition.loadFromSave = {LevelTransition.loadFromSave}");
-            
-            AudioManager.PlaySfx("click.wav");
-            
-            // Instead of loading the level directly, go back to main.tscn
-            // and let it handle the level loading properly
-            if (!string.IsNullOrEmpty(saveData.LevelPath))
+            GD.Print("Save file found, loading data");
+            var saveData = saveManager.LoadGame();
+            if (saveData != null)
             {
-                // Store the level to load in a static variable
-                LevelTransition.nextLevel = ResourceLoader.Load<PackedScene>(saveData.LevelPath);
+                // Set Dialogic variables
+                GodotObject dialogicVariables = (GodotObject)_dialogic.Get("VAR");
+                dialogicVariables.Call("set_variable", "talked_to_anna", saveData.TalkedToAnna);
                 
-                GD.Print($"Going to main scene to load: {saveData.LevelPath}");
-                GetTree().ChangeSceneToFile("res://src/engine/main.tscn");
+                // Set LevelTransition variables 
+                LevelTransition.savedPlayerPosition = saveData.PlayerPosition;
+                LevelTransition.loadFromSave = true;
+                
+                GD.Print($"Loaded save data: Level path {saveData.LevelPath}, Position {saveData.PlayerPosition}");
+                GD.Print($"Set LevelTransition.savedPlayerPosition = {saveData.PlayerPosition}");
+                GD.Print($"Set LevelTransition.loadFromSave = {LevelTransition.loadFromSave}");
+                
+                AudioManager.PlaySfx("click.wav");
+                
+                // Load the saved level using GameManager
+                if (!string.IsNullOrEmpty(saveData.LevelPath) && GameManager.Instance != null)
+                {
+                    // Load the level scene
+                    var levelScene = ResourceLoader.Load<PackedScene>(saveData.LevelPath);
+                    if (levelScene != null)
+                    {
+                        // Hide the main menu
+                        Visible = false;
+                        
+                        // Load the level through GameManager (which will create/show Main)
+                        await GameManager.Instance.LoadLevel(levelScene);
+                    }
+                    else
+                    {
+                        GD.PrintErr($"Failed to load level scene: {saveData.LevelPath}");
+                    }
+                }
+                else
+                {
+                    GD.PrintErr("Saved LevelPath is empty or GameManager is null!");
+                }
             }
             else
             {
-                GD.PrintErr("Saved LevelPath is empty! Cannot load scene.");
+                GD.PrintErr("Failed to load save data");
             }
         }
         else
         {
-            GD.PrintErr("Failed to load save data");
+            GD.Print("No save file found");
         }
     }
-    else
-    {
-        GD.Print("No save file found");
-    }
-}
+
     private void OnOptionsPressed()
     {
         // Slide to options
