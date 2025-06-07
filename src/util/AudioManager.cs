@@ -80,16 +80,24 @@ public partial class AudioManager : Node
         }
     }
 
+    private static bool _isLevel2 = false;
+
     private void OnMusicFinished()
     {
         if (MusicLooping)
         {
-            // Play a different random track
-            PlayMusic();
+            if (_isLevel2)
+            {
+                // Replay the same custom track
+                _musicPlayer.Play();
+            }
+            else
+            {
+                // Play a different random track from normal rotation
+                PlayMusic();
+            }
         }
     }
-
-    private static bool _isLevel2 = false;
 
     public static void PlayMusic(string specificTrack = null)
     {
