@@ -68,7 +68,7 @@ layout_mode = 2
 [node name="OptionsMain" type="Button" parent="OptionsScreen"]
 layout_mode = 2
 theme = ExtResource("3_ww1cn")
-text = "Main Menu"
+text = "   Save and Return to Menu   "
 
 [node name="MappingScreen" type="Control" parent="." node_paths=PackedStringArray("actionList")]
 layout_mode = 1

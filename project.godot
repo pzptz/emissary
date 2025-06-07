@@ -20,6 +20,7 @@ config/icon="uid://bsnxxxg2xmllp"
 Dialogic="*res://addons/dialogic/Core/DialogicGameHandler.gd"
 AudioManager="*res://src/util/AudioManager.cs"
 SignalBus="*res://src/util/SignalBus.cs"
+SaveLoader="*res://src/SaveSystem/SaveLoader.cs"
 GameManager="*res://src/util/GameManager.cs"
 
 [dialogic]
@@ -95,6 +96,10 @@ window/stretch/scale_mode="integer"
 [dotnet]
 
 project/assembly_name="wax"
+
+[editor]
+
+version_control/autoload_on_startup=true
 
 [editor_plugins]
 

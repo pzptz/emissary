@@ -25,9 +25,12 @@ public partial class Main : Node2D
   private Control pauseMenu;
   private bool isPaused = false;
 
-  public override void _Ready()
+  public override async void _Ready()
   {
     base._Ready();
+    
+    if (instance == null) instance = this;
+    else GD.PushError("bad bad bad bad engine is not unique");
 
     ProcessMode = ProcessModeEnum.Always;
   
@@ -51,20 +54,47 @@ public partial class Main : Node2D
     transitionScreen = transitionScreenScene.Instantiate() as TransitionScreen;
     AddChild(transitionScreen);
     
+    // Add SaveManager node
+    var saveManager = new SaveManager();
+    saveManager.Name = "SaveManager";
+    AddChild(saveManager);
+    
+    // Add NotificationManager for save/load messages
+    var notificationManager = new NotificationManager();
+    notificationManager.Name = "NotificationManager";
+    AddChild(notificationManager);
+
     if (GameManager.Instance != null)
     {
-        GameManager.Instance.SetMainInstance(this);
+      GameManager.Instance.SetMainInstance(this);
     }
     
     // Load first level when pressing play
     if (GameManager.Instance == null || GameManager.Instance.GetMainInstance() == null)
     {
+      // Check if we're loading from save (either SaveLoader or LevelTransition)
+      if (SaveLoader.ShouldLoadSave())
+      {
+        GD.Print("Main._Ready: Loading from SaveLoader");
+        GD.Print($"Saved player position: {SaveLoader.GetSavedPosition()}");
+        await SetLevel(firstlevel);
+      }
+      else if (LevelTransition.nextLevel != null)
+      {
+        // Loading a specific level (from save file)
+        GD.Print("Main._Ready: Loading specific level from save");
+        await SetLevel(LevelTransition.nextLevel);
+        // Clear it so it doesn't interfere with normal transitions
+        LevelTransition.nextLevel = null;
+      }
+      else
+      {
+        // Normal game start
+        GD.Print("Main._Ready: Normal game start");
         LevelTransition.nextSpawnpointName = firstspawnpointname;
-        SetLevel(firstlevel);
+        await SetLevel(firstlevel);
+      }
     }
-
-    if (instance == null) instance = this;
-    else GD.PushError("bad bad bad bad engine is not unique");
 
     // Create a CanvasLayer for UI elements
     var uiLayer = new CanvasLayer();
@@ -145,7 +175,7 @@ public partial class Main : Node2D
 
   public void ClearCurrentLevel()
   {
-      currentLevel = null;
+    currentLevel = null;
   }
 
   public async Task SetLevel(PackedScene s)

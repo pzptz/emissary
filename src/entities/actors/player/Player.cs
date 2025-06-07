@@ -17,11 +17,74 @@ public partial class Player : Actor{
     camera = GetNode<Camera2D>("Camera2D");
     _dialogic = GetNode("/root/Dialogic");
     _dialogic.Connect("timeline_ended", Callable.From(_onTimelineEnded));
-    _dialogic.ProcessMode = ProcessModeEnum.Always; // TODO: Move this somewhere that makes more sense but still runs everywhere
+    _dialogic.ProcessMode = ProcessModeEnum.Always;
     SignalBus.SafeConnect(
       SignalBus.SignalName.PlayerDeath,
       Callable.From(Die)
     );
+    
+    AddToGroup("Player");
+    
+    // Just print debug info, don't do any spawning
+    GD.Print($"LevelTransition.loadFromSave: {LevelTransition.loadFromSave}");
+    GD.Print($"LevelTransition.savedPlayerPosition: {LevelTransition.savedPlayerPosition}");
+  }
+  // Method to set the player position after spawn
+  private void SetSavedPosition(Vector2 position)
+  {
+    // Set the player position to the saved position
+    GlobalPosition = position;
+    GD.Print($"Player position set to saved position (deferred): {GlobalPosition}");
+    camera.ResetSmoothing();
+  }
+
+  // Method to show the load notification after a delay
+  private void ShowLoadNotification()
+  {
+    // Create our own notification directly without using NotificationManager
+    try
+    {
+      if (IsInstanceValid(this))
+      {
+        GD.Print("Showing load notification directly");
+        
+        // Create a CanvasLayer to ensure the notification displays on top
+        var canvasLayer = new CanvasLayer();
+        canvasLayer.Layer = 100; // High layer to be on top
+        AddChild(canvasLayer);
+        
+        // Create a new notification label
+        var label = new Label();
+        label.Text = "Game loaded successfully!";
+        label.HorizontalAlignment = HorizontalAlignment.Center;
+        label.VerticalAlignment = VerticalAlignment.Center;
+        label.Size = new Vector2(400, 50);
+        label.Position = new Vector2(GetViewport().GetVisibleRect().Size.X / 2 - 200, 50);
+        label.Modulate = new Color(1, 1, 1, 0);
+        
+        canvasLayer.AddChild(label);
+        
+        // Fade in
+        var tween = CreateTween();
+        tween.TweenProperty(label, "modulate", new Color(1, 1, 1, 1), 0.5f);
+        
+        // Wait
+        tween.TweenInterval(2.0f);
+        
+        // Fade out and remove
+        tween.TweenProperty(label, "modulate", new Color(1, 1, 1, 0), 0.5f);
+        tween.TweenCallback(Callable.From(() => {
+          if (IsInstanceValid(canvasLayer))
+          {
+            canvasLayer.QueueFree();
+          }
+        }));
+      }
+    }
+    catch (Exception ex)
+    {
+      GD.PrintErr($"Error in ShowLoadNotification: {ex.Message}");
+    }
   }
 
   static FloatRect normalHitbox = new FloatRect(-4,-20,8,20);
@@ -91,9 +154,27 @@ public partial class Player : Actor{
   void playSound(string filename) {
     AudioManager.PlaySfx($"{filename}.wav");
   }
-
   public void spawn(){
-		wpos = spawnpoint;
+    // Check if we're loading from a save file first
+    if (LevelTransition.loadFromSave) {
+      // Set position to the saved position instead of spawnpoint
+      wpos = LevelTransition.savedPlayerPosition;
+      
+      // IMPORTANT: Update the spawnpoint so future respawns use the loaded position
+      spawnpoint = LevelTransition.savedPlayerPosition;
+      
+      GD.Print($"spawn() called - setting position to saved position: {wpos}");
+      GD.Print($"Updated spawnpoint to: {spawnpoint}");
+      
+      // Reset the flag now that we've used it
+      LevelTransition.loadFromSave = false;
+    } else {
+      // Normal spawn behavior when not loading from save
+      wpos = spawnpoint;
+      GD.Print("Spawn at " + wpos);
+    }
+    
+    // Common spawn logic for both cases
     speed = Vector2.Zero;
     jumpControlSpeed = 0;
     jumpControlTimer = 0f;
