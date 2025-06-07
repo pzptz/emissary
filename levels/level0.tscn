@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=4 uid="uid://dc56xupdlr6fr"]
+[gd_scene load_steps=22 format=4 uid="uid://dc56xupdlr6fr"]
 
 [ext_resource type="PackedScene" uid="uid://dpopfem372tgu" path="res://src/level/level.tscn" id="1_7d4te"]
 [ext_resource type="PackedScene" uid="uid://3whayu07f0y" path="res://src/entities/spawnpoints/spawnpoint.tscn" id="2_ajdjh"]
@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://b54lk25siqksa" path="res://src/entities/playercolliders/leveltransitions/level_transition.tscn" id="14_ajdjh"]
 [ext_resource type="PackedScene" uid="uid://b346oa7n61pw1" path="res://src/narrative/dialogue_trigger.tscn" id="14_ugd16"]
 [ext_resource type="Resource" uid="uid://bdl553i1f5raf" path="res://dialogue/level0-decision.dtl" id="15_kfpmd"]
+[ext_resource type="Texture2D" uid="uid://8fa5y45rgtx8" path="res://assets/Untitled 40.png" id="18_7eqg7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4kw1h"]
 texture = ExtResource("5_sqr8h")
@@ -180,3 +181,15 @@ tile_map_data = PackedByteArray("AAANAAAAAgAFAAEAAAANAAEAAgAFAAEAAAANAAIAAgAFAAE
 tile_set = SubResource("TileSet_cxy21")
 
 [node name="TileSolid" parent="Narrative/Phase1/TileMapLayer" index="0" instance=ExtResource("6_f0j6g")]
+
+[node name="Untitled40" type="Sprite2D" parent="." index="6"]
+show_behind_parent = true
+z_index = -1
+position = Vector2(481, -341)
+texture = ExtResource("18_7eqg7")
+
+[node name="Untitled41" type="Sprite2D" parent="." index="7"]
+show_behind_parent = true
+z_index = -1
+position = Vector2(1657, -343)
+texture = ExtResource("18_7eqg7")

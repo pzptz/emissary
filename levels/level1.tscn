@@ -24,8 +24,8 @@
 [ext_resource type="PackedScene" uid="uid://biqt8xljv32gq" path="res://src/entities/solids/OneWayPlatform/one_way_platform_10_wide.tscn" id="23_53hnx"]
 [ext_resource type="PackedScene" uid="uid://3i501lkb3sd5" path="res://src/entities/solids/OneWayPlatform/one_way_platform_6_wide.tscn" id="23_mxqdg"]
 [ext_resource type="PackedScene" uid="uid://b4k6h7oc2vwca" path="res://src/narrative/conversationalist.tscn" id="24_wieee"]
-[ext_resource type="Resource" uid="uid://fl1enxhrk21d" path="res://dialogue/level1-building-sign.dtl" id="25_7yq2r"]
-[ext_resource type="Texture2D" uid="uid://ba84eajjnaikn" path="res://assets/sign.png" id="26_7yq2r"]
+[ext_resource type="Resource" path="res://dialogue/level1-building-sign.dtl" id="25_7yq2r"]
+[ext_resource type="Texture2D" uid="uid://be87c2taadnj5" path="res://assets/Untitled 42.png" id="26_wieee"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8bcou"]
 texture = ExtResource("5_8hd6v")
@@ -262,18 +262,28 @@ position = Vector2(-77, -33)
 
 [node name="Checkpoint" parent="." index="9" instance=ExtResource("17_ls4ot")]
 position = Vector2(272, -82)
+openAnimation = null
+closedAnimation = null
 
 [node name="Checkpoint2" parent="." index="10" instance=ExtResource("17_ls4ot")]
 position = Vector2(680, -98)
+openAnimation = null
+closedAnimation = null
 
 [node name="Checkpoint3" parent="." index="11" instance=ExtResource("17_ls4ot")]
 position = Vector2(1920, -177)
+openAnimation = null
+closedAnimation = null
 
 [node name="Checkpoint4" parent="." index="12" instance=ExtResource("17_ls4ot")]
 position = Vector2(2114, 125)
+openAnimation = null
+closedAnimation = null
 
 [node name="Checkpoint5" parent="." index="13" instance=ExtResource("17_ls4ot")]
 position = Vector2(2688, 94)
+openAnimation = null
+closedAnimation = null
 
 [node name="Checkpoint6" parent="." index="14" instance=ExtResource("17_ls4ot")]
 position = Vector2(2390, -79)
@@ -422,9 +432,13 @@ shape = SubResource("RectangleShape2D_yn1es")
 
 [node name="Checkpoint7" parent="." index="18" instance=ExtResource("17_ls4ot")]
 position = Vector2(2688, -322)
+openAnimation = null
+closedAnimation = null
 
 [node name="Checkpoint8" parent="." index="19" instance=ExtResource("17_ls4ot")]
 position = Vector2(2018, -529)
+openAnimation = null
+closedAnimation = null
 
 [node name="OneWayPlatformTrigger" parent="." index="20" node_paths=PackedStringArray("platforms") instance=ExtResource("13_tx362")]
 position = Vector2(2025, -540)
@@ -436,6 +450,8 @@ platforms = [NodePath("../OneWayPlatforms/OneWayPlatform_10wide")]
 
 [node name="Checkpoint9" parent="." index="22" instance=ExtResource("17_ls4ot")]
 position = Vector2(544, -529)
+openAnimation = null
+closedAnimation = null
 
 [node name="Narrative" type="Node2D" parent="." index="23" node_paths=PackedStringArray("phase1")]
 script = ExtResource("15_w7ck5")
@@ -630,7 +646,6 @@ texture = ExtResource("18_tx362")
 [node name="MetalBushTop21" type="Sprite2D" parent="DecorSprites" index="37"]
 position = Vector2(1482, -618)
 rotation = 1.5708
-scale = Vector2(1, 1)
 texture = ExtResource("19_l7nqg")
 
 [node name="MetalBushTop22" type="Sprite2D" parent="DecorSprites" index="38"]
@@ -651,7 +666,6 @@ texture = ExtResource("18_tx362")
 [node name="MetalBushTop26" type="Sprite2D" parent="DecorSprites" index="41"]
 position = Vector2(1115, -609.5)
 rotation = 1.5708
-scale = Vector2(1, 1)
 texture = ExtResource("19_l7nqg")
 
 [node name="MetalBushTop27" type="Sprite2D" parent="DecorSprites" index="42"]
@@ -801,5 +815,28 @@ delay = 1.0
 position = Vector2(1819, -184)
 timeline = ExtResource("25_7yq2r")
 
-[node name="Sprite2D" type="Sprite2D" parent="Conversationalist" index="1"]
-texture = ExtResource("26_7yq2r")
+[node name="Sprite2D" type="Sprite2D" parent="." index="28"]
+show_behind_parent = true
+z_index = -1
+position = Vector2(528, -300)
+texture = ExtResource("26_wieee")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." index="29"]
+show_behind_parent = true
+z_index = -1
+position = Vector2(1884, -207)
+scale = Vector2(1.11641, 1.1625)
+texture = ExtResource("26_wieee")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." index="30"]
+show_behind_parent = true
+z_index = -1
+position = Vector2(3300, -203)
+scale = Vector2(1.11641, 1.1625)
+texture = ExtResource("26_wieee")
+
+[node name="Sprite2D4" type="Sprite2D" parent="." index="31"]
+show_behind_parent = true
+z_index = -1
+position = Vector2(-718, -304)
+texture = ExtResource("26_wieee")
