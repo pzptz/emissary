@@ -105,20 +105,15 @@ position = Vector2(-789, -340)
 [node name="Player" parent="." index="2" instance=ExtResource("5_603nu")]
 position = Vector2(-782, -349)
 
-[node name="Checkpoint" parent="." index="3" instance=ExtResource("6_yhqt0")]
-position = Vector2(959, 26)
-openAnimation = null
-closedAnimation = null
-
-[node name="Lo" type="Sprite2D" parent="." index="4"]
+[node name="Lo" type="Sprite2D" parent="." index="3"]
 position = Vector2(489, 67)
 texture = ExtResource("7_6nhtu")
 
-[node name="Lo2" type="Sprite2D" parent="." index="5"]
+[node name="Lo2" type="Sprite2D" parent="." index="4"]
 position = Vector2(1330, 274)
 texture = ExtResource("8_8qhh5")
 
-[node name="Hazard" parent="." index="6" instance=ExtResource("9_42c2n")]
+[node name="Hazard" parent="." index="5" instance=ExtResource("9_42c2n")]
 position = Vector2(51, 213)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Hazard" index="2"]
@@ -141,7 +136,7 @@ shape = SubResource("RectangleShape2D_ng8td")
 position = Vector2(1422.12, 238.5)
 shape = SubResource("RectangleShape2D_6vgsa")
 
-[node name="LevelTransition" parent="." index="7" instance=ExtResource("10_mvy2i")]
+[node name="LevelTransition" parent="." index="6" instance=ExtResource("10_mvy2i")]
 position = Vector2(1919, 257)
 nextLevelPath = "res://levels/level4-1.tscn"
 spawnpointName = "SpawnpointLeft"
@@ -150,15 +145,10 @@ spawnpointName = "SpawnpointLeft"
 position = Vector2(0, -58.5)
 shape = SubResource("RectangleShape2D_6e8er")
 
-[node name="SpawnpointRight" parent="." index="8" instance=ExtResource("4_prlyw")]
+[node name="SpawnpointRight" parent="." index="7" instance=ExtResource("4_prlyw")]
 position = Vector2(1855, 299)
 
-[node name="Checkpoint2" parent="." index="9" instance=ExtResource("6_yhqt0")]
-position = Vector2(1503, 229)
-openAnimation = null
-closedAnimation = null
-
-[node name="Bigzoom" parent="." index="10" instance=ExtResource("12_eastb")]
+[node name="Bigzoom" parent="." index="8" instance=ExtResource("12_eastb")]
 position = Vector2(100, -98)
 offset = Vector2(100, 0)
 zoom = 0.5
@@ -175,7 +165,7 @@ shape = SubResource("RectangleShape2D_bdua7")
 position = Vector2(854, 123)
 shape = SubResource("RectangleShape2D_bdua7")
 
-[node name="Reset" parent="." index="11" instance=ExtResource("12_eastb")]
+[node name="Reset" parent="." index="9" instance=ExtResource("12_eastb")]
 position = Vector2(100, -98)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Reset" index="0"]
@@ -194,11 +184,11 @@ shape = SubResource("RectangleShape2D_woa5j")
 position = Vector2(-668, -272)
 shape = SubResource("RectangleShape2D_woa5j")
 
-[node name="FallingBlock2" parent="." index="12" instance=ExtResource("13_bdua7")]
+[node name="FallingBlock2" parent="." index="10" instance=ExtResource("13_bdua7")]
 position = Vector2(-492, -277)
 maxspeed = 200.0
 
-[node name="Startzoom" parent="." index="13" instance=ExtResource("12_eastb")]
+[node name="Startzoom" parent="." index="11" instance=ExtResource("12_eastb")]
 position = Vector2(-521, -367)
 offset = Vector2(90, 50)
 
@@ -206,33 +196,37 @@ offset = Vector2(90, 50)
 position = Vector2(-5, -4)
 shape = SubResource("RectangleShape2D_nunpu")
 
-[node name="FallingBlock" parent="." index="14" instance=ExtResource("13_woa5j")]
+[node name="FallingBlock" parent="." index="12" instance=ExtResource("13_woa5j")]
 position = Vector2(-673, -400)
 maxspeed = 200.0
 
-[node name="Checkpoint3" parent="." index="15" instance=ExtResource("6_yhqt0")]
-position = Vector2(114, -85)
-openAnimation = null
-closedAnimation = null
-
-[node name="Conversationalist3" parent="." index="16" instance=ExtResource("14_86cxf")]
+[node name="Conversationalist3" parent="." index="13" instance=ExtResource("14_86cxf")]
 position = Vector2(1537, 232)
 timeline = ExtResource("19_x4bi7")
 
 [node name="Sprite2D" type="Sprite2D" parent="Conversationalist3" index="1"]
 texture = ExtResource("18_x4bi7")
 
-[node name="Conversationalist2" parent="." index="17" instance=ExtResource("14_86cxf")]
+[node name="Conversationalist2" parent="." index="14" instance=ExtResource("14_86cxf")]
 position = Vector2(215, -40)
 timeline = ExtResource("17_ujuxh")
 
 [node name="Sprite2D" type="Sprite2D" parent="Conversationalist2" index="1"]
 texture = ExtResource("18_x4bi7")
 
-[node name="Conversationalist" parent="." index="18" instance=ExtResource("14_86cxf")]
+[node name="Conversationalist" parent="." index="15" instance=ExtResource("14_86cxf")]
 position = Vector2(-719, -367)
 timeline = ExtResource("15_86cxf")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Conversationalist" index="1"]
 position = Vector2(3, -1)
 sprite_frames = SubResource("SpriteFrames_x4bi7")
+
+[node name="Checkpoint3" parent="." index="16" instance=ExtResource("6_yhqt0")]
+position = Vector2(117, -85)
+
+[node name="Checkpoint" parent="." index="17" instance=ExtResource("6_yhqt0")]
+position = Vector2(962, 4)
+
+[node name="Checkpoint2" parent="." index="18" instance=ExtResource("6_yhqt0")]
+position = Vector2(1503, 217)
