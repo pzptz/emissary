@@ -220,7 +220,7 @@ size = Vector2(95, 60)
 [node name="Level" instance=ExtResource("1_pdpul")]
 
 [node name="Player" parent="." index="0" instance=ExtResource("3_045es")]
-position = Vector2(2135, 92)
+position = Vector2(-63, -37)
 
 [node name="TileMapLayer_decor_offset" type="TileMapLayer" parent="." index="1"]
 position = Vector2(0, 6)
