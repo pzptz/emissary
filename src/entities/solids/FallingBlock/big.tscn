@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=4 uid="uid://3jaa56h48jbd"]
+
+[ext_resource type="PackedScene" uid="uid://7o66w3vv5r2u" path="res://src/entities/solids/FallingBlock/falling_block.tscn" id="1_75vxp"]
+[ext_resource type="Texture2D" uid="uid://cmkdcnfyc3r06" path="res://assets/conveyor.png" id="2_pcve5"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kxp68"]
+texture = ExtResource("2_pcve5")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+3:0/0 = 0
+3:1/0 = 0
+3:2/0 = 0
+3:3/0 = 0
+2:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_bb1cu"]
+sources/0 = SubResource("TileSetAtlasSource_kxp68")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_75vxp"]
+size = Vector2(80, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pcve5"]
+size = Vector2(31, 16)
+
+[node name="FallingBlock" instance=ExtResource("1_75vxp")]
+
+[node name="TileMapLayer" parent="." index="0"]
+tile_map_data = PackedByteArray("AAAAAAAAAAADAAAAAAABAAAAAAABAAEAAAACAAAAAAABAAMAAAAAAP//AAACAAMAAAABAP//AAADAAIAAAADAAAAAAAAAAMAAAAEAAAAAAADAAMAAAA=")
+tile_set = SubResource("TileSet_bb1cu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="1"]
+position = Vector2(40, 8)
+shape = SubResource("RectangleShape2D_75vxp")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." index="2"]
+position = Vector2(16.5, -8)
+shape = SubResource("RectangleShape2D_pcve5")
