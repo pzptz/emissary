@@ -1,4 +1,4 @@
-[gd_scene load_steps=63 format=4 uid="uid://bv1clqwyy0uai"]
+[gd_scene load_steps=64 format=4 uid="uid://bv1clqwyy0uai"]
 
 [ext_resource type="PackedScene" uid="uid://dpopfem372tgu" path="res://src/level/level.tscn" id="1_pdpul"]
 [ext_resource type="PackedScene" uid="uid://3whayu07f0y" path="res://src/entities/spawnpoints/spawnpoint.tscn" id="2_8hd6v"]
@@ -214,10 +214,13 @@ size = Vector2(29, 70)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yn1es"]
 size = Vector2(55, 47)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3612o"]
+size = Vector2(95, 60)
+
 [node name="Level" instance=ExtResource("1_pdpul")]
 
 [node name="Player" parent="." index="0" instance=ExtResource("3_045es")]
-position = Vector2(-44, -33)
+position = Vector2(2135, 92)
 
 [node name="TileMapLayer_decor_offset" type="TileMapLayer" parent="." index="1"]
 position = Vector2(0, 6)
@@ -261,22 +264,22 @@ shape = SubResource("RectangleShape2D_jq2cn")
 position = Vector2(-77, -33)
 
 [node name="Checkpoint" parent="." index="9" instance=ExtResource("17_ls4ot")]
-position = Vector2(272, -82)
+position = Vector2(273, -91)
 
 [node name="Checkpoint2" parent="." index="10" instance=ExtResource("17_ls4ot")]
-position = Vector2(680, -98)
+position = Vector2(680, -104)
 
 [node name="Checkpoint3" parent="." index="11" instance=ExtResource("17_ls4ot")]
-position = Vector2(1920, -177)
+position = Vector2(1920, -186)
 
 [node name="Checkpoint4" parent="." index="12" instance=ExtResource("17_ls4ot")]
-position = Vector2(2114, 125)
+position = Vector2(2116, 118)
 
 [node name="Checkpoint5" parent="." index="13" instance=ExtResource("17_ls4ot")]
-position = Vector2(2688, 94)
+position = Vector2(2688, 83)
 
 [node name="Checkpoint6" parent="." index="14" instance=ExtResource("17_ls4ot")]
-position = Vector2(2390, -79)
+position = Vector2(2392, -79)
 
 [node name="LevelTransition2" parent="." index="15" instance=ExtResource("13_8bcou")]
 position = Vector2(3338, -146)
@@ -421,18 +424,22 @@ position = Vector2(1726.5, -478.5)
 shape = SubResource("RectangleShape2D_yn1es")
 
 [node name="Checkpoint7" parent="." index="18" instance=ExtResource("17_ls4ot")]
-position = Vector2(2688, -322)
+position = Vector2(2688, -335)
 
 [node name="Checkpoint8" parent="." index="19" instance=ExtResource("17_ls4ot")]
-position = Vector2(2018, -529)
+position = Vector2(2017, -540)
 
 [node name="OneWayPlatformTrigger" parent="." index="20" node_paths=PackedStringArray("platforms") instance=ExtResource("13_tx362")]
 position = Vector2(2025, -540)
 platforms = [NodePath("../OneWayPlatforms/OneWayPlatform_6wide2"), NodePath("../OneWayPlatforms/OneWayPlatform_6wide3"), NodePath("../OneWayPlatforms/OneWayPlatform_6wide4")]
 
 [node name="OneWayPlatformTrigger2" parent="." index="21" node_paths=PackedStringArray("platforms") instance=ExtResource("13_tx362")]
-position = Vector2(2118, 97)
+position = Vector2(2118, 96)
 platforms = [NodePath("../OneWayPlatforms/OneWayPlatform_10wide")]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="OneWayPlatformTrigger2" index="1"]
+position = Vector2(-22.5, 3)
+shape = SubResource("RectangleShape2D_3612o")
 
 [node name="Checkpoint9" parent="." index="22" instance=ExtResource("17_ls4ot")]
 position = Vector2(544, -529)

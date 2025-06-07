@@ -1,15 +1,18 @@
-[gd_scene load_steps=5 format=4 uid="uid://c77j3b621bryr"]
+[gd_scene load_steps=6 format=4 uid="uid://c77j3b621bryr"]
 
 [ext_resource type="PackedScene" uid="uid://7o66w3vv5r2u" path="res://src/entities/solids/FallingBlock/falling_block.tscn" id="1_0vxwi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0vxwi"]
-size = Vector2(64, 16)
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7qhge"]
+size = Vector2(32, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sxbff"]
-size = Vector2(32, 16)
+size = Vector2(16, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4itox"]
-size = Vector2(16, 16)
+size = Vector2(16, 48)
 
 [node name="FallingBlock" instance=ExtResource("1_0vxwi")]
 
@@ -17,13 +20,17 @@ size = Vector2(16, 16)
 tile_map_data = PackedByteArray("AAAAAAAAAAADAAAAAAABAAAAAAABAAIAAAACAAAAAAABAAIAAAADAAAAAAACAAMAAAADAP//AAADAAEAAAADAAEAAAADAAEAAAAEAP//AAABAAIAAAA=")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." index="1"]
-position = Vector2(32, 8)
+position = Vector2(8, 8)
 shape = SubResource("RectangleShape2D_0vxwi")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="." index="2"]
-position = Vector2(64, -8)
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="." index="2"]
+position = Vector2(32, 5)
+shape = SubResource("RectangleShape2D_7qhge")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." index="3"]
+position = Vector2(72, -11)
 shape = SubResource("RectangleShape2D_sxbff")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="." index="3"]
-position = Vector2(56, 24)
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." index="4"]
+position = Vector2(56, 8)
 shape = SubResource("RectangleShape2D_4itox")
