@@ -183,11 +183,11 @@ tile_set = SubResource("TileSet_cxy21")
 [node name="TileSolid" parent="Narrative/Phase1/TileMapLayer" index="0" instance=ExtResource("6_f0j6g")]
 
 [node name="Untitled40" type="Sprite2D" parent="." index="6"]
-z_index = -1
+z_index = -2
 position = Vector2(481, -341)
 texture = ExtResource("18_7eqg7")
 
 [node name="Untitled41" type="Sprite2D" parent="." index="7"]
-z_index = -1
+z_index = -2
 position = Vector2(1657, -343)
 texture = ExtResource("18_7eqg7")

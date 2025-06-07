@@ -816,23 +816,23 @@ position = Vector2(1819, -184)
 timeline = ExtResource("25_7yq2r")
 
 [node name="Sprite2D" type="Sprite2D" parent="." index="28"]
-z_index = -1
+z_index = -2
 position = Vector2(528, -300)
 texture = ExtResource("26_wieee")
 
 [node name="Sprite2D2" type="Sprite2D" parent="." index="29"]
-z_index = -1
+z_index = -2
 position = Vector2(1884, -207)
 scale = Vector2(1.11641, 1.1625)
 texture = ExtResource("26_wieee")
 
 [node name="Sprite2D3" type="Sprite2D" parent="." index="30"]
-z_index = -1
+z_index = -3
 position = Vector2(3300, -203)
 scale = Vector2(1.11641, 1.1625)
 texture = ExtResource("26_wieee")
 
 [node name="Sprite2D4" type="Sprite2D" parent="." index="31"]
-z_index = -1
+z_index = -2
 position = Vector2(-718, -304)
 texture = ExtResource("26_wieee")
