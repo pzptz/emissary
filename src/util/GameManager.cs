@@ -9,7 +9,6 @@ public partial class GameManager : Node
     private Main mainInstance;
     private PackedScene mainMenuScene;
     private Control mainMenuInstance;
-    private CanvasLayer menuLayer;
     
     public override void _Ready()
     {
@@ -22,10 +21,6 @@ public partial class GameManager : Node
         _instance = this;
         ProcessMode = ProcessModeEnum.Always;
         
-        menuLayer = new CanvasLayer();
-        menuLayer.Name = "MenuLayer";
-        AddChild(menuLayer);
-        
         mainMenuScene = GD.Load<PackedScene>("res://src/ui/main_menu.tscn");
         CreateMainMenu();
     }
@@ -36,8 +31,10 @@ public partial class GameManager : Node
         {
             mainMenuInstance = mainMenuScene.Instantiate<Control>();
             mainMenuInstance.AddToGroup("main_menu");
-            menuLayer.AddChild(mainMenuInstance);
+            AddChild(mainMenuInstance);
             mainMenuInstance.Visible = true;
+            // Make sure MainMenu is shown on top
+            MoveChild(mainMenuInstance, GetChildCount() - 1);
         }
     }
     
@@ -57,6 +54,7 @@ public partial class GameManager : Node
         if (mainMenuInstance != null)
         {
             mainMenuInstance.Visible = false;
+            mainMenuInstance.ProcessMode = Node.ProcessModeEnum.Disabled;
         }
         
         // If Main doesn't exist, create it
@@ -141,9 +139,16 @@ public partial class GameManager : Node
             mainInstance.ClearCurrentLevel();
         }
         
-        if (mainMenuInstance != null) {
+        // Show MainMenu if it exists, or create it
+        if (mainMenuInstance != null)
+        {
             mainMenuInstance.Visible = true;
-        } else {
+            mainMenuInstance.ProcessMode = Node.ProcessModeEnum.Always;
+            // Ensure MainMenu is on top
+            MoveChild(mainMenuInstance, GetChildCount() - 1);
+        }
+        else
+        {
             CreateMainMenu();
         }
     }
@@ -153,6 +158,7 @@ public partial class GameManager : Node
         if (mainMenuInstance != null)
         {
             mainMenuInstance.Visible = false;
+            mainMenuInstance.ProcessMode = Node.ProcessModeEnum.Disabled;
         }
         
         if (mainInstance != null)
