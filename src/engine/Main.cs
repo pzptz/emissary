@@ -107,6 +107,7 @@ public partial class Main : Node2D
 
   public void SetPaused(bool paused)
   {
+    bool wasPaused = isPaused && GetTree().Paused;
     isPaused = paused;
 
     if (pauseMenu != null)
@@ -119,7 +120,7 @@ public partial class Main : Node2D
         GD.Print("Game paused");
         AudioManager.PlaySfx("pause.wav");
       }
-      else
+      else if (wasPaused)  // Only play unpause sound if we were actually paused
       {
         GD.Print("Game resumed");
         AudioManager.PlaySfx("unpause.wav");
