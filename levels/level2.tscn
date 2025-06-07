@@ -9,12 +9,12 @@
 [ext_resource type="PackedScene" uid="uid://0drstoi57yqn" path="res://src/entities/solids/TileSolid/tile_solid.tscn" id="6_x5c10"]
 [ext_resource type="PackedScene" uid="uid://b4k6h7oc2vwca" path="res://src/narrative/conversationalist.tscn" id="7_1nyjw"]
 [ext_resource type="Texture2D" uid="uid://ccj3p3mmr8kyw" path="res://assets/richard-assets/Untitled 26 copy.png" id="10_htjeo"]
-[ext_resource type="Resource" path="res://dialogue/buck-garden.dtl" id="10_io6vy"]
-[ext_resource type="Resource" path="res://dialogue/anna-garden-1.dtl" id="12_80mfi"]
+[ext_resource type="Resource" uid="uid://7fp48si6pfxi" path="res://dialogue/buck-garden.dtl" id="10_io6vy"]
+[ext_resource type="Resource" uid="uid://p0slo0udi5nq" path="res://dialogue/anna-garden-1.dtl" id="12_80mfi"]
 [ext_resource type="Texture2D" uid="uid://c2vxfseovo1uf" path="res://assets/Anna.png" id="12_io6vy"]
 [ext_resource type="Texture2D" uid="uid://de476q11pihwe" path="res://assets/richard-assets/Untitled 22 copy.png" id="13_kqf5a"]
 [ext_resource type="Texture2D" uid="uid://bv7rujk325csu" path="res://assets/richard-assets/Untitled 25.png" id="14_80mfi"]
-[ext_resource type="Resource" path="res://dialogue/cactus-garden1.dtl" id="14_axbad"]
+[ext_resource type="Resource" uid="uid://3q08g4ti1xb" path="res://dialogue/cactus-garden1.dtl" id="14_axbad"]
 [ext_resource type="Texture2D" uid="uid://dru736kbwhgf7" path="res://assets/richard-assets/Untitled 27.png" id="16_kqf5a"]
 [ext_resource type="Texture2D" uid="uid://bgtfgjorlxqpi" path="res://assets/tree1.png" id="18_fadqn"]
 [ext_resource type="Texture2D" uid="uid://dgn3hwnxl6j81" path="res://assets/tree2.png" id="19_snuqi"]
@@ -165,26 +165,53 @@ position = Vector2(4, -16)
 sprite_frames = SubResource("SpriteFrames_cxy21")
 frame_progress = 0.443177
 
-[node name="ParallaxBackground" type="ParallaxBackground" parent="." index="6"]
+[node name="Background" type="Node2D" parent="." index="6"]
+z_index = -2
 
-[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground" index="0"]
-motion_mirroring = Vector2(1280, 0)
-
-[node name="Untitled25" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer2" index="0"]
+[node name="Untitled25" type="Sprite2D" parent="Background" index="0"]
 position = Vector2(575, -346)
 texture = ExtResource("14_80mfi")
 
-[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" index="1"]
-motion_mirroring = Vector2(1280, 0)
-
-[node name="Untitled27" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" index="0"]
+[node name="Untitled27" type="Sprite2D" parent="Background" index="1"]
 position = Vector2(568, 366)
 texture = ExtResource("16_kqf5a")
 hframes = 2
 frame = 1
 
-[node name="Untitled28" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" index="1"]
+[node name="Untitled28" type="Sprite2D" parent="Background" index="2"]
 position = Vector2(569, 1066)
+texture = ExtResource("16_kqf5a")
+hframes = 2
+frame = 1
+
+[node name="Untitled26" type="Sprite2D" parent="Background" index="3"]
+position = Vector2(1855, -346)
+texture = ExtResource("14_80mfi")
+
+[node name="Untitled29" type="Sprite2D" parent="Background" index="4"]
+position = Vector2(1848, 366)
+texture = ExtResource("16_kqf5a")
+hframes = 2
+frame = 1
+
+[node name="Untitled30" type="Sprite2D" parent="Background" index="5"]
+position = Vector2(1849, 1066)
+texture = ExtResource("16_kqf5a")
+hframes = 2
+frame = 1
+
+[node name="Untitled31" type="Sprite2D" parent="Background" index="6"]
+position = Vector2(3135, -346)
+texture = ExtResource("14_80mfi")
+
+[node name="Untitled32" type="Sprite2D" parent="Background" index="7"]
+position = Vector2(3128, 366)
+texture = ExtResource("16_kqf5a")
+hframes = 2
+frame = 1
+
+[node name="Untitled33" type="Sprite2D" parent="Background" index="8"]
+position = Vector2(3129, 1066)
 texture = ExtResource("16_kqf5a")
 hframes = 2
 frame = 1
