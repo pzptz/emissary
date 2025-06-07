@@ -46,9 +46,9 @@ public partial class SaveManager : Node
             // Create a ConfigFile which is easier to work with than JSON
             var config = new ConfigFile();
             
-                    // Depending on the state of the visited anna flag we need either our first child or our second child enabled
-        GodotObject dialogicVariables = (GodotObject)_dialogic.Get("VAR");
-        bool talkedToAnna = (bool)dialogicVariables.Call("get_variable", "talked_to_anna");
+            // Depending on the state of the visited anna flag we need either our first child or our second child enabled
+            GodotObject dialogicVariables = (GodotObject)_dialogic.Get("VAR");
+            bool talkedToAnna = (bool)dialogicVariables.Call("get_variable", "talked_to_anna");
 
             // Store the level path and player position
             config.SetValue("SaveData", "LevelPath", levelPath);
@@ -67,7 +67,6 @@ public partial class SaveManager : Node
             
             GD.Print($"Game saved successfully: Level path {levelPath}, Position {playerPosition}");
             GD.Print($"HasSaveFile after save: {HasSaveFile}");
-            AudioManager.PlaySfx("click.wav");
             
             // No longer using NotificationManager for notifications
             // The notification is now handled by PauseMenu.ShowSaveNotification
@@ -106,7 +105,6 @@ public partial class SaveManager : Node
             float posX = (float)config.GetValue("SaveData", "PlayerPositionX", 0.0f).AsDouble();
             float posY = (float)config.GetValue("SaveData", "PlayerPositionY", 0.0f).AsDouble();
             bool talkedToAnna = (bool)config.GetValue("SaveData", "TalkedToAnna", false).AsBool(); 
-
             
             GD.Print($"Game loaded successfully: Level path {levelPath}, Position ({posX}, {posY})");
             
@@ -131,5 +129,4 @@ public class SaveData
     public string LevelPath { get; set; }
     public Vector2 PlayerPosition { get; set; }
     public bool TalkedToAnna { get; set; } 
-
 }
