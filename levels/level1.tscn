@@ -434,7 +434,7 @@ position = Vector2(2025, -540)
 platforms = [NodePath("../OneWayPlatforms/OneWayPlatform_6wide2"), NodePath("../OneWayPlatforms/OneWayPlatform_6wide3"), NodePath("../OneWayPlatforms/OneWayPlatform_6wide4")]
 
 [node name="OneWayPlatformTrigger2" parent="." index="21" node_paths=PackedStringArray("platforms") instance=ExtResource("13_tx362")]
-position = Vector2(2118, 96)
+position = Vector2(2102, 96)
 platforms = [NodePath("../OneWayPlatforms/OneWayPlatform_10wide")]
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="OneWayPlatformTrigger2" index="1"]
