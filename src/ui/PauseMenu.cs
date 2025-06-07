@@ -94,8 +94,6 @@ public partial class PauseMenu : Control
         }
         
         SignalBus.Instance?.EmitPlayerDeath();
-
-        AudioManager.Replay();
     }
 
     private void OnChangeMappingPressed()
@@ -122,7 +120,7 @@ public partial class PauseMenu : Control
             }
             
             GameManager.Instance.ShowMainMenu();
-            AudioManager.Replay();
+            AudioManager.PlayMusic();
         }
         else
         {
