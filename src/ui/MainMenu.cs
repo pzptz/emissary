@@ -189,6 +189,17 @@ public partial class MainMenu : Control
             Visible = false;
             var firstLevelScene = GD.Load<PackedScene>("res://levels/level0.tscn");
             await GameManager.Instance.LoadLevel(firstLevelScene, "default_spawn");
+
+            Node dialogic = GetNode("/root/Dialogic");
+            if (dialogic != null)
+            {
+                GodotObject dialogicVariables = (GodotObject)dialogic.Get("VAR");
+                dialogicVariables.Call("set_variable", "talked_to_anna", false);
+            }
+            else
+            {
+                GD.PrintErr("bad bad bad bad Dialogic not found");
+            }
         }
         else
         {
