@@ -45,7 +45,10 @@ directories/dtl_directory={
 "level0-phase2-blond": "res://dialogue/level0-phase2-blond.dtl",
 "level1-building-sign": "res://dialogue/level1-building-sign.dtl",
 "level1-earthquake-sign": "res://dialogue/level1-earthquake-sign.dtl",
-"level2-anna": "res://dialogue/level2-anna.dtl"
+"level2-anna": "res://dialogue/level2-anna.dtl",
+"level4-buck-grappling": "res://dialogue/level4-buck-grappling.dtl",
+"level4-sign-grapple1": "res://dialogue/level4-sign-grapple1.dtl",
+"level4-sign-grapple2": "res://dialogue/level4-sign-grapple2.dtl"
 }
 extensions_folder="res://addons/dialogic_additions"
 text/letter_speed=0.01

@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=4 uid="uid://c8s2ln0jl3lx2"]
+[gd_scene load_steps=34 format=4 uid="uid://c8s2ln0jl3lx2"]
 
 [ext_resource type="PackedScene" uid="uid://dpopfem372tgu" path="res://src/level/level.tscn" id="1_e3t7y"]
 [ext_resource type="Texture2D" uid="uid://kap6g6frw2ns" path="res://assets/16x_tilemap.png" id="2_6tnwa"]
@@ -13,6 +13,12 @@
 [ext_resource type="PackedScene" uid="uid://b4qmmhlomnapo" path="res://src/entities/playercolliders/CameraTrigger.tscn" id="12_eastb"]
 [ext_resource type="PackedScene" uid="uid://c7ptnkhq5cbme" path="res://src/entities/solids/FallingBlock/small.tscn" id="13_bdua7"]
 [ext_resource type="PackedScene" uid="uid://tsowfudya17f" path="res://src/entities/solids/FallingBlock/tall.tscn" id="13_woa5j"]
+[ext_resource type="PackedScene" uid="uid://b4k6h7oc2vwca" path="res://src/narrative/conversationalist.tscn" id="14_86cxf"]
+[ext_resource type="Resource" uid="uid://bx631tdi14ncr" path="res://dialogue/level4-buck-grappling.dtl" id="15_86cxf"]
+[ext_resource type="Texture2D" uid="uid://ccj3p3mmr8kyw" path="res://assets/richard-assets/Untitled 26 copy.png" id="16_ujuxh"]
+[ext_resource type="Resource" uid="uid://bjo0elfteuqy2" path="res://dialogue/level4-sign-grapple1.dtl" id="17_ujuxh"]
+[ext_resource type="Texture2D" uid="uid://ba84eajjnaikn" path="res://assets/sign.png" id="18_x4bi7"]
+[ext_resource type="Resource" uid="uid://dopoucbh1k7wx" path="res://dialogue/level4-sign-grapple2.dtl" id="19_x4bi7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vp15u"]
 texture = ExtResource("2_6tnwa")
@@ -61,6 +67,28 @@ size = Vector2(39, 69)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nunpu"]
 size = Vector2(38, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_snuqi"]
+atlas = ExtResource("16_ujuxh")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kq2if"]
+atlas = ExtResource("16_ujuxh")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x4bi7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_snuqi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kq2if")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="grappleintro" instance=ExtResource("1_e3t7y")]
 
@@ -186,3 +214,25 @@ maxspeed = 200.0
 position = Vector2(114, -85)
 openAnimation = null
 closedAnimation = null
+
+[node name="Conversationalist3" parent="." index="16" instance=ExtResource("14_86cxf")]
+position = Vector2(1537, 232)
+timeline = ExtResource("19_x4bi7")
+
+[node name="Sprite2D" type="Sprite2D" parent="Conversationalist3" index="1"]
+texture = ExtResource("18_x4bi7")
+
+[node name="Conversationalist2" parent="." index="17" instance=ExtResource("14_86cxf")]
+position = Vector2(215, -40)
+timeline = ExtResource("17_ujuxh")
+
+[node name="Sprite2D" type="Sprite2D" parent="Conversationalist2" index="1"]
+texture = ExtResource("18_x4bi7")
+
+[node name="Conversationalist" parent="." index="18" instance=ExtResource("14_86cxf")]
+position = Vector2(-719, -367)
+timeline = ExtResource("15_86cxf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Conversationalist" index="1"]
+position = Vector2(3, -1)
+sprite_frames = SubResource("SpriteFrames_x4bi7")
