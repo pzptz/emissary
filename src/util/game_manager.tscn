@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://byjh82ro3ddc1"]
+
+[ext_resource type="Script" uid="uid://kq8luj5lnnv8" path="res://src/util/GameManager.cs" id="1_8hni5"]
+
+[node name="GameManager" type="Node"]
+script = ExtResource("1_8hni5")
