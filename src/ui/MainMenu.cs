@@ -186,10 +186,7 @@ public partial class MainMenu : Control
         
         if (GameManager.Instance != null)
         {
-            Visible = false;
-            var firstLevelScene = GD.Load<PackedScene>("res://levels/level0.tscn");
-            await GameManager.Instance.LoadLevel(firstLevelScene, "default_spawn");
-
+            // Reset Dialogic variable for Anna
             Node dialogic = GetNode("/root/Dialogic");
             if (dialogic != null)
             {
@@ -200,6 +197,11 @@ public partial class MainMenu : Control
             {
                 GD.PrintErr("bad bad bad bad Dialogic not found");
             }
+
+            // Load the first level scene
+            Visible = false;
+            var firstLevelScene = GD.Load<PackedScene>("res://levels/level0.tscn");
+            await GameManager.Instance.LoadLevel(firstLevelScene, "default_spawn");
         }
         else
         {
