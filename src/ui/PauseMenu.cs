@@ -71,6 +71,8 @@ public partial class PauseMenu : Control
 
     private void OnResumePressed()
     {
+        AudioManager.PlaySfx("unpause.wav");
+
         GetTree().Paused = false;
         Visible = false;
         
