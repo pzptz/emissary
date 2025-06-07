@@ -22,6 +22,8 @@ public partial class Checkpoint : Entity, IPlayerCollider
     public void onPlayer(Player p)
     {
         if (PlayerSpawnsHere(p)) return;
+        // Play checkpoint sound effect
+        AudioManager.PlaySfx("check.wav");
         // Update player respawn point
         p.SetRespawnPoint(Position);
         SignalBus.Instance?.EmitSignal(SignalBus.SignalName.CheckpointChanged, p);
