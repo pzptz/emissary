@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://dhpfxkgolbl6u"]
+
+[ext_resource type="PackedScene" uid="uid://dqdqsjpm67qc3" path="res://src/entities/solids/Toggler/toggler.tscn" id="1_n0usx"]
+
+[node name="Toggler" instance=ExtResource("1_n0usx")]
