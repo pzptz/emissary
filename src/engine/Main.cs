@@ -161,7 +161,7 @@ public partial class Main : Node2D
     
     if (currentLevel != null)
     {
-      wasLevel2 = !string.IsNullOrEmpty(currentLevel.Level2Music);
+      wasLevel2 = !string.IsNullOrEmpty(currentLevel.CustomMusic);
       currentLevel.Unload();
       Gameplay.RemoveChild(currentLevel);
       currentLevel.QueueFree();
@@ -175,12 +175,12 @@ public partial class Main : Node2D
     GD.Print(st.GetType().ToString());
     Gameplay.AddChild(st);
     
-    bool isLevel2 = !string.IsNullOrEmpty(currentLevel.Level2Music);
+    bool isLevel2 = !string.IsNullOrEmpty(currentLevel.CustomMusic);
 
     if (isLevel2)
     {
       // play custom music
-      AudioManager.PlayMusic(currentLevel.Level2Music);
+      AudioManager.PlayMusic(currentLevel.CustomMusic);
     }
     else if (wasLevel2)
     {
