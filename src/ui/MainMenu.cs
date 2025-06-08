@@ -187,10 +187,9 @@ public partial class MainMenu : Control
         if (GameManager.Instance != null)
         {
             // Reset Dialogic variable for Anna
-            Node dialogic = GetNode("/root/Dialogic");
-            if (dialogic != null)
+            if (_dialogic != null)
             {
-                GodotObject dialogicVariables = (GodotObject)dialogic.Get("VAR");
+                GodotObject dialogicVariables = (GodotObject)_dialogic.Get("VAR");
                 dialogicVariables.Call("set_variable", "talked_to_anna", false);
             }
             else
